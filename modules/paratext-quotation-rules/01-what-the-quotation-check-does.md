@@ -12,6 +12,10 @@ that first conversation.
 > This lesson uses the **Tamba New Testament** (`TAMBA`) practice project. See the
 > [course README](README.md#the-practice-projects) for the Tamba quotation conventions and
 > [Prerequisites](README.md#prerequisites) for setup.
+>
+> **NOTE:** If `TAMBA` isn't in your **Paratext > Send/Receive projects...** list, your mentor
+> hasn't added you to it yet. Contact your mentor before going on; don't skip ahead or use
+> another project.
 
 **Watch the video:** _To be recorded at stage 8._
 
@@ -175,14 +179,16 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 3. The team lead wants to add closing marks in John 17 to clear the five results. What do you
    tell them?
 
-*You should be able to say:* (1) No — the defaults may not include the project's quote marks at
-all, so the check may not recognize any marks in the text. It is reporting silence, not
-correctness. (2) The Quote marks tab (which characters are quote marks and at what level) and
-the Quotation types tab (whether each category of speech requires, forbids, or optionally
-allows marks), both set to match the team's conventions. (3) Don't — the results come from
-Paratext's default settings, not from the team's conventions. First correct the settings and
-re-run the check. If anything still points at the text after that, it goes back to the
-translation team; it isn't yours to rewrite.
+**You should be able to say:**
+
+1. No — the defaults may not include the project's quote marks at all, so the check may not
+   recognize any marks in the text. It is reporting silence, not correctness.
+2. The Quote marks tab (which characters are quote marks and at what level) and the Quotation
+   types tab (whether each category of speech requires, forbids, or optionally allows marks),
+   both set to match the team's conventions.
+3. Don't — the results come from Paratext's default settings, not from the team's conventions.
+   First correct the settings and re-run the check. If anything still points at the text after
+   that, it goes back to the translation team; it isn't yours to rewrite.
 
 **✏️ Take it to your context.** Name one real project you support (or expect to). Has anyone
 ever compared its Quotation Rules with the team's conventions, or is it still at Paratext's

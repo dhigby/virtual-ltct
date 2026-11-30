@@ -67,6 +67,10 @@ and the seven drop-downs below it are dimmed and can't be changed — you can re
 but clicking **Custom settings** does nothing. You are an administrator of every practice
 project in this course, so you tick it yourself in Exercise 3.2.
 
+After an administrator has ticked the box and chosen the settings, other team members, such as
+translators, see this tab greyed out and can't change it. They can still tick **Quotation
+types** in Run basic checks and run the check.
+
 **WARNING** The Quotation types check only checks first-level quotes in non-Deuterocanonical
 books.
 
@@ -149,7 +153,7 @@ speech categories.
   doesn't fit. It doesn't promise an empty list: what remains is a list to review with the
   translation team.
 - Only a project administrator can enable the check and configure its settings; the settings
-  stay dimmed until the check is enabled.
+  stay dimmed until the check is enabled. Once it is enabled, any team member can run it.
 
 ## Challenge
 
@@ -158,10 +162,9 @@ translation team. Each exercise produces settings a mentor can check against Tam
 
 ### Exercise 3.1 — Read Tamba's current quotation types
 
-Open the `TAMBA` project and navigate to ☰ > Project settings > Quotation Rules > Quotation types
-tab.
-
-**✏️** Before changing anything, record the current setting for each type:
+1. Open the `TAMBA` project.
+2. Go to ☰ > Project settings > Quotation Rules, and click the **Quotation types** tab.
+3. **✏️** Before changing anything, record the current setting for each type in this table:
 
 | Type | Current setting |
 | --- | --- |
@@ -177,36 +180,44 @@ Tamba's settings should match the recommended defaults above. Confirm this befor
 
 ### Exercise 3.2 — Customize quotation types for Tamba
 
-After reviewing Tamba's text with the translation team, you have determined the following three
+After reviewing Tamba's text with the translation team, you have determined the following five
 things:
 
-1. Tamba does not mark narrator scripture citations with quote marks — these appear as plain
+1. Tamba marks all direct speech with quotation marks.
+2. Tamba does not mark narrator scripture citations with quote marks — these appear as plain
    narrative text.
-2. Tamba's First level uses a Quote Continuer at new paragraph: a long First level speech
+3. Tamba's First level uses a Quote Continuer at new paragraph: a long First level speech
    repeats the opening mark `“` at the head of each continued paragraph rather than closing and
    reopening. (Second and Third level have no continuer. The Quotation types check only checks
    First level quotes anyway — see the WARNING above.)
-3. When a speaker quotes their own earlier words (a self-quote), Tamba treats it the same as
+4. When a speaker quotes their own earlier words (a self-quote), Tamba treats it the same as
    any other direct speech: it **must** be marked with quotation marks.
+5. Tamba does not mark hypothetical speech with quotation marks.
 
-**Step 1** — Check the current recommended settings against items 1 and 2. Neither matches
-Tamba's conventions:
-- Quotation from another source = **Use quote marks** by default — Tamba doesn't mark narrator
-  citations, so this must change to *Quote marks are optional* (or the check reports a missing
-  quote mark where a citation is unmarked).
-- Continued quotation = **Never use quote marks** by default — Tamba's First level continuer
-  means a mark (`“`) is expected at the head of every continued paragraph; "Never use quote
-  marks" would flag that expected continuer as an error. This must change to *Use quote marks*.
+**Step 1** — Compare two of the recommended settings with items 2 and 3 above. Neither one fits
+Tamba:
+
+| Setting | Recommended setting (now) | Tamba needs | Why |
+| --- | --- | --- | --- |
+| Quotation from another source | Use quote marks | **Quote marks are optional** | Tamba doesn't put quote marks around Scripture the narrator cites (item 2). With *Use quote marks*, the check reports a missing quote mark for each of these citations. |
+| Continued quotation | Never use quote marks | **Use quote marks** | Tamba repeats `“` at the start of each continued paragraph (item 3). With *Never use quote marks*, the check reports each of those marks as an error. |
+
+Don't change anything yet. You make these two changes in Step 4.
 
 **Step 2** — See what the recommended settings report before you change them.
 
-- Tick **Enable the Quotation types check in Run basic checks** at the top of the tab. Do this
-  first: until it is ticked, the radio buttons and drop-downs are dimmed and can't be changed.
-- Leave **Use recommended settings** selected and click **OK**.
-- Open **☰ > Tools > Run basic checks...** and choose all books. Now that the check is enabled,
-  a **Quotation types** box appears in this dialog (it wasn't there in Lessons 1 and 2). It is
-  a separate check from **Quotations**, and its results are reported only when that box is
-  ticked, so tick both **Quotations** and **Quotation types**. Run the check.
+1. Tick **Enable the Quotation types check in Run basic checks** at the top of the tab. Do this
+   first: until it is ticked, the radio buttons and drop-downs are dimmed and can't be changed.
+2. Leave **Use recommended settings** selected.
+3. Click **OK**.
+4. Open **☰ > Tools > Run basic checks...**.
+5. Choose all books.
+6. Tick both **Quotations** and **Quotation types**.
+    - Now that the check is enabled, a **Quotation types** box appears in this dialog. It
+      wasn't there in Lessons 1 and 2.
+    - It is a separate check from **Quotations**, and its results are reported only when that
+      box is ticked.
+7. Run the check.
 
 The check reports **25 results**, of two kinds:
 
@@ -217,25 +228,31 @@ The check reports **25 results**, of two kinds:
 
 Compare them with Step 1: the type named in square brackets is one of the two whose recommended
 setting doesn't match Tamba's conventions. All 25 come from the Quotation types check; the
-Quotations check has nothing to report on `TAMBA` once the Quote marks tab is set as in Lesson
-2. If your count is different, compare your Quote marks tab with Exercise 2.1 before going on.
+Quotations check has nothing to report on `TAMBA` once the Quote marks tab is set as in Lesson 2.
+If your count is different, compare your Quote marks tab with Exercise 2.1 before going on.
 
-**Step 3** — Check the recommended setting for **Self quote** against item 3. Open the
-Quotation types tab again. Self quote already reads **Use quote marks**, which is what item 3
-asks for, so it needs no change. Now read the count in brackets beside it, which Content
-explained above: with the check enabled, `TAMBA` shows **Self quote (0)**. Paratext finds no
-self-quotes in Tamba's books, so this setting has nothing to act on in this project, whatever
-it is set to. The habit still matters: check every default against the convention, leave it
-when it already fits, and use the counts to see how much text each setting can touch.
+**Step 3** — Check the recommended setting for **Self quote** against item 4.
 
-**Step 4** — Make the two changes, with the dialog still open:
+1. Open the Quotation types tab again.
+2. Look at **Self quote**.
+    - It already reads **Use quote marks**, which is what item 4 asks for, so leave it.
+3. Read the count in brackets beside it.
+    - `TAMBA` shows **Self quote (0)**.
 
-- Click **Custom settings** at the top of the tab. This switches all drop-downs to editable mode.
-- Change **Quotation from another source** from *Use quote marks* to **Quote marks are
-  optional**.
-- Change **Continued quotation** from *Never use quote marks* to **Use quote marks**.
-- Leave **Self quote** at *Use quote marks* and **Indirect** at *Quote marks are optional*.
-- Click **OK**.
+**NOTE** Paratext finds no self-quotes in Tamba's books, so this setting has nothing to act on
+here, whatever it is set to. The habit still matters: check every default against the
+convention, leave it when it already fits, and use the counts to see how much text each setting
+can touch.
+
+**Step 4** — Make the two changes from Step 1, with the dialog still open:
+
+1. Click **Custom settings** at the top of the tab. This switches all drop-downs to editable
+   mode.
+2. Change **Quotation from another source** from Use quote marks to **Quote marks are
+   optional**.
+3. Change **Continued quotation** from Never use quote marks to **Use quote marks**.
+4. Leave **Self quote** at Use quote marks and **Indirect** at Quote marks are optional.
+5. Click **OK**.
 
 The final settings for Tamba:
 
@@ -249,31 +266,42 @@ The final settings for Tamba:
 | Indirect | Quote marks are optional | No | Tamba's text marks some reported speech and not others, so neither Use nor Never fits; that is what Optional is for |
 | Hypothetical | Never use quote marks | No | Tamba's convention is not to mark hypothetical speech |
 
-**Before you re-run:** confirm that **Enable the Quotation types check in Run basic checks**,
-which you ticked at the start of Step 2, is still ticked — while it is unticked, these settings
-don't affect the results. The **Quotation types** box in the Run basic checks dialog is a
-separate check from **Quotations**, and its results are reported only when that box is ticked,
-so tick both **Quotations** and **Quotation types** again when you run the check.
+**Step 5** — Run the check again.
+
+1. Confirm that **Enable the Quotation types check in Run basic checks**, which you ticked at
+   the start of Step 2, is still ticked. While it is unticked, these settings don't affect the
+   results.
+2. Close the results panel.
+3. Open **☰ > Tools > Run basic checks...**.
+4. Choose all books.
+5. Tick both **Quotations** and **Quotation types** again. The **Quotation types** box is a
+   separate check from **Quotations**, and its results are reported only when that box is
+   ticked.
+6. Run the check.
 
 **Check your work:**
-- Close the results panel and run the check again on all books from **☰ > Tools > Run basic
-  checks...**, with both boxes ticked. It now reports **12 results**, where the recommended
-  settings gave 25.
-- Confirm that the two kinds of result from Step 2 are gone: nothing reads "Quote mark found
-  where it possibly should not occur [Continued quotation]", and nothing reads "Quote mark
-  missing where it possibly should occur [Quotation from another source]". In Matthew 5, for
-  example, 5:3 and 5:13 are no longer listed.
-- Confirm that the 12 results left are of these four kinds:
 
-  | Message | Results | Where |
-  | --- | --- | --- |
-  | "Quote mark missing where it possibly should occur [Normal]" | 7 | LUK 4:18-19, LUK 6:40, LUK 13:5, LUK 24:29, JHN 7:24, JHN 13:32, ACT 16:35 |
-  | "Quote mark found where it possibly should not occur [Hypothetical]: “" | 3 | ROM 3:8, ROM 9:19, ROM 11:19 |
-  | "Quote mark missing where it possibly should occur [Continued quotation]" | 1 | ROM 16:22 |
-  | "Quote mark found in a verse where it is not used in other texts: “" | 1 | LUK 1:41 |
+1. The check now reports **12 results**, where the recommended settings gave 25.
+2. Confirm that the two kinds of result from Step 2 are gone:
+    - nothing reads "Quote mark found where it possibly should not occur [Continued
+      quotation]"
+    - nothing reads "Quote mark missing where it possibly should occur [Quotation from another
+      source]"
 
-- If your list is different, compare your Quotation types tab with the final settings table,
-  check that both boxes were ticked, and compare your Quote marks tab with Exercise 2.1.
+    In Matthew 5, for example, 5:3 and 5:13 are no longer listed.
+3. Confirm that the 12 results left are of these four kinds:
+
+    | Message | Results | Where |
+    | --- | --- | --- |
+    | "Quote mark missing where it possibly should occur [Normal]" | 7 | LUK 4:18-19, LUK 6:40, LUK 13:5, LUK 24:29, JHN 7:24, JHN 13:32, ACT 16:35 |
+    | "Quote mark found where it possibly should not occur [Hypothetical]: “" | 3 | ROM 3:8, ROM 9:19, ROM 11:19 |
+    | "Quote mark missing where it possibly should occur [Continued quotation]" | 1 | ROM 16:22 |
+    | "Quote mark found in a verse where it is not used in other texts: “" | 1 | LUK 1:41 |
+
+4. If your list is different:
+    1. Compare your Quotation types tab with the final settings table.
+    2. Check that both boxes were ticked.
+    3. Compare your Quote marks tab with Exercise 2.1.
 
 **What to do with the 12.** Read the wording: most of these messages say "possibly". Each
 result marks a verse where what Paratext expects for that kind of speech differs from what the
@@ -310,15 +338,18 @@ grouped the results and framed your questions.
    source" set to "Use quote marks". Is this a real error or a configuration issue? What is the
    correct action?
 
-*You should be able to say:* (1) Indirect speech — set it to **Never use quote marks**: the
-check reports an error if marks appear unexpectedly and stays quiet when they are absent.
-(Tamba is not that language: in Exercise 3.2 you left Indirect at *Quote marks are optional*.) (2)
-Yes, it conflicts — "Never use quote marks" expects no marks at the start of a continued
-paragraph, so a repeated opening mark would be flagged; change Continued quotation to **Use
-quote marks**, as you did for Tamba in Exercise 3.2, so the continuer is expected at every
-continued paragraph. (3) A configuration issue — if the language doesn't mark narrator citations, change
-"Quotation from another source" to **Quote marks are optional** and re-run; fix the
-configuration rather than editing correct text.
+**You should be able to say:**
+
+1. Indirect speech — set it to **Never use quote marks**: the check reports an error if marks
+   appear unexpectedly and stays quiet when they are absent. (Tamba is not that language: in
+   Exercise 3.2 you left Indirect at Quote marks are optional.)
+2. Yes, it conflicts — "Never use quote marks" expects no marks at the start of a continued
+   paragraph, so a repeated opening mark would be flagged; change Continued quotation to **Use
+   quote marks**, as you did for Tamba in Exercise 3.2, so the continuer is expected at every
+   continued paragraph.
+3. A configuration issue — if the language doesn't mark narrator citations, change "Quotation
+   from another source" to **Quote marks are optional** and re-run; fix the configuration rather
+   than editing correct text.
 
 **✏️ Take it to your context.** For one real language you support, fill in the seven-type
 table with the setting you'd choose for each, and flag any type where the language diverges

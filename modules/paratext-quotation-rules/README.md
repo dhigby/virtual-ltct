@@ -48,10 +48,12 @@ This course follows the repo's [content package structure](../../process/PROCESS
 Before starting this course confirm you have the following:
 
 **Software**
+
 - Paratext 9.5 installed and licensed on your machine
 - A user account with write access to at least one project
 
 **Skills**
+
 - Able to open a project and navigate the Paratext menu bar
 - Able to run a basic check (☰ > Tools > Run basic checks...)
 - Familiar with the idea that `\p`, `\q`, `\v` etc. are USFM markers (you do not need to know them in depth — the course explains the relevant ones as they appear)
@@ -75,6 +77,11 @@ projects...**, tick the project and click **Send/Receive**.
 | Lesson 2 | `RUNDA`: Runda New Testament |
 | Lesson 4 | `TAMBAB`: the Phase B copy of Tamba, configured and seeded with errors |
 | Scenario bank | `VELNA`, `MENDA` and `Waku` |
+
+If you can't use Send/Receive (for example, you have no reliable internet connection), ask your
+mentor for a backup file of the project instead, and restore it on your own computer with
+**Paratext menu > Advanced > Restore project from file...**. Your mentor gives you each
+project's backup only when you reach the lesson that uses it, as in the table above.
 
 ---
 
@@ -103,6 +110,7 @@ Lessons 1–4 use the **Tamba New Testament** project: `TAMBA` for Lessons 1–3
 | Third level | Tertiary (rare) | `“` | U+201C | `”` | U+201D |
 
 **Additional facts about Tamba quotation style:**
+
 - First level (primary speech) uses a Quote Continuer at new paragraph: continued speech repeats the opening mark `“` (U+201C) at the start of each new paragraph, with the closing mark `”` (U+201D) appearing only once, at the very end of the whole speech.
 - Second and Third level have no continuer (set to *none*; the defaults fill them, so they must be changed). Nothing is repeated at the head of a new paragraph at those levels, and a Second level quotation can run across paragraph breaks unbroken: in Peter's Psalm 16 citation in Acts 2:25–28, an opening phrase is followed by a `\q1` line that opens both First and Second level (`“ ‘`), and the Second level closes with `’` in 2:28, with no Second level mark repeated at the breaks between.
 - Third level is used only in Matthew, John, and Revelation where a character quotes scripture inside dialogue.
@@ -119,6 +127,7 @@ Lesson 2 also uses a second practice project, **Runda** (`RUNDA`), for the guill
 | Third level | — | *(not used)* | | *(not used)* | |
 
 **Additional facts about Runda quotation style:**
+
 - First level uses a Quote Continuer at new paragraph: `«` (U+00AB) is repeated at the start of each new `\p` paragraph of a continued speech.
 - Second level has no continuer.
 - Poetry quoted inside speech (Matthew 2:6, 4:6, the Beatitudes 5:3–10) does **not** repeat the continuer on `\q1` lines — the poem opens straight into the Second level `‘`, or simply runs on.
@@ -177,7 +186,7 @@ The first tab of the Quotation Rules dialog (☰ > Project settings > Quotation 
 The Paratext dialog (under the project menu **☰ > Project settings > Quotation Rules**) where both the Quote marks tab and the Quotation types tab are configured.
 
 **Quotation types check**
-A Paratext check (separate from the basic Quotation check) that verifies whether quotation marks appear or are absent according to the semantic type of speech in each verse. Configured on the Quotation types tab. Must be enabled by a project administrator; once enabled, it has its own **Quotation types** box in Run basic checks, which must be ticked for its results to be reported.
+A Paratext check (separate from the basic Quotation check) that verifies whether quotation marks appear or are absent according to the semantic type of speech in each verse. Configured on the Quotation types tab. Must be enabled by a project administrator; once enabled, it has its own **Quotation types** box in Run basic checks, which must be ticked for its results to be reported. Any team member can then run it, but only an administrator can change its settings.
 
 **Quotation types tab**
 The second tab of the Quotation Rules dialog. Lists seven semantic speech categories (Normal, Quotation from another source, Self quote, Continued quotation, Potential, Indirect, Hypothetical). For each type you choose Use quote marks, Never use quote marks, or Quote marks are optional.

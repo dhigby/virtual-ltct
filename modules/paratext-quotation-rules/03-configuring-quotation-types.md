@@ -67,6 +67,10 @@ and the seven drop-downs below it are dimmed and can't be changed — you can re
 but clicking **Custom settings** does nothing. You are an administrator of every practice
 project in this course, so you tick it yourself in Exercise 3.2.
 
+After an administrator has ticked the box and chosen the settings, other team members, such as
+translators, see this tab greyed out and can't change it. They can still tick **Quotation
+types** in Run basic checks and run the check.
+
 **WARNING** The Quotation types check only checks first-level quotes in non-Deuterocanonical
 books.
 
@@ -149,7 +153,7 @@ speech categories.
   doesn't fit. It doesn't promise an empty list: what remains is a list to review with the
   translation team.
 - Only a project administrator can enable the check and configure its settings; the settings
-  stay dimmed until the check is enabled.
+  stay dimmed until the check is enabled. Once it is enabled, any team member can run it.
 
 ## Challenge
 
@@ -239,14 +243,14 @@ Quotations check has nothing to report on `TAMBA` once the Quote marks tab is se
 The habit still matters: check every default against the convention, leave it when it already
 fits, and use the counts to see how much text each setting can touch.
 
-**Step 4** — Make the two changes, with the dialog still open:
+**Step 4** — Make the two changes from Step 1, with the dialog still open:
 
 1. Click **Custom settings** at the top of the tab. This switches all drop-downs to editable
    mode.
-2. Change **Quotation from another source** from *Use quote marks* to **Quote marks are
+2. Change **Quotation from another source** from Use quote marks to **Quote marks are
    optional**.
-3. Change **Continued quotation** from *Never use quote marks* to **Use quote marks**.
-4. Leave **Self quote** at *Use quote marks* and **Indirect** at *Quote marks are optional*.
+3. Change **Continued quotation** from Never use quote marks to **Use quote marks**.
+4. Leave **Self quote** at Use quote marks and **Indirect** at Quote marks are optional.
 5. Click **OK**.
 
 The final settings for Tamba:
@@ -335,7 +339,7 @@ grouped the results and framed your questions.
 
 *You should be able to say:* (1) Indirect speech — set it to **Never use quote marks**: the
 check reports an error if marks appear unexpectedly and stays quiet when they are absent.
-(Tamba is not that language: in Exercise 3.2 you left Indirect at *Quote marks are optional*.) (2)
+(Tamba is not that language: in Exercise 3.2 you left Indirect at Quote marks are optional.) (2)
 Yes, it conflicts — "Never use quote marks" expects no marks at the start of a continued
 paragraph, so a repeated opening mark would be flagged; change Continued quotation to **Use
 quote marks**, as you did for Tamba in Exercise 3.2, so the continuer is expected at every

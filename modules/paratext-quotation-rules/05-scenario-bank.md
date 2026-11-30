@@ -207,7 +207,7 @@ Third level quote never sits directly inside a First level one: there is always 
 
 **Discovery prompts:**
 
-- Most of the 202 results say a Second level `‘` has no First level quote around it. In Waku's conventions, `‘` only appears inside First level speech. So where is the First level these `‘` marks belong to? Compare the default grid with Waku's conventions level by level: which of Waku's First level opening marks is missing from the defaults? And why would a `“` inside one of those `‘` quotes then be reported as a Third level mark with no Second level around it?
+- Most of the **202 results** say a Second level `‘` has no First level quote around it. In Waku's conventions, `‘` only appears inside First level speech. So where is the First level these `‘` marks belong to? Compare the default grid with Waku's conventions level by level: which of Waku's First level opening marks is missing from the defaults? And why would a `“` inside one of those `‘` quotes then be reported as a Third level mark with no Second level around it?
 - Apart from the continuers, which of Waku's Opening and Closing cells already match the defaults? Would you still check each one?
 - Waku's First level has two opening marks. The Quote marks tab has one Opening cell per level. How does that one cell hold both?
 - Waku has no continuers at any level. What does that mean for the three continuer cells and for the **Continuer required at** list? Remember from Scenario B the order Paratext makes you do it in.

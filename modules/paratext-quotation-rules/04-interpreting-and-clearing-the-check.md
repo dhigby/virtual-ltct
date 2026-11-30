@@ -133,6 +133,7 @@ prediction for every row should you read the discovery prompts and open the vers
 | 5 | Romans 1:1 | "Closing quote [ ’ U+2019 ] found as a word medial character. Sometimes caused when a closing quote is incorrectly used as an apostrophe" | ? | ? |
 
 **✏️ Discovery prompts for each item:**
+
 - Matthew 5:3 opens Jesus's speech, and the check traces it forward to verse 7:28 — the whole
   Sermon on the Mount, not just the Beatitudes. Open the span and find every place the First
   level speech should close: look at 5:12–13 as well as 7:27–28 (7:28 is the narrator again).
@@ -184,37 +185,53 @@ it means nothing left in the list still needs your action.
 > already open does not pick up your text changes. It keeps showing the old results, so a
 > correct fix looks as if it failed.
 
-**Steps:**
-1. Limit the scope to Matthew first. Work that book to zero results before expanding — Matthew
-   has no unresolvable cases, so a true zero is the right target there.
-2. Work through the results top-to-bottom.
-3. For each result: open the verse, classify it, take the appropriate action.
-   - **Real error:** edit the verse text to fix the mark, then close the results panel and run
-     the check again. (You make the edit yourself here because this is a practice project; on
-     a live project it goes back to the translation team.)
-   - **Configuration problem:** adjust the Quote marks tab or Quotation types tab, then close
-     the results panel and run the check again.
-     Do not edit the text to make marks disappear — fix the configuration instead.
-   - **Neither (confirmed unresolvable):** a quote-mark/apostrophe collision, like Romans 1:1.
-     Verify the flagged character is genuinely a word-medial apostrophe, then leave it — do not
-     keep trying configuration changes to clear it, and do not edit the text.
-4. After fixing a batch of real errors, close the results panel and run the check again from
-   Run basic checks to confirm the count drops.
-5. Once Matthew is clean, expand the scope one book at a time through the NT. When you reach
-   Romans, expect the count to stop at 1 (the 1:1 apostrophe) rather than reaching 0 — that
-   remaining result is correct, not a sign something is still wrong.
-6. When unsure whether a result is a real error or a configuration problem, look at how often
-   the same message appears: the same message repeated across many verses usually points to a
-   configuration gap; a one-off result usually points to a real error in that verse.
-7. Watch for **linked results**: a cluster of *different* messages at nearby verses — typically
-   an "opened"/"quote opened" message, followed by an "expected continuer" or "not closed"
-   message, followed by an orphaned "closing mark found without matching opening" further on —
-   usually traces back to one broken mark in the middle of the chain, not three separate errors.
-   Fix the one mark, close the results panel and run the check again, and confirm the whole
-   cluster clears together before treating any of
-   the other verses in the cluster as needing their own fix.
+**Step 1** — Clear Matthew.
+
+1. Limit the scope to Matthew.
+2. Work through the results from top to bottom.
+3. For each result, open the verse, decide which kind of result it is (see the table below),
+   and take the action for that kind.
+4. After fixing a batch, close the results panel and run the check again from Run basic checks.
+    - The count drops.
+5. Repeat until Matthew shows no results.
+
+> **NOTE:** Matthew has no unresolvable cases, so a true zero is the right target there.
+
+| Kind of result | What to do | What not to do |
+| --- | --- | --- |
+| **Real error** | Edit the verse text to fix the mark. Then close the results panel and run the check again. | — |
+| **Configuration problem** | Adjust the Quote marks tab or Quotation types tab. Then close the results panel and run the check again. | Don't edit the text to make marks disappear. |
+| **Neither (confirmed unresolvable):** a quote-mark/apostrophe collision, like Romans 1:1 | Verify the flagged character is genuinely a word-medial apostrophe, then leave it. | Don't keep trying configuration changes to clear it, and don't edit the text. |
+
+> **NOTE:** You edit the text yourself here because this is a practice project. On a live
+> project, a real error goes back to the translation team.
+
+**Step 2** — Clear the rest of the New Testament.
+
+1. Expand the scope one book at a time through the NT.
+2. Clear each book the same way as Matthew.
+3. When you reach Romans, stop at 1 result.
+    - The count stops at 1 (the 1:1 apostrophe) rather than 0. That remaining result is
+      correct, not a sign something is still wrong.
+
+> **TIP — Real error or configuration problem?** Look at how often the same message appears.
+> The same message repeated across many verses usually points to a configuration gap. A one-off
+> result usually points to a real error in that verse.
+
+> **TIP — Watch for linked results.** A cluster of *different* messages at nearby verses usually
+> traces back to one broken mark in the middle of the chain, not three separate errors.
+> Typically it is:
+>
+> - an "opened"/"quote opened" message, followed by
+> - an "expected continuer" or "not closed" message, followed by
+> - an orphaned "closing mark found without matching opening" further on.
+>
+> Fix the one mark, close the results panel and run the check again. Confirm the whole cluster
+> clears together before treating any of the other verses in the cluster as needing their own
+> fix.
 
 **Completion criteria:**
+
 - The Quotations check, run with only **Quotations** ticked, shows 0 results for every book
   except Romans.
 - Romans shows exactly 1 result (the 1:1 apostrophe), verified as a genuine word-medial

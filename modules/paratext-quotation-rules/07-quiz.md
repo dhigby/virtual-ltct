@@ -12,6 +12,7 @@ true/false. Everything asked here is drawn directly from the lessons — work th
 
 **Question 1:** Which two inputs must be configured before the Quotations check can produce
 trustworthy results?
+
 - A) Language Settings and its Other Characters tab
 - B) The book scope and the Quotations tick box in Run basic checks
 - C) The Quote marks tab and the Quotation types tab
@@ -21,6 +22,7 @@ trustworthy results?
 all books reports five results in John 17, each "Opening quote mark found without matching
 closing quote mark: “". The team lead asks whether they should add the closing marks. What do
 you tell them?
+
 - A) Yes; five unclosed speeches in one chapter are real errors in the text
 - B) Not yet; these are still Paratext's settings, so correct those first
 - C) Yes, but only after the Quotation types check has been enabled too
@@ -29,6 +31,7 @@ you tell them?
 **Question 3:** True or False: On a project still at Paratext's default Quotation Rules, the
 Quotations check can report a handful of plausible results, a flood of results, or "No errors
 found", and none of these can be trusted until the settings match the team's conventions.
+
 - A) True
 - B) False
 
@@ -38,6 +41,7 @@ found", and none of these can be trusted until the settings match the team's con
 
 **Question 4:** Runda's conventions have no Third level, but its Quote marks tab still holds
 Paratext's defaults at Third level (`“` `“` `”`). What do you do with the Third level cells?
+
 - A) Leave the defaults; an unused level produces no results
 - B) Change them to `«` `«` `»`, so they match Runda's First level
 - C) Change them to `‘` `‘` `’`, so they match Runda's Second level
@@ -47,6 +51,7 @@ Paratext's defaults at Third level (`“` `“` `”`). What do you do with the 
 required at** field, so it reads `p p/q1 b/q1 pi`, click OK and run the Quotations check on all
 books. The five John 17 results are gone and the check reports "No errors found". Nothing else
 on the Quote marks tab has been changed yet. What do you do?
+
 - A) Set the Second and Third level continuers to *none*; the clean run shows the list is complete
 - B) Complete the list to Tamba's five entries; the default continuer cells cause no results in its text
 - C) Set every level's continuer to *none*, then type Tamba's full five-entry list into the field
@@ -55,6 +60,7 @@ on the Quote marks tab has been changed yet. What do you do?
 **Question 6:** On the Quote marks tab you have changed every cell that differed from the
 team's conventions. Before clicking OK, what is the recommended way to confirm you picked
 the right characters?
+
 - A) Press Alt+X in each cell to see its code, and again to switch back
 - B) Check the sample text in the Example section at the bottom of the dialog
 - C) Compare the shapes in the grid with the marks in the convention table
@@ -64,6 +70,7 @@ the right characters?
 **Continuer required at** list at the default `p p/q1 b/q1`. The check on Matthew reports
 "Expected continuers [«] are missing" at Matthew 2:6 and 4:6, both poetry quoted inside
 speech. What does this point to, and what is the fix?
+
 - A) The list is too long: replace it with just `p`, then run the check again
 - B) The list is too short: add `q1` as well, then run the check again
 - C) The continuer cell is at fault: clear First level's continuer, then run again
@@ -74,6 +81,7 @@ apostrophe inside words such as *don’t*, and the check flags those apostrophes
 closing quotes. You add `’` to ☰ > Project settings > Language Settings > Other Characters >
 **Word-medial punctuation**, click OK, close the results panel and run the check again. What
 happens?
+
 - A) The word-medial apostrophe results are gone from the new run
 - B) Paratext won't save the setting, because `’` is already a quote mark
 - C) Every word-medial apostrophe result is still reported, as before
@@ -86,6 +94,7 @@ happens?
 **Question 9:** Tamba repeats its First level opening mark `“` (U+201C) at the head of each
 paragraph when a speech runs on. The recommended setting for **Continued quotation** is
 *Never use quote marks*. With the Quotation types check enabled, what should you do?
+
 - A) Leave it; Continued quotation applies only to Second and Third level speech
 - B) Choose Custom settings and set Continued quotation to Use quote marks
 - C) Leave it, and clear the First level continuer cell on the Quote marks tab
@@ -96,6 +105,7 @@ tells you that when the narrator reports what someone said ("He told them that t
 near"), they write it as plain narrative text with no quote marks, and they want the check to
 report any quote mark that turns up in such a verse. The Quotation types check is enabled, and
 **Indirect** is at the recommended *Quote marks are optional*. What do you do?
+
 - A) Leave Indirect at Optional; with no marks in those verses, there is nothing for it to flag
 - B) Choose Custom settings and set Indirect to Use quote marks, so each verse is checked
 - C) Leave Indirect at Optional, which flags any mark a translator adds to reported speech
@@ -104,6 +114,7 @@ report any quote mark that turns up in such a verse. The Quotation types check i
 **Question 11:** You have switched Tamba's Quotation types tab to **Custom settings** to change
 two types. Nothing in Tamba's conventions calls for a different **Self quote** setting. Its row
 reads **Self quote (0)** and currently shows *Use quote marks*. What do you do with it?
+
 - A) Change it to Quote marks are optional, the safer choice on a custom tab
 - B) Change it to Never use quote marks, since the count beside it is 0
 - C) Leave it at Use quote marks, and go on to the two types that need changing
@@ -118,6 +129,7 @@ another source = *Quote marks are optional*. The check reports at Luke 4:18: "Cl
 mark is possibly missing before verse 20". Tamba does not mark narrator scripture citations,
 and you find a `“` (U+201C) immediately before the Isaiah citation in 4:18. How do you
 classify and handle this result?
+
 - A) Real error: add a closing `”` (U+201D) before verse 20, where the check points
 - B) Real error: delete the stray `“` (U+201C) before the citation in 4:18
 - C) Configuration problem: set Quotation from another source to Use quote marks
@@ -129,6 +141,7 @@ closed; see preceding message". John 3:21: "Closing quote [ ” U+201D ] found w
 opening. Caused by a missing opening quote, a missing continuer, or incorrectly defined
 continuer rules". Verse 3:16 starts a new `\p` paragraph inside Jesus's speech and begins with
 a straight `"` (U+0022). What do you do?
+
 - A) Replace the `"` at 3:16 with `‘` (U+2018), close the results panel and run the check again
 - B) Add `"` (U+0022) as the First level continuer on the Quote marks tab, then run the check again
 - C) Replace the `"` at 3:16 with `“` (U+201C), and add an opening `“` before the `”` at 3:21
@@ -138,6 +151,7 @@ a straight `"` (U+0022). What do you do?
 remain. All six read "Opening quote mark found without matching closing quote mark: “", each at a
 different verse, and the translation team confirms the text in those verses, both its marks and
 its paragraphing, is as they intend. What is your next step?
+
 - A) Treat them as a configuration problem: find and adjust the setting
 - B) Classify them as Neither: leave all six and add a Project Note to each
 - C) Remove the flagged marks from those verses so that Matthew reaches zero
@@ -145,6 +159,7 @@ its paragraphing, is as they intend. What is your next step?
 
 **Question 15:** You start Exercise 4.2 in `TAMBAB`, working the result list toward zero
 actionable errors. How do you scope the check?
+
 - A) Run all NT books at once, so no result is missed before you start fixing
 - B) Start with Romans, so the known exception is dealt with first
 - C) Run Matthew alone until it is clean, then add one book at a time
@@ -153,6 +168,7 @@ actionable errors. How do you scope the check?
 **Question 16:** In `TAMBAB`, you add the two missing `”` (U+201D) marks at Matthew 5:12 and
 7:27, then click **Rerun** on the results panel that is still open. The Matthew 5:3 result
 "Closing quote mark is possibly missing before verse 7:28" is still listed. What do you do next?
+
 - A) Undo the two edits, since the result shows they did not fix the problem
 - B) Keep looking for another missing `”` between Matthew 5:3 and 7:28
 - C) Close the results panel and run the check again from Run basic checks
@@ -162,6 +178,7 @@ actionable errors. How do you scope the check?
 which shows one, at 1:1: "Closing quote [ ’ U+2019 ] found as a word medial character. Sometimes
 caused when a closing quote is incorrectly used as an apostrophe". The verse has no dialogue,
 and the flagged `’` sits between two letters of a word. When is Romans finished?
+
 - A) Once adding `’` to Word-medial punctuation has cleared the result
 - B) Once the `’` is verified as an apostrophe and the result documented
 - C) Once the `’` is taken out of the word so that Romans shows 0 results
@@ -174,6 +191,7 @@ and the flagged `’` sits between two letters of a word. When is Romans finishe
 **Question 18:** In the **Menda** project, Second level opens with `›` (U+203A) and closes with
 `‹` (U+2039). You accidentally enter `‹` in the Second level Opening cell and `›` in the Closing
 cell, then run the check on John. What do you see, and what is the fix?
+
 - A) No results; Paratext pairs single guillemets whichever way they point
 - B) Results only at John 19:21, where Third level reuses `«` and `»`
 - C) Second level results throughout; edit the text so `‹` opens and `›` closes
@@ -187,6 +205,7 @@ closing mark and end with its paragraph. The check on all books now reports one 
 2:11: "Opening quote mark found without matching closing quote mark: —". The em-dash speech in
 2:11 has no closing mark, and verse 12, in the same paragraph, opens a second em-dash speech. The
 translation team confirms both em dashes belong in the text. What do you do?
+
 - A) Ask the team where the new paragraph starts, add `\p` there, and run the check again fresh
 - B) Delete the `—` (U+2014) at 2:11, then close the results panel and run the check again
 - C) Leave the text, and document the result in a Project Note at Mark 2:11 for the consultant
@@ -194,6 +213,7 @@ translation team confirms both em dashes belong in the text. What do you do?
 
 **Question 20:** True or False: Once a project's Quote marks and Quotation types tabs correctly
 describe the language, the Quotations check run on every book will return zero results.
+
 - A) True
 - B) False
 

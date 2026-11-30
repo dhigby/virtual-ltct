@@ -16,7 +16,7 @@
         <link rel="prev" href="../03-configuring-quotation-types/">
       
       
-        <link rel="next" href="../05-scenario-bank/">
+        <link rel="next" href="../05-scenario-bank-jb/">
       
       
         
@@ -587,6 +587,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scenario-bank-jb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario Bank — Language Scenario Practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1174,33 +1202,35 @@ prediction for every row should you read the discovery prompts and open the vers
 </tr>
 </tbody>
 </table>
-<p><strong>✏️ Discovery prompts for each item:</strong>
-- Matthew 5:3 opens Jesus's speech, and the check traces it forward to verse 7:28 — the whole
+<p><strong>✏️ Discovery prompts for each item:</strong></p>
+<ul>
+<li>Matthew 5:3 opens Jesus's speech, and the check traces it forward to verse 7:28 — the whole
   Sermon on the Mount, not just the Beatitudes. Open the span and find every place the First
   level speech should close: look at 5:12–13 as well as 7:27–28 (7:28 is the narrator again).
-  What closing mark should be there, is it, and what does the check report when it is absent?
-- Luke 4:18 contains an Isaiah citation. Does Tamba use dialogue marks for narrator scripture
+  What closing mark should be there, is it, and what does the check report when it is absent?</li>
+<li>Luke 4:18 contains an Isaiah citation. Does Tamba use dialogue marks for narrator scripture
   citations? If not, what should you do with a stray opening <code>“</code> before the citation? Notice the
   check doesn't call this mark "unexpected" — it just treats it as a legitimate new opening and
   complains that <em>its</em> close is missing, wherever the next real closing mark happens to fall.
   What does that tell you about how much the checker actually "knows" about your language's
-  conventions?
-- John 3:10, 3:16, and 3:21 are three separate results, but open the whole span in one sitting.
+  conventions?</li>
+<li>John 3:10, 3:16, and 3:21 are three separate results, but open the whole span in one sitting.
   Verse 3:16 begins a new <code>\p</code> paragraph inside Jesus's speech. What character should open a
   continued paragraph of First level speech in Tamba? If you see a straight <code>"</code> (U+0022) there
   instead, will the check recognize it as the continuer? Once you spot the one broken mark, ask
   yourself: does fixing only that one character, then running the check again (close the
-  results panel and run it fresh, not "Rerun"), clear all three results, or just one?
-- Acts 2:25–28: Peter cites Psalm 16. In 2:25 an opening phrase is followed by a <code>\q1</code> line
+  results panel and run it fresh, not "Rerun"), clear all three results, or just one?</li>
+<li>Acts 2:25–28: Peter cites Psalm 16. In 2:25 an opening phrase is followed by a <code>\q1</code> line
   that opens both First and Second level (<code>“ ‘</code>), and the Second level runs as one continuous
   span across several paragraph breaks. Tamba's Second level has no continuer, and <code>TAMBA</code>
   (Phase A) passes the check with this span unbroken — so the paragraph breaks are not the
   problem. The lines Paratext lists under this result point at later verses (2:29, 2:34); open
-  them, but start from 2:25. Where should the Second level close, and is the closing mark there?
-- Romans 1:1 has no dialogue. How could <code>’</code> (U+2019) inside a word cause the check to report a
+  them, but start from 2:25. Where should the Second level close, and is the closing mark there?</li>
+<li>Romans 1:1 has no dialogue. How could <code>’</code> (U+2019) inside a word cause the check to report a
   quotation problem? Try the fix Lesson 2 taught for this exact situation (Word-medial
   punctuation in Language Settings) and re-run the check with a genuinely fresh run, not just
-  "Rerun" on the open panel. Does the result actually clear?</p>
+  "Rerun" on the open panel. Does the result actually clear?</li>
+</ul>
 <p><strong>Expected resolution (answer key):</strong></p>
 <table>
 <thead>
@@ -1251,40 +1281,84 @@ Clicking <strong>Rerun</strong> on the panel that is
 already open does not pick up your text changes. It keeps showing the old results, so a
 correct fix looks as if it failed.</p>
 </blockquote>
-<p><strong>Steps:</strong>
-1. Limit the scope to Matthew first. Work that book to zero results before expanding — Matthew
-   has no unresolvable cases, so a true zero is the right target there.
-2. Work through the results top-to-bottom.
-3. For each result: open the verse, classify it, take the appropriate action.
-   - <strong>Real error:</strong> edit the verse text to fix the mark, then close the results panel and run
-     the check again. (You make the edit yourself here because this is a practice project; on
-     a live project it goes back to the translation team.)
-   - <strong>Configuration problem:</strong> adjust the Quote marks tab or Quotation types tab, then close
-     the results panel and run the check again.
-     Do not edit the text to make marks disappear — fix the configuration instead.
-   - <strong>Neither (confirmed unresolvable):</strong> a quote-mark/apostrophe collision, like Romans 1:1.
-     Verify the flagged character is genuinely a word-medial apostrophe, then leave it — do not
-     keep trying configuration changes to clear it, and do not edit the text.
-4. After fixing a batch of real errors, close the results panel and run the check again from
-   Run basic checks to confirm the count drops.
-5. Once Matthew is clean, expand the scope one book at a time through the NT. When you reach
-   Romans, expect the count to stop at 1 (the 1:1 apostrophe) rather than reaching 0 — that
-   remaining result is correct, not a sign something is still wrong.
-6. When unsure whether a result is a real error or a configuration problem, look at how often
-   the same message appears: the same message repeated across many verses usually points to a
-   configuration gap; a one-off result usually points to a real error in that verse.
-7. Watch for <strong>linked results</strong>: a cluster of <em>different</em> messages at nearby verses — typically
-   an "opened"/"quote opened" message, followed by an "expected continuer" or "not closed"
-   message, followed by an orphaned "closing mark found without matching opening" further on —
-   usually traces back to one broken mark in the middle of the chain, not three separate errors.
-   Fix the one mark, close the results panel and run the check again, and confirm the whole
-   cluster clears together before treating any of
-   the other verses in the cluster as needing their own fix.</p>
-<p><strong>Completion criteria:</strong>
-- The Quotations check, run with only <strong>Quotations</strong> ticked, shows 0 results for every book
-  except Romans.
-- Romans shows exactly 1 result (the 1:1 apostrophe), verified as a genuine word-medial
-  apostrophe and documented rather than chased with further configuration changes.</p>
+<p><strong>Step 1</strong> — Clear Matthew.</p>
+<ol>
+<li>Limit the scope to Matthew.</li>
+<li>Work through the results from top to bottom.</li>
+<li>For each result, open the verse, decide which kind of result it is (see the table below),
+   and take the action for that kind.</li>
+<li>After fixing a batch, close the results panel and run the check again from Run basic checks.<ul>
+<li>The count drops.</li>
+</ul>
+</li>
+<li>Repeat until Matthew shows no results.</li>
+</ol>
+<blockquote>
+<p><strong>NOTE:</strong> Matthew has no unresolvable cases, so a true zero is the right target there.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Kind of result</th>
+<th>What to do</th>
+<th>What not to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real error</strong></td>
+<td>Edit the verse text to fix the mark. Then close the results panel and run the check again.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Configuration problem</strong></td>
+<td>Adjust the Quote marks tab or Quotation types tab. Then close the results panel and run the check again.</td>
+<td>Don't edit the text to make marks disappear.</td>
+</tr>
+<tr>
+<td><strong>Neither (confirmed unresolvable):</strong> a quote-mark/apostrophe collision, like Romans 1:1</td>
+<td>Verify the flagged character is genuinely a word-medial apostrophe, then leave it.</td>
+<td>Don't keep trying configuration changes to clear it, and don't edit the text.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>NOTE:</strong> You edit the text yourself here because this is a practice project. On a live
+project, a real error goes back to the translation team.</p>
+</blockquote>
+<p><strong>Step 2</strong> — Clear the rest of the New Testament.</p>
+<ol>
+<li>Expand the scope one book at a time through the NT.</li>
+<li>Clear each book the same way as Matthew.</li>
+<li>When you reach Romans, stop at 1 result.<ul>
+<li>The count stops at 1 (the 1:1 apostrophe) rather than 0. That remaining result is
+  correct, not a sign something is still wrong.</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>TIP — Real error or configuration problem?</strong> Look at how often the same message appears.
+The same message repeated across many verses usually points to a configuration gap. A one-off
+result usually points to a real error in that verse.</p>
+<p><strong>TIP — Watch for linked results.</strong> A cluster of <em>different</em> messages at nearby verses usually
+traces back to one broken mark in the middle of the chain, not three separate errors.
+Typically it is:</p>
+<ul>
+<li>an "opened"/"quote opened" message, followed by</li>
+<li>an "expected continuer" or "not closed" message, followed by</li>
+<li>an orphaned "closing mark found without matching opening" further on.</li>
+</ul>
+<p>Fix the one mark, close the results panel and run the check again. Confirm the whole cluster
+clears together before treating any of the other verses in the cluster as needing their own
+fix.</p>
+</blockquote>
+<p><strong>Completion criteria:</strong></p>
+<ul>
+<li>The Quotations check, run with only <strong>Quotations</strong> ticked, shows 0 results for every book
+  except Romans.</li>
+<li>Romans shows exactly 1 result (the 1:1 apostrophe), verified as a genuine word-medial
+  apostrophe and documented rather than chased with further configuration changes.</li>
+</ul>
 <p><img alt="The TAMBAB project in Paratext 9.5 after the four real errors are fixed, with Romans 1 open in the left pane. The Quotations check results panel on the right, headed 1 Item and TAMBAB; All Books; Checks run: Quotations, lists a single result: ROM 1:1, Closing quote [ ’ U+2019 ] found as a word medial character. Sometimes caused when a closing quote is incorrectly used as an apostrophe." src="../ss-04-final-results.png" /></p>
 <p><strong>✏️ Produce this (a mentor will review it).</strong> Submit your completed triage table
 (predictions + actual types) and a one-line note for each result on the action you took and why. The point a
@@ -1379,7 +1453,7 @@ with its own conventions and edge cases.</p>
         
         
           
-          <a href="../05-scenario-bank/" class="md-footer__link md-footer__link--next" aria-label="Next: Scenario Bank — Language Scenario Practice">
+          <a href="../05-scenario-bank-jb/" class="md-footer__link md-footer__link--next" aria-label="Next: Scenario Bank — Language Scenario Practice">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next

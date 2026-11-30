@@ -620,6 +620,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scenario-bank-jb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario Bank — Language Scenario Practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -979,16 +1007,20 @@ paragraph break. Navigate to:</p>
 <p>The tab has a grid with three rows and three columns. (If the project's <strong>Allow whitespace and
 invisible characters</strong> option is on, you will see a fourth column, "After Opening/Continuer and
 before Closing". This course doesn't cover it.)</p>
-<p><strong>Rows — nesting levels:</strong>
-- <strong>Quotes (First level)</strong> — primary speech
-- <strong>Quotes within Quotes (Second level)</strong> — speech embedded within a First level quotation
-- <strong>Quotes within Quotes within Quotes (Third level)</strong> — speech embedded within a Second level
-  quotation</p>
-<p><strong>Columns:</strong>
-- <strong>Opening</strong> — the character that starts a quotation at that level
-- <strong>Quote Continuer at new paragraph</strong> — the character repeated at the beginning of a new
-  paragraph when a quotation continues (many languages set this to <em>none</em>)
-- <strong>Closing</strong> — the character that ends a quotation at that level</p>
+<p><strong>Rows — nesting levels:</strong></p>
+<ul>
+<li><strong>Quotes (First level)</strong> — primary speech</li>
+<li><strong>Quotes within Quotes (Second level)</strong> — speech embedded within a First level quotation</li>
+<li><strong>Quotes within Quotes within Quotes (Third level)</strong> — speech embedded within a Second level
+  quotation</li>
+</ul>
+<p><strong>Columns:</strong></p>
+<ul>
+<li><strong>Opening</strong> — the character that starts a quotation at that level</li>
+<li><strong>Quote Continuer at new paragraph</strong> — the character repeated at the beginning of a new
+  paragraph when a quotation continues (many languages set this to <em>none</em>)</li>
+<li><strong>Closing</strong> — the character that ends a quotation at that level</li>
+</ul>
 <p><strong>The grid is never empty.</strong> As you saw in Lesson 1, a new project opens with Paratext's
 defaults: <code>“ “ ”</code> at First level, <code>‘ ‘ ’</code> at Second level, <code>“ “ ”</code> at Third level, and
 <code>p p/q1 b/q1</code> in the Continuer required at field. Your job is not to fill in a blank grid. It is
@@ -1051,16 +1083,18 @@ run on. Two ways to find them:</p>
 poetry, lists, or indented material has a longer list, but it is built the same way. Both
 exercises below give you the finished list for the project so you can concentrate on the
 mechanics; the <strong>Take it to your context</strong> task at the end asks you to derive one yourself.</p>
-<p>At the bottom of the dialog:
-- <strong>Example</strong> — a live text preview showing how your configured marks look in a sample
+<p>At the bottom of the dialog:</p>
+<ul>
+<li><strong>Example</strong> — a live text preview showing how your configured marks look in a sample
   passage. Use it to check that the marks sit together in the order you expect. It shows only
   the shapes, so it can't tell you which of two look-alike characters a cell holds; use
-  <strong>Alt+X</strong> in the cell for that.
-- <strong>Copy quote mark settings...</strong> button, at the bottom left — imports the quote marks from
+  <strong>Alt+X</strong> in the cell for that.</li>
+<li><strong>Copy quote mark settings...</strong> button, at the bottom left — imports the quote marks from
   another project (useful when a related project uses the same conventions). It copies the
   whole Quote marks tab, <strong>Continuer required at</strong> list included. After copying, check the
   grid cells and the list themselves, not the Example: the Example may still show the old
-  project's marks.</p>
+  project's marks.</li>
+</ul>
 <p><img alt="The Quote marks tab for a project still at Paratext 9.5's defaults. The three-row, three-column grid shows “ “ ” at First level, ‘ ‘ ’ at Second level and “ “ ” at Third level (Opening, Quote Continuer at new paragraph, Closing). Below the grid are the checkboxes and the Continuer required at field reading p p/q1 b/q1; the Example section and the Copy quote mark settings... button are at the bottom." src="../ss-02-quote-marks-tab-defaults.png" /></p>
 <p><strong>One more setting lives elsewhere, but it has a real limit.</strong> Some languages use the same
 character for two purposes: as the <strong>closing quotation mark</strong> at the single-quote level <em>and</em>
@@ -1149,20 +1183,22 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 <p><strong>Continuer required at:</strong> Tamba needs <code>p p/q1 m/q1 pi b/q1</code>. The default is
 <code>p p/q1 b/q1</code>; change it.</p>
 <p>So the First level already matches, and two continuer cells and the list do not.</p>
-<p><strong>Steps:</strong>
-1. Confirm the First level row: Opening <code>“</code> (Left double quotation mark, U+201C), Continuer <code>“</code>
-   (U+201C), Closing <code>”</code> (Right double quotation mark, U+201D). These match Tamba; leave them.
-2. Click the dropdown (▼) on the <strong>Quote Continuer at new paragraph</strong> cell for Second level.
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Confirm the First level row: Opening <code>“</code> (Left double quotation mark, U+201C), Continuer <code>“</code>
+   (U+201C), Closing <code>”</code> (Right double quotation mark, U+201D). These match Tamba; leave them.</li>
+<li>Click the dropdown (▼) on the <strong>Quote Continuer at new paragraph</strong> cell for Second level.
    Select <em>none</em>. Paratext sets the Third level continuer to <em>none</em> at the same time, so don't
-   be surprised when that cell changes by itself.
-3. Look at the <strong>Quote Continuer at new paragraph</strong> cell for Third level. It should now read
-   <em>none</em>; there is nothing to set there separately.
-4. Confirm the rest of the Second level (Opening <code>‘</code> U+2018, Closing <code>’</code> U+2019) and Third level
-   (Opening <code>“</code> U+201C, Closing <code>”</code> U+201D). These match Tamba; leave them.
-5. Check the <strong>Example</strong> section at the bottom of the dialog. The sample text should show
+   be surprised when that cell changes by itself.</li>
+<li>Look at the <strong>Quote Continuer at new paragraph</strong> cell for Third level. It should now read
+   <em>none</em>; there is nothing to set there separately.</li>
+<li>Confirm the rest of the Second level (Opening <code>‘</code> U+2018, Closing <code>’</code> U+2019) and Third level
+   (Opening <code>“</code> U+201C, Closing <code>”</code> U+201D). These match Tamba; leave them.</li>
+<li>Check the <strong>Example</strong> section at the bottom of the dialog. The sample text should show
    <code>“…‘…’…”</code> — curly double quotes at the outer level and curly single quotes for embedded
-   speech.
-6. In the <strong>Continuer required at</strong> field below the grid, replace <code>p p/q1 b/q1</code> with exactly:</p>
+   speech.</li>
+<li>In the <strong>Continuer required at</strong> field below the grid, replace <code>p p/q1 b/q1</code> with exactly:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p p/q1 m/q1 pi b/q1
 </code></pre></div>
 <p>Type it with single spaces between entries. Do not skip this step — see the table after
@@ -1297,20 +1333,22 @@ tab and compare each cell with Runda's conventions:</p>
 <p><strong>Continuer required at:</strong> Runda needs just <code>p</code>. The default is <code>p p/q1 b/q1</code>.</p>
 <p>Runda uses French-style guillemets at the first level, no continuation mark at the second
 level, and no Third level at all. Five cells and the list differ from the defaults.</p>
-<p><strong>Steps:</strong>
-1. Click the dropdown arrow (▼) on the <strong>Opening</strong> cell for First level. Select « from the
-   list.
-2. Click the dropdown arrow on the <strong>Quote Continuer at new paragraph</strong> cell for First level.
-   Select «.
-3. Click the dropdown arrow on the <strong>Closing</strong> cell for First level. Select ».
-4. Confirm the Second level Opening is ‘ (U+2018) and Closing is ’ (U+2019). Click the dropdown
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Click the dropdown arrow (▼) on the <strong>Opening</strong> cell for First level. Select « from the
+   list.</li>
+<li>Click the dropdown arrow on the <strong>Quote Continuer at new paragraph</strong> cell for First level.
+   Select «.</li>
+<li>Click the dropdown arrow on the <strong>Closing</strong> cell for First level. Select ».</li>
+<li>Confirm the Second level Opening is ‘ (U+2018) and Closing is ’ (U+2019). Click the dropdown
    arrow on the Second level <strong>Quote Continuer at new paragraph</strong> cell and select <em>none</em>. As in
-   Exercise 2.1, Paratext sets the Third level continuer to <em>none</em> at the same time.
-5. Set the Third level Opening and Closing cells to <em>none</em>, and check that its continuer cell
-   already reads <em>none</em>.
-6. Check the <strong>Example</strong> section at the bottom of the dialog. You should see «...» for First
-   level speech and ‘...’ for embedded speech.
-7. In the <strong>Continuer required at</strong> field, replace <code>p p/q1 b/q1</code> with just:</p>
+   Exercise 2.1, Paratext sets the Third level continuer to <em>none</em> at the same time.</li>
+<li>Set the Third level Opening and Closing cells to <em>none</em>, and check that its continuer cell
+   already reads <em>none</em>.</li>
+<li>Check the <strong>Example</strong> section at the bottom of the dialog. You should see «...» for First
+   level speech and ‘...’ for embedded speech.</li>
+<li>In the <strong>Continuer required at</strong> field, replace <code>p p/q1 b/q1</code> with just:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>p
 </code></pre></div>
 <p>Runda's text does use <code>\q1</code>/<code>\q2</code> poetry inside speech — Matthew 2:6 and 4:6 quote Scripture

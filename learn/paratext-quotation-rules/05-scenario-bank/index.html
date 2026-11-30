@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://competencies.languagetechnology.org/learn/paratext-quotation-rules/05-scenario-bank/">
       
       
-        <link rel="prev" href="../04-interpreting-and-clearing-the-check/">
+        <link rel="prev" href="../05-scenario-bank-jb/">
       
       
         <link rel="next" href="../07-quiz/">
@@ -447,6 +447,34 @@
     
   
     Lesson 4 — Interpreting and Clearing the Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scenario-bank-jb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario Bank — Language Scenario Practice
   
 
     
@@ -1007,10 +1035,12 @@ scenario, and don't do it in another project.</p>
 </table>
 <p>No Third level. First level opening mark <code>«</code> also appears at the start of continued paragraphs.</p>
 <p><strong>Starting state:</strong> Paratext's defaults. Run the Quotations check on all books before you change anything: it reports <strong>264 results</strong>. Most read "Second-level quote mark found without a preceding first-level quote: ‘"; there are also "Closing quote [ ’ U+2019 ] found as a word medial character" results (Matthew 1:1, for example).</p>
-<p><strong>Discovery prompts:</strong>
-- Most of the 264 results say a Second level <code>‘</code> has no First level quote around it. Velna's conventions use <code>‘</code> only inside <code>«…»</code> speech. What does that tell you about whether the check can see Velna's First level marks at the defaults? Is it the text or the settings that needs attention?
-- Velna uses <code>’</code> (U+2019) as both its Second level closing mark and as an apostrophe. Try adding <code>’</code> to Word-medial punctuation as Lesson 2 taught — does it actually clear the resulting check result here too?
-- How would you verify that the text contains <code>«</code> (U+00AB) rather than <code>&lt;&lt;</code> (two less-than signs)?</p>
+<p><strong>Discovery prompts:</strong></p>
+<ul>
+<li>Most of the 264 results say a Second level <code>‘</code> has no First level quote around it. Velna's conventions use <code>‘</code> only inside <code>«…»</code> speech. What does that tell you about whether the check can see Velna's First level marks at the defaults? Is it the text or the settings that needs attention?</li>
+<li>Velna uses <code>’</code> (U+2019) as both its Second level closing mark and as an apostrophe. Try adding <code>’</code> to Word-medial punctuation as Lesson 2 taught — does it actually clear the resulting check result here too?</li>
+<li>How would you verify that the text contains <code>«</code> (U+00AB) rather than <code>&lt;&lt;</code> (two less-than signs)?</li>
+</ul>
 <p><strong>Expected configuration:</strong></p>
 <table>
 <thead>
@@ -1062,12 +1092,14 @@ continuer means a mark is expected at every continued paragraph, same reasoning 
 Lesson 3). Tamba's other customization was Quotation from another source, for its unmarked
 narrator citations. Velna has no such exception, so every other type — Normal, Quotation from another source, Self quote, Potential,
 Indirect, Hypothetical — stays at its recommended default.</p>
-<p><strong>Check your work:</strong>
-- After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left?
-- Run the check on Luke. Verify that <code>«...»</code> speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses <code>’</code> for more than its Second level closing mark. It is also a glottal stop (at Matthew 1:1, Luke 1:1 and John 1:1, for example, though not at Mark 1:1) and appears in contractions (Matthew 1:6 and 1:20, for example), in narrative as well as in speech.
-- Confirm that the <code>’</code> used as a glottal stop or in a contraction is still flagged even after configuring Word-medial punctuation — that's the expected, confirmed outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in <a href="../02-setting-up-quote-marks/">Lesson 2, Exercise 2.3</a>: a <code>’</code> between two letters is word-medial; for a <code>’</code> at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any <code>’</code> you still couldn't account for would go to the translation team as a question; you don't decide it.
-- Confirm the First level Quote Continuer (<code>«</code>) at the start of continued paragraphs is not flagged as an unexpected mark.
-- Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on Matthew, Luke, and John. It should return clean once Continued quotation is set to Use quote marks — this check is separate from the apostrophe results above, which live in the Quotations check and remain regardless.</p>
+<p><strong>Check your work:</strong></p>
+<ul>
+<li>After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left?</li>
+<li>Run the check on Luke. Verify that <code>«...»</code> speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses <code>’</code> for more than its Second level closing mark. It is also a glottal stop (at Matthew 1:1, Luke 1:1 and John 1:1, for example, though not at Mark 1:1) and appears in contractions (Matthew 1:6 and 1:20, for example), in narrative as well as in speech.</li>
+<li>Confirm that the <code>’</code> used as a glottal stop or in a contraction is still flagged even after configuring Word-medial punctuation — that's the expected, confirmed outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in <a href="../02-setting-up-quote-marks/">Lesson 2, Exercise 2.3</a>: a <code>’</code> between two letters is word-medial; for a <code>’</code> at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any <code>’</code> you still couldn't account for would go to the translation team as a question; you don't decide it.</li>
+<li>Confirm the First level Quote Continuer (<code>«</code>) at the start of continued paragraphs is not flagged as an unexpected mark.</li>
+<li>Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on Matthew, Luke, and John. It should return clean once Continued quotation is set to Use quote marks — this check is separate from the apostrophe results above, which live in the Quotations check and remain regardless.</li>
+</ul>
 <hr />
 <h2 id="scenario-b-angle-bracket-guillemets-frenchgerman-style-with-nesting-reversal">Scenario B — Angle-bracket guillemets (French/German style with nesting reversal)<a class="headerlink" href="#scenario-b-angle-bracket-guillemets-frenchgerman-style-with-nesting-reversal" title="Permanent link">&para;</a></h2>
 <p><strong>Project:</strong> Menda New Testament (<code>MENDA</code>)</p>
@@ -1109,12 +1141,14 @@ Indirect, Hypothetical — stays at its recommended default.</p>
 <p>Note: At Second level Menda uses <strong>single guillemets in reversed order</strong> — the <code>›</code> (U+203A, right-pointing) opens the embedded speech and <code>‹</code> (U+2039, left-pointing) closes it. This is unusual and easy to get wrong.</p>
 <p>At Third level Menda returns to <strong>double guillemets</strong> — <code>«</code> opens and <code>»</code> closes, the same characters as First level. Third level is rare; John 19:21 is the key example.</p>
 <p><strong>Starting state:</strong> Paratext's defaults. Run the Quotations check on all books before you change anything: it reports <strong>"No errors found."</strong></p>
-<p><strong>Discovery prompts:</strong>
-- Menda's text is full of dialogue, and the check at the defaults says "No errors found." Why isn't that good news? Which of Menda's quote marks appear anywhere in Paratext's default grid?
-- Why might it be confusing that the opening mark for Second level is the right-pointing single guillemet? What would happen if you entered it in the Closing field by mistake?
-- How would you verify which direction the single guillemet in the text actually points? (Hint: open the <strong>Punctuation inventory</strong> or the <strong>Characters inventory</strong>. The upper pane always shows each character's Unicode value in its own column, so you can read 203A or 2039 there without selecting anything. Select a single guillemet and the lower pane lists the verses where it occurs, and in short verses you can see both marks of the pair. Or place the cursor just after the character and press <strong>Alt+X</strong> (Edit &gt; Show/hide Unicode) to show its code, then press <strong>Alt+X</strong> again to switch it back.)
-- If a verse shows <code>«Il a dit ‹oui›»</code> and the check flags Second level as having incorrect marks, what is the most likely cause?
-- John 19:21 nests speech three levels deep. What characters does Menda use at the Third level, and what might the check report at 19:21 if the Third level cells are left at the defaults?</p>
+<p><strong>Discovery prompts:</strong></p>
+<ul>
+<li>Menda's text is full of dialogue, and the check at the defaults says "No errors found." Why isn't that good news? Which of Menda's quote marks appear anywhere in Paratext's default grid?</li>
+<li>Why might it be confusing that the opening mark for Second level is the right-pointing single guillemet? What would happen if you entered it in the Closing field by mistake?</li>
+<li>How would you verify which direction the single guillemet in the text actually points? (Hint: open the <strong>Punctuation inventory</strong> or the <strong>Characters inventory</strong>. The upper pane always shows each character's Unicode value in its own column, so you can read 203A or 2039 there without selecting anything. Select a single guillemet and the lower pane lists the verses where it occurs, and in short verses you can see both marks of the pair. Or place the cursor just after the character and press <strong>Alt+X</strong> (Edit &gt; Show/hide Unicode) to show its code, then press <strong>Alt+X</strong> again to switch it back.)</li>
+<li>If a verse shows <code>«Il a dit ‹oui›»</code> and the check flags Second level as having incorrect marks, what is the most likely cause?</li>
+<li>John 19:21 nests speech three levels deep. What characters does Menda use at the Third level, and what might the check report at 19:21 if the Third level cells are left at the defaults?</li>
+</ul>
 <p><strong>Expected configuration:</strong></p>
 <table>
 <thead>
@@ -1169,12 +1203,14 @@ Potential/Indirect = Quote marks are optional; Hypothetical = Never use quote ma
 the scenario workflow still applies — open the tab, tick the enable checkbox, and verify with
 a check run — but for Menda that verification is the whole task; there
 is nothing to change.</p>
-<p><strong>Check your work:</strong>
-- Run the check on John (contains clear nested dialogue). Verify that <code>«...›...‹...»</code> structures pass without errors.
-- If the check fires on every Second level opening mark, the Opening and Closing fields for Second level are likely reversed. Confirm which character is right-pointing (<code>›</code>) and which is left-pointing (<code>‹</code>).
-- After entering Second level, check the Example section at the bottom. If › opens and ‹ closes in the example, you have the correct order. The visual difference between <code>›</code> and <code>‹</code> is easy to miss — use the Example to confirm the order, and press <strong>Alt+X</strong> in each cell to confirm the character (203A in Opening, 2039 in Closing; press <strong>Alt+X</strong> again to switch it back) before clicking OK.
-- John 19:21 contains Menda's rare Third level quotation. Verify it passes once Third level is configured — if 19:21 is flagged, check that the Third level cells really hold <code>«</code> and <code>»</code>, not the default <code>“</code> and <code>”</code>.
-- Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on John. It should return clean at recommended settings with no customization — if it doesn't, re-check your Quote marks tab entries first, since a character-level mistake there is more likely than a genuine need to customize types.</p>
+<p><strong>Check your work:</strong></p>
+<ul>
+<li>Run the check on John (contains clear nested dialogue). Verify that <code>«...›...‹...»</code> structures pass without errors.</li>
+<li>If the check fires on every Second level opening mark, the Opening and Closing fields for Second level are likely reversed. Confirm which character is right-pointing (<code>›</code>) and which is left-pointing (<code>‹</code>).</li>
+<li>After entering Second level, check the Example section at the bottom. If › opens and ‹ closes in the example, you have the correct order. The visual difference between <code>›</code> and <code>‹</code> is easy to miss — use the Example to confirm the order, and press <strong>Alt+X</strong> in each cell to confirm the character (203A in Opening, 2039 in Closing; press <strong>Alt+X</strong> again to switch it back) before clicking OK.</li>
+<li>John 19:21 contains Menda's rare Third level quotation. Verify it passes once Third level is configured — if 19:21 is flagged, check that the Third level cells really hold <code>«</code> and <code>»</code>, not the default <code>“</code> and <code>”</code>.</li>
+<li>Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on John. It should return clean at recommended settings with no customization — if it doesn't, re-check your Quote marks tab entries first, since a character-level mistake there is more likely than a genuine need to customize types.</li>
+</ul>
 <hr />
 <h2 id="scenario-c-two-opening-marks-at-first-level-stretch">Scenario C — Two opening marks at First level (stretch)<a class="headerlink" href="#scenario-c-two-opening-marks-at-first-level-stretch" title="Permanent link">&para;</a></h2>
 <p><strong>Project:</strong> Waku New Testament (<code>Waku</code>)</p>
@@ -1233,13 +1269,15 @@ inside the other. If Second level used <code>“ ”</code> as well, nothing wou
 belonged to, for the check or for a reader.</p>
 </blockquote>
 <p><strong>Starting state:</strong> Paratext's defaults. Run the Quotations check on all books before you change anything: it reports <strong>202 results</strong>. Most of them (191) read "Second-level quote mark found without a preceding first-level quote: ‘", starting at Matthew 2:6. The other 11 read "Third-level quote mark found without a preceding second-level quote: “" (Matthew 15:5 and Mark 12:36, for example).</p>
-<p><strong>Discovery prompts:</strong>
-- Most of the 202 results say a Second level <code>‘</code> has no First level quote around it. In Waku's conventions, <code>‘</code> only appears inside First level speech. So where is the First level these <code>‘</code> marks belong to? Compare the default grid with Waku's conventions level by level: which of Waku's First level opening marks is missing from the defaults? And why would a <code>“</code> inside one of those <code>‘</code> quotes then be reported as a Third level mark with no Second level around it?
-- Apart from the continuers, which of Waku's Opening and Closing cells already match the defaults? Would you still check each one?
-- Waku's First level has two opening marks. The Quote marks tab has one Opening cell per level. How does that one cell hold both?
-- Waku has no continuers at any level. What does that mean for the three continuer cells and for the <strong>Continuer required at</strong> list? Remember from Scenario B the order Paratext makes you do it in.
-- When the configured check reports a single result in one verse, which is more likely: a real error or a configuration problem? (Lesson 4, Exercise 4.2, step 6.)
-- You can't read Waku. If a result points at an em dash, what can you check for yourself, and what do you take to the translation team?</p>
+<p><strong>Discovery prompts:</strong></p>
+<ul>
+<li>Most of the 202 results say a Second level <code>‘</code> has no First level quote around it. In Waku's conventions, <code>‘</code> only appears inside First level speech. So where is the First level these <code>‘</code> marks belong to? Compare the default grid with Waku's conventions level by level: which of Waku's First level opening marks is missing from the defaults? And why would a <code>“</code> inside one of those <code>‘</code> quotes then be reported as a Third level mark with no Second level around it?</li>
+<li>Apart from the continuers, which of Waku's Opening and Closing cells already match the defaults? Would you still check each one?</li>
+<li>Waku's First level has two opening marks. The Quote marks tab has one Opening cell per level. How does that one cell hold both?</li>
+<li>Waku has no continuers at any level. What does that mean for the three continuer cells and for the <strong>Continuer required at</strong> list? Remember from Scenario B the order Paratext makes you do it in.</li>
+<li>When the configured check reports a single result in one verse, which is more likely: a real error or a configuration problem? (Lesson 4, Exercise 4.2, step 6.)</li>
+<li>You can't read Waku. If a result points at an em dash, what can you check for yourself, and what do you take to the translation team?</li>
+</ul>
 <p><strong>Expected configuration:</strong></p>
 <table>
 <thead>
@@ -1297,9 +1335,11 @@ rather than assume it is right.</p>
 has nothing to require. Do it in the same order: set all three continuers to <em>none</em> first, then
 clear the list. Paratext won't accept an empty list while any continuer is still set.</p>
 <p><img alt="The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”. Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty." src="../ss-05-waku-quote-marks.png" /></p>
-<p><strong>Check your work:</strong>
-- Before you run anything, press <strong>Alt+X</strong> in each cell you changed to confirm the character (press <strong>Alt+X</strong> again to switch it back). In the First level Opening cell, confirm that both marks are there: <code>“</code> (201C) and <code>—</code> (2014). An en dash <code>–</code> (U+2013) or a hyphen looks very like an em dash.
-- Run the Quotations check on all books. Confirmed on a real Paratext 9.5 build, the expected configuration gives exactly <strong>one result</strong>: <code>MRK 2:11</code>, "Opening quote mark found without matching closing quote mark: —". If you see more than that, compare your Quote marks tab with the expected configuration before you go any further.</p>
+<p><strong>Check your work:</strong></p>
+<ul>
+<li>Before you run anything, press <strong>Alt+X</strong> in each cell you changed to confirm the character (press <strong>Alt+X</strong> again to switch it back). In the First level Opening cell, confirm that both marks are there: <code>“</code> (201C) and <code>—</code> (2014). An en dash <code>–</code> (U+2013) or a hyphen looks very like an em dash.</li>
+<li>Run the Quotations check on all books. Confirmed on a real Paratext 9.5 build, the expected configuration gives exactly <strong>one result</strong>: <code>MRK 2:11</code>, "Opening quote mark found without matching closing quote mark: —". If you see more than that, compare your Quote marks tab with the expected configuration before you go any further.</li>
+</ul>
 <p><img alt="The Quotations check results panel for Waku across all books, showing a single result: MRK 2:11, Opening quote mark found without matching closing quote mark: —. Mark 2:11 is open in the text pane alongside." src="../ss-05-waku-mrk-2-11.png" /></p>
 <ul>
 <li>Classify the result, starting with what you can see for yourself. Your configuration matches
@@ -1419,7 +1459,7 @@ clear the list. Paratext won't accept an empty list while any continuer is still
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../04-interpreting-and-clearing-the-check/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lesson 4 — Interpreting and Clearing the Check">
+          <a href="../05-scenario-bank-jb/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Scenario Bank — Language Scenario Practice">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1429,7 +1469,7 @@ clear the list. Paratext won't accept an empty list while any continuer is still
                 Previous
               </span>
               <div class="md-ellipsis">
-                Lesson 4 — Interpreting and Clearing the Check
+                Scenario Bank — Language Scenario Practice
               </div>
             </div>
           </a>

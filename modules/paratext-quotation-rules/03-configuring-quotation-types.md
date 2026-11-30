@@ -338,15 +338,18 @@ grouped the results and framed your questions.
    source" set to "Use quote marks". Is this a real error or a configuration issue? What is the
    correct action?
 
-*You should be able to say:* (1) Indirect speech — set it to **Never use quote marks**: the
-check reports an error if marks appear unexpectedly and stays quiet when they are absent.
-(Tamba is not that language: in Exercise 3.2 you left Indirect at Quote marks are optional.) (2)
-Yes, it conflicts — "Never use quote marks" expects no marks at the start of a continued
-paragraph, so a repeated opening mark would be flagged; change Continued quotation to **Use
-quote marks**, as you did for Tamba in Exercise 3.2, so the continuer is expected at every
-continued paragraph. (3) A configuration issue — if the language doesn't mark narrator citations, change
-"Quotation from another source" to **Quote marks are optional** and re-run; fix the
-configuration rather than editing correct text.
+**You should be able to say:**
+
+1. Indirect speech — set it to **Never use quote marks**: the check reports an error if marks
+   appear unexpectedly and stays quiet when they are absent. (Tamba is not that language: in
+   Exercise 3.2 you left Indirect at Quote marks are optional.)
+2. Yes, it conflicts — "Never use quote marks" expects no marks at the start of a continued
+   paragraph, so a repeated opening mark would be flagged; change Continued quotation to **Use
+   quote marks**, as you did for Tamba in Exercise 3.2, so the continuer is expected at every
+   continued paragraph.
+3. A configuration issue — if the language doesn't mark narrator citations, change "Quotation
+   from another source" to **Quote marks are optional** and re-run; fix the configuration rather
+   than editing correct text.
 
 **✏️ Take it to your context.** For one real language you support, fill in the seven-type
 table with the setting you'd choose for each, and flag any type where the language diverges

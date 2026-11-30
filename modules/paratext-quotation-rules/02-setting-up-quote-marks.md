@@ -544,21 +544,23 @@ tabs, including the Continuer required at field, against the README convention t
    inside words as unclosed quotations. Can you make this result disappear through
    configuration, and if not, what should you actually do about it?
 
-*You should be able to say:* (1) In the **Quote marks tab** of the Quotation Rules dialog (☰ >
-Project settings > Quotation Rules) — `««` in the First level Opening cell, `»»` in the First
-level Closing cell, `«` in the Second level Opening cell, and `»` in the Second level Closing
-cell. (2) It is the character repeated at the start of each new paragraph when one speech spans
-multiple paragraphs; set it to *none* when the language doesn't repeat a mark at the head of a
-continued paragraph (Tamba and Runda at Second level — remember the defaults fill it, so you
-have to change it). If you fill it, you must also fill
-**Continuer required at** with the paragraph markers and marker transitions (e.g. `p p/q1`)
-where the continuer is expected; otherwise the check reads every continuer as a new opening
-mark that is never closed and floods a long speech with unclosed-quote results. (3) No — adding `’` to ☰ > Project
-settings > Language Settings > Other Characters tab > Word-medial punctuation does not suppress
-this result when `’` is also a configured quote mark (confirmed against real Paratext 9.5
-behavior). Treat each flagged instance as an expected false positive: open the verse, confirm
-it's a genuine apostrophe, and move past it during triage rather than searching for a setting
-that will clear it.
+**You should be able to say:**
+
+1. In the **Quote marks tab** of the Quotation Rules dialog (☰ > Project settings > Quotation
+   Rules) — `««` in the First level Opening cell, `»»` in the First level Closing cell, `«` in
+   the Second level Opening cell, and `»` in the Second level Closing cell.
+2. It is the character repeated at the start of each new paragraph when one speech spans
+   multiple paragraphs; set it to *none* when the language doesn't repeat a mark at the head of
+   a continued paragraph (Tamba and Runda at Second level — remember the defaults fill it, so
+   you have to change it). If you fill it, you must also fill **Continuer required at** with the
+   paragraph markers and marker transitions (e.g. `p p/q1`) where the continuer is expected;
+   otherwise the check reads every continuer as a new opening mark that is never closed and
+   floods a long speech with unclosed-quote results.
+3. No — adding `’` to ☰ > Project settings > Language Settings > Other Characters tab >
+   Word-medial punctuation does not suppress this result when `’` is also a configured quote
+   mark (confirmed against real Paratext 9.5 behavior). Treat each flagged instance as an
+   expected false positive: open the verse, confirm it's a genuine apostrophe, and move past it
+   during triage rather than searching for a setting that will clear it.
 
 **✏️ Take it to your context.** For one real language you support, write the three-row Quote
 marks table (First/Second/Third level, Opening / Continuer / Closing) as you believe it should

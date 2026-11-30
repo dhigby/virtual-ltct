@@ -53,6 +53,7 @@ No Third level. First level opening mark `«` also appears at the start of conti
 **Starting state:** Paratext's defaults. Run the Quotations check on all books before you change anything: it reports **264 results**. Most read "Second-level quote mark found without a preceding first-level quote: ‘"; there are also "Closing quote [ ’ U+2019 ] found as a word medial character" results (Matthew 1:1, for example).
 
 **Discovery prompts:**
+
 - Most of the 264 results say a Second level `‘` has no First level quote around it. Velna's conventions use `‘` only inside `«…»` speech. What does that tell you about whether the check can see Velna's First level marks at the defaults? Is it the text or the settings that needs attention?
 - Velna uses `’` (U+2019) as both its Second level closing mark and as an apostrophe. Try adding `’` to Word-medial punctuation as Lesson 2 taught — does it actually clear the resulting check result here too?
 - How would you verify that the text contains `«` (U+00AB) rather than `<<` (two less-than signs)?
@@ -90,6 +91,7 @@ narrator citations. Velna has no such exception, so every other type — Normal,
 Indirect, Hypothetical — stays at its recommended default.
 
 **Check your work:**
+
 - After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left?
 - Run the check on Luke. Verify that `«...»` speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses `’` for more than its Second level closing mark. It is also a glottal stop (at Matthew 1:1, Luke 1:1 and John 1:1, for example, though not at Mark 1:1) and appears in contractions (Matthew 1:6 and 1:20, for example), in narrative as well as in speech.
 - Confirm that the `’` used as a glottal stop or in a contraction is still flagged even after configuring Word-medial punctuation — that's the expected, confirmed outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in [Lesson 2, Exercise 2.3](02-setting-up-quote-marks.md): a `’` between two letters is word-medial; for a `’` at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any `’` you still couldn't account for would go to the translation team as a question; you don't decide it.
@@ -117,6 +119,7 @@ At Third level Menda returns to **double guillemets** — `«` opens and `»` cl
 **Starting state:** Paratext's defaults. Run the Quotations check on all books before you change anything: it reports **"No errors found."**
 
 **Discovery prompts:**
+
 - Menda's text is full of dialogue, and the check at the defaults says "No errors found." Why isn't that good news? Which of Menda's quote marks appear anywhere in Paratext's default grid?
 - Why might it be confusing that the opening mark for Second level is the right-pointing single guillemet? What would happen if you entered it in the Closing field by mistake?
 - How would you verify which direction the single guillemet in the text actually points? (Hint: open the **Punctuation inventory** or the **Characters inventory**. The upper pane always shows each character's Unicode value in its own column, so you can read 203A or 2039 there without selecting anything. Select a single guillemet and the lower pane lists the verses where it occurs, and in short verses you can see both marks of the pair. Or place the cursor just after the character and press **Alt+X** (Edit > Show/hide Unicode) to show its code, then press **Alt+X** again to switch it back.)
@@ -160,6 +163,7 @@ a check run — but for Menda that verification is the whole task; there
 is nothing to change.
 
 **Check your work:**
+
 - Run the check on John (contains clear nested dialogue). Verify that `«...›...‹...»` structures pass without errors.
 - If the check fires on every Second level opening mark, the Opening and Closing fields for Second level are likely reversed. Confirm which character is right-pointing (`›`) and which is left-pointing (`‹`).
 - After entering Second level, check the Example section at the bottom. If › opens and ‹ closes in the example, you have the correct order. The visual difference between `›` and `‹` is easy to miss — use the Example to confirm the order, and press **Alt+X** in each cell to confirm the character (203A in Opening, 2039 in Closing; press **Alt+X** again to switch it back) before clicking OK.
@@ -202,6 +206,7 @@ Third level quote never sits directly inside a First level one: there is always 
 **Starting state:** Paratext's defaults. Run the Quotations check on all books before you change anything: it reports **202 results**. Most of them (191) read "Second-level quote mark found without a preceding first-level quote: ‘", starting at Matthew 2:6. The other 11 read "Third-level quote mark found without a preceding second-level quote: “" (Matthew 15:5 and Mark 12:36, for example).
 
 **Discovery prompts:**
+
 - Most of the 202 results say a Second level `‘` has no First level quote around it. In Waku's conventions, `‘` only appears inside First level speech. So where is the First level these `‘` marks belong to? Compare the default grid with Waku's conventions level by level: which of Waku's First level opening marks is missing from the defaults? And why would a `“` inside one of those `‘` quotes then be reported as a Third level mark with no Second level around it?
 - Apart from the continuers, which of Waku's Opening and Closing cells already match the defaults? Would you still check each one?
 - Waku's First level has two opening marks. The Quote marks tab has one Opening cell per level. How does that one cell hold both?
@@ -249,6 +254,7 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 ![The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”. Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty.](assets/ss-05-waku-quote-marks.png)
 
 **Check your work:**
+
 - Before you run anything, press **Alt+X** in each cell you changed to confirm the character (press **Alt+X** again to switch it back). In the First level Opening cell, confirm that both marks are there: `“` (201C) and `—` (2014). An en dash `–` (U+2013) or a hyphen looks very like an em dash.
 - Run the Quotations check on all books. Confirmed on a real Paratext 9.5 build, the expected configuration gives exactly **one result**: `MRK 2:11`, "Opening quote mark found without matching closing quote mark: —". If you see more than that, compare your Quote marks tab with the expected configuration before you go any further.
 

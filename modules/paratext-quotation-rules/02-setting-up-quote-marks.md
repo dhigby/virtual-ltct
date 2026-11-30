@@ -59,12 +59,14 @@ invisible characters** option is on, you will see a fourth column, "After Openin
 before Closing". This course doesn't cover it.)
 
 **Rows — nesting levels:**
+
 - **Quotes (First level)** — primary speech
 - **Quotes within Quotes (Second level)** — speech embedded within a First level quotation
 - **Quotes within Quotes within Quotes (Third level)** — speech embedded within a Second level
   quotation
 
 **Columns:**
+
 - **Opening** — the character that starts a quotation at that level
 - **Quote Continuer at new paragraph** — the character repeated at the beginning of a new
   paragraph when a quotation continues (many languages set this to *none*)
@@ -141,6 +143,7 @@ exercises below give you the finished list for the project so you can concentrat
 mechanics; the **Take it to your context** task at the end asks you to derive one yourself.
 
 At the bottom of the dialog:
+
 - **Example** — a live text preview showing how your configured marks look in a sample
   passage. Use it to check that the marks sit together in the order you expect. It shows only
   the shapes, so it can't tell you which of two look-alike characters a cell holds; use
@@ -227,6 +230,7 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 So the First level already matches, and two continuer cells and the list do not.
 
 **Steps:**
+
 1. Confirm the First level row: Opening `“` (Left double quotation mark, U+201C), Continuer `“`
    (U+201C), Closing `”` (Right double quotation mark, U+201D). These match Tamba; leave them.
 2. Click the dropdown (▼) on the **Quote Continuer at new paragraph** cell for Second level.
@@ -341,6 +345,7 @@ Runda uses French-style guillemets at the first level, no continuation mark at t
 level, and no Third level at all. Five cells and the list differ from the defaults.
 
 **Steps:**
+
 1. Click the dropdown arrow (▼) on the **Opening** cell for First level. Select « from the
    list.
 2. Click the dropdown arrow on the **Quote Continuer at new paragraph** cell for First level.

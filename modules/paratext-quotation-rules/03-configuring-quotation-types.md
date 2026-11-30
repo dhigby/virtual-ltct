@@ -228,8 +228,8 @@ The check reports **25 results**, of two kinds:
 
 Compare them with Step 1: the type named in square brackets is one of the two whose recommended
 setting doesn't match Tamba's conventions. All 25 come from the Quotation types check; the
-Quotations check has nothing to report on `TAMBA` once the Quote marks tab is set as in Lesson
-2. If your count is different, compare your Quote marks tab with Exercise 2.1 before going on.
+Quotations check has nothing to report on `TAMBA` once the Quote marks tab is set as in Lesson 2.
+If your count is different, compare your Quote marks tab with Exercise 2.1 before going on.
 
 **Step 3** — Check the recommended setting for **Self quote** against item 4.
 

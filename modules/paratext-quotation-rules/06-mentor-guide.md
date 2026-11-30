@@ -110,6 +110,7 @@ Do **not** enter Tamba's conventions in Quotation Rules at this stage. The proje
 The course requires two states of the Tamba project:
 
 **Phase A — Lessons 1–3 (Paratext defaults)**
+
 - Quote marks tab: Paratext's defaults (`“ “ ”` / `‘ ‘ ’` / `“ “ ”`, Continuer required at `p p/q1 b/q1`)
 - Quotation types tab: Use recommended settings, check off
 - Text: correct marks, no deliberate errors
@@ -117,6 +118,7 @@ The course requires two states of the Tamba project:
 Make Phase A available before learners begin Lesson 1 (Step 5). Learners correct the defaults themselves during Lessons 2–3.
 
 **Phase B — Lesson 4 (configured + seeded errors)**
+
 - Quote marks tab: fully configured per the Tamba settings above (Exercise 2.1 values), Continuer required at `p p/q1 m/q1 pi b/q1`
 - Quotation types tab: recommended defaults with two customizations — Quotation from another source = **Quote marks are optional** and Continued quotation = **Use quote marks** (the Exercise 3.2 result). Every other type stays at its recommended setting, including Indirect = **Quote marks are optional** and Self quote = Use quote marks.
 
@@ -239,8 +241,8 @@ Removing the learner doesn't delete the copies on their own computer. They can d
 
 1. **Put back the text.** Open **☰ > Project > Project history...**, click your `## Course starting state (defaults)` entry (if there's more than one, use the newest), then click **Revert Books...**. In **Select which books to restore**, click **All Books**, then **OK**. This undoes the learner's text edits (Lesson 4 fixes, scenario edits).
 2. **Set the Quotation Rules back by hand.** Open **☰ > Project settings > Quotation Rules** and set it to that project's starting state:
-   - **`TAMBA`, `RUNDA`, `VELNA`, `MENDA`, `Waku`:** the Paratext defaults (see the table in the Overview). Quote marks `“ “ ”` / `‘ ‘ ’` / `“ “ ”`, Continuer required at `p p/q1 b/q1`. Quotation types tab: **Use recommended settings**, with the check box off. You can use **Copy quote mark settings...** from another project still at the defaults; it brings the Continuer required at list across too. Confirm the list reads correctly afterwards, and check the cells rather than the Example box, which may still show the old marks.
-   - **`TAMBAB`:** Tamba's configured settings (the README's Tamba table and the Phase B description in Step 4). Quote marks `“ “ ”` / `‘` *none* `’` / `“` *none* `”`, Continuer required at `p p/q1 m/q1 pi b/q1`. Quotation types tab: **Custom settings**, check box on, with the Exercise 3.2 settings (two changes; Indirect stays at **Quote marks are optional**). **Copy quote mark settings...** from a project at this state brings the list across with the marks; confirm the list reads correctly afterwards.
+    - **`TAMBA`, `RUNDA`, `VELNA`, `MENDA`, `Waku`:** the Paratext defaults (see the table in the Overview). Quote marks `“ “ ”` / `‘ ‘ ’` / `“ “ ”`, Continuer required at `p p/q1 b/q1`. Quotation types tab: **Use recommended settings**, with the check box off. You can use **Copy quote mark settings...** from another project still at the defaults; it brings the Continuer required at list across too. Confirm the list reads correctly afterwards, and check the cells rather than the Example box, which may still show the old marks.
+    - **`TAMBAB`:** Tamba's configured settings (the README's Tamba table and the Phase B description in Step 4). Quote marks `“ “ ”` / `‘` *none* `’` / `“` *none* `”`, Continuer required at `p p/q1 m/q1 pi b/q1`. Quotation types tab: **Custom settings**, check box on, with the Exercise 3.2 settings (two changes; Indirect stays at **Quote marks are optional**). **Copy quote mark settings...** from a project at this state brings the list across with the marks; confirm the list reads correctly afterwards.
 3. **Check Language Settings where the course has learners change them.** Open **☰ > Project settings > Language Settings > Other Characters** and make sure **Word-medial punctuation** is back to its starting state (empty) on the projects where learners add `’`: `RUNDA` (Exercise 2.3), `VELNA` (Scenario A) and `TAMBAB` (Exercise 4.1, item 5).
 4. Click **OK**, then Send/Receive the project.
 

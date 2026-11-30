@@ -234,14 +234,15 @@ Quotations check has nothing to report on `TAMBA` once the Quote marks tab is se
 **Step 3** — Check the recommended setting for **Self quote** against item 4.
 
 1. Open the Quotation types tab again.
-2. Look at **Self quote**. It already reads **Use quote marks**, which is what item 4 asks for,
-   so it needs no change.
-3. Read the count in brackets beside it (the Content section above explains these counts).
-   With the check enabled, `TAMBA` shows **Self quote (0)**. Paratext finds no self-quotes in
-   Tamba's books, so this setting has nothing to act on in this project, whatever it is set to.
+2. Look at **Self quote**.
+    - It already reads **Use quote marks**, which is what item 4 asks for, so leave it.
+3. Read the count in brackets beside it.
+    - `TAMBA` shows **Self quote (0)**.
 
-The habit still matters: check every default against the convention, leave it when it already
-fits, and use the counts to see how much text each setting can touch.
+**NOTE** Paratext finds no self-quotes in Tamba's books, so this setting has nothing to act on
+here, whatever it is set to. The habit still matters: check every default against the
+convention, leave it when it already fits, and use the counts to see how much text each setting
+can touch.
 
 **Step 4** — Make the two changes from Step 1, with the dialog still open:
 

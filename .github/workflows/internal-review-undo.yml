@@ -1,0 +1,59 @@
+name: Undo internal-review actions
+
+# The Author's answer to the agent internal review (internal-review.yml): a comment on the
+# course's pull request such as
+#
+#     undo 3
+#     undo 2, 5
+#
+# reverts exactly those numbered actions on the course branch (scripts/review_undo.py) and
+# replies with what happened. No git needed (INTENT.md: no step may require it).
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: internal-review-undo-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  undo:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, 'undo') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+               github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.issue.number }}
+      COMMENT: ${{ github.event.comment.body }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Undo the requested actions
+        run: |
+          branch=$(gh pr view "$PR" --json headRefName --jq .headRefName)
+          git checkout "$branch"
+          git config user.name "LTC internal review (agent)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
+          python scripts/review_undo.py "$COMMENT" > "$RUNNER_TEMP/undo.md"
+          status=$?
+          set -e
+          git push origin "HEAD:$branch"
+          { echo "Undo result:"; echo; cat "$RUNNER_TEMP/undo.md"; } > "$RUNNER_TEMP/reply.md"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/reply.md"
+          gh workflow run pages.yml --ref main || true
+          exit $status

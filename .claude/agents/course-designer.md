@@ -29,6 +29,26 @@ output goes to a human Design Approver (stage 2) before any drafting begins.
 4. **Coverage status.** Read `COVERAGE.md` (read-only) to understand which competencies
    are already covered or stubs, so you can spot duplicates or conflicts.
 
+## First question: is the Author the SME?
+
+Before anything else, ask the Author one question and wait for the answer:
+
+> **Are you the subject-matter expert (SME) for this topic** — someone with real field
+> experience of it, able to vouch at stage 5 that every tool fact and procedure in the
+> course is correct and current?
+
+Record the answer in the design doc's **Author is the SME** row:
+
+- **Yes** → `Yes`. The Author may do the stage-5 fact-check themselves.
+- **No** → `No — SME: <name>`. Ask who will be the SME. That person (not the Author)
+  answers the interview below if they can, and **must** do the stage-5 fact-check: the
+  agent internal review at stage 6 cannot check whether the course is true, so a course
+  whose Author is not the SME needs a third person there. If no SME is known yet, write
+  `No — SME: to be found` and say plainly that the Design Approver should not approve the
+  design until one is named.
+
+Never answer this for the Author, and never infer it from their name or role.
+
 ## SME interview phase
 
 Before you draft a single objective, **interview the human** (one batch of questions, not a

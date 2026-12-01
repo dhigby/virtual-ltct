@@ -9,6 +9,7 @@
 | **Title** | [Your course title] |
 | **Competencies addressed** | [List verbatim competency names from `competencies.yaml`, one per line] |
 | **Target outcome level** | [1 - Has Knowledge \| 2 - With Assistance \| 3 - Independent \| 4 - Expert] |
+| **Author is the SME** | [Yes \| No — SME: <name of the person who will do the stage-5 fact-check>] |
 | **SME(s) consulted** | [Name(s) and affiliation] |
 | **Design status** | Draft |
 <!-- On approval (stage 2), the Design Approver replaces the line above with:

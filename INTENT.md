@@ -50,7 +50,7 @@ A single repository that is the **source of truth** for two products: the **curr
 | --- | --- |
 | **Department staff (language technology use)** | To author, revise and test courses in a range of roles, without learning git. Practising consultants, not developers. |
 | **Seed Company (external partner)** | To review existing courses, possibly to author their own content here, and to enrol, follow and manage their own learners in the training system. An outside organisation working in the same repo and on the same platform. |
-| **Design approver, internal reviewer, pilot coordinator, publisher** | An unambiguous "it's your turn, here's what to check." |
+| **Design approver, SME, pilot coordinator, publisher** | An unambiguous "it's your turn, here's what to check." |
 | **Maintainer (currently Doug)** | Board admin, merge rights, and tooling that doesn't need babysitting. |
 
 **Learners and the people who support them** — hundreds now, thousands in time:
@@ -76,7 +76,7 @@ A single repository that is the **source of truth** for two products: the **curr
 - **The Moodle app** — the Android/iOS client and the route to offline learning. Its push notifications run through Moodle HQ's app plans; the free plan covers 50 active devices a month, so notification reach at scale is a cost decision.
 - **Community platform** — undecided: a standing community course inside Moodle, or a bolt-on such as Discourse or Matrix signed in through Moodle. See **Open questions**.
 - **Cypher for Business** — where the ~23 legacy courses were delivered, and now winding down. Nothing new is published there. Those courses keep their `cypher:` link and stay `Online`; bringing their content home is the [backfill](process/backfill.md) workstream.
-- **Claude Code** — the working environment: the commands, session hooks and seven agents.
+- **Claude Code** — the working environment: the commands, session hooks and eight agents.
 - **Notion** — retired as of 2026-06-18. Not a live dependency.
 
 ## Constraints
@@ -96,7 +96,7 @@ Hard, in roughly descending order of "breaking this breaks the point of the repo
 - **Every change to Moodle must survive an upgrade.** Upstream security and feature releases have to apply cleanly, so every change we make to Moodle's behaviour is configuration, a maintained plugin, or a plugin of our own built on Moodle's extension points. We never edit vendored code, whether that is core, a bundled theme or a third-party plugin, and we never patch it at deploy time.
 - **Standardisation is the point — resist per-course special cases.** A course that needs its own bespoke structure, or its own exception to the process, erodes the very thing this repo exists to provide. The same goes for partner organisations: one set of roles and one structure, not a custom setup per partner. An organisation-only course is one standard variant any organisation may have, not a special case.
 - **Generated artefacts are never hand-edited** (`COVERAGE.md`, the published site, the published Moodle courses). Hand-editing a generated file makes the generator a liar.
-- **Review must be independent.** A course needs at least two humans; the approver and internal reviewer cannot be the author.
+- **Review must be independent.** A course needs at least two independent reviews; the approver and internal reviewer cannot be the author.
 - **One course at a time.** An ordered queue, not parallel commitments — half-finished courses help nobody. _(assumption: worth revisiting now that up to ten people may be contributing.)_
 - **Unlisted is not secret.** The review sites are _unlisted_, which is not the same as secret, and must never be described as secret.
 - **The learner view is a disclosure boundary and fails closed.** A quiz whose answer key can't be cleanly separated is withheld entirely, not partially stripped. Never optimise this into "strip what we can." On Moodle, answer keys travel only inside question data, never in page HTML.
@@ -167,6 +167,12 @@ Note what is deliberately **not** on this list. The published competency site is
   - **The video is on the course's front page.** It goes in the course's `README.md` above its first `##` heading, which the publisher sends to Moodle as the course description. It gives a learner the overview and what to expect, and lets someone see a course isn't for them before they start it. A separate intro module was rejected, because it would oblige more content when the video should be the intro's only content.
   - **Nothing in flight changes.** A course drafted before this decision may keep the video in lesson 1: the checks accept it there, and the publisher copies it to the course description. Video scripts are unchanged, because the video's purpose is unchanged.
   - **The catalogue shows it too.** When the public competency site lists courses (spec 017), each entry shows the course's overview video.
+- **2026-12-01 — An agent does the stage-6 internal review.** A trial of agent reviews showed one could take a human reviewer's place, and agent review exists to reduce the team's work, not add to it. Doug decided:
+  - **It replaces the human internal reviewer, and counts as one of the two independent reviews.** The constraint now reads "two independent reviews" rather than "two humans"; the Design Approver's is the other. Stage 5 stays human: the agent can judge whether a course teaches, not whether it is true.
+  - **It is a full review, not a pre-review, and it starts by itself** when the SME posts their stage-5 pass on the tracker issue (`.github/workflows/internal-review.yml`).
+  - **Its result is action, not advice.** It fixes what it finds, one numbered commit per action, and its report lists every action. The Author undoes any they disagree with by commenting `undo N` on the pull request, with no git (`internal-review-undo.yml`), then merges. It never edits local-language data or tool facts the SME confirmed; those it flags.
+  - **The Author says at stage 1 whether they are the SME.** Many are, and that is not prevented. When the Author isn't, the design names the SME, who must do stage 5, because then that is the only time someone who knows the subject reads the finished course.
+  - **No second trial first.** The first course through the new stage 6 is the trial; its report is read closely.
 
 ## Open questions
 

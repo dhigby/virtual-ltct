@@ -223,6 +223,28 @@ def title_of(md_text, fallback):
     return m.group(1).strip() if m else fallback
 
 
+# An H1 that already numbers itself: "Lesson 3 — …", "Module 2: …", "MODULE 1: …", "3. …".
+NUMBERED_TITLE_RE = re.compile(
+    r"^(?:(?:lesson|module|unit|part|section)\s+\d+[a-z]?\b|\d+[a-z]?[.):]\s)", re.I)
+
+
+def self_numbered(title):
+    return bool(NUMBERED_TITLE_RE.match(title))
+
+
+def lesson_title(md_text, fallback, number, course_numbers_itself=False):
+    """A lesson's name in Moodle: `Lesson N: <H1>`, so "in lesson 3 we learned…" can be
+    found in the course index. `number` is the lesson's position, which is also its section
+    number. A course whose lessons already number their own H1s (the template's
+    `# Lesson 1: …`, a legacy `# Module 2: …`, `# 3. …`) keeps its own scheme: if any lesson
+    does, none is renumbered, so one course never shows "Module 4" beside "Lesson 5".
+    """
+    title = title_of(md_text, fallback)
+    if course_numbers_itself or self_numbered(title):
+        return title
+    return "Lesson %d: %s" % (number, title)
+
+
 H2_RE = re.compile(r"^## ", re.M)
 
 
@@ -370,12 +392,16 @@ class Payload:
         others = [p for p in included if not is_lesson(p.name)]
 
         sections, pages, quizzes, used_assets = [], {}, [], {}
+        numbers_itself = any(
+            self_numbered(title_of(p.read_text(encoding="utf-8", errors="replace"), p.stem))
+            for p in lessons)
         for n, p in enumerate(lessons, start=1):
             mod, html = self._page(p, asset_by_rel, module_ids, excluded_names, used_assets)
             raw = p.read_text(encoding="utf-8", errors="replace")
+            mod["name"] = lesson_title(raw, p.stem, n, numbers_itself)
             sections.append({
                 "number": n,
-                "name": title_of(raw, p.stem),
+                "name": mod["name"],
                 "minutes": minutes_of(raw),
                 "time_text": time_text_of(raw),
                 "modules": [mod],

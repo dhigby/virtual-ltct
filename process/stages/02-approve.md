@@ -30,6 +30,10 @@ Read `modules/<slug>/00-design.md` and check:
 5. **SME grounding.** The SME knowledge notes section contains real field detail, not
    placeholders.
 6. **Competency names** match `competencies.yaml` verbatim.
+7. **Who is the SME.** The **Author is the SME** row reads `Yes`, or `No — SME: <name>`
+   with a real person named. Don't approve `No — SME: to be found`: stage 6 is an agent
+   review, so when the Author isn't the SME, the stage-5 SME is the only person who checks
+   that the course is true.
 
 **To approve:** in the same PR, edit the design doc's status line to:
 

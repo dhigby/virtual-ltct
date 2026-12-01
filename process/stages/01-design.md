@@ -27,6 +27,12 @@ or `4 - Expert` — the CBC level a learner stands at **after** finishing the co
 
 The agent will:
 
+0. **Ask whether you are the SME for this topic** (someone with real field experience of
+   it, able to vouch that every tool fact is correct). Answer honestly. If you are, say so
+   and you may do the stage-5 fact-check yourself. If you aren't, name the person who will
+   be; they must do stage 5, because stage 6 is an agent review that checks whether the
+   course teaches, not whether it is true. The answer goes in the design doc's **Author is
+   the SME** row.
 1. Read the competency descriptor(s) under [`competencies/`](../../competencies/) and lift
    learning objectives from their observable criteria / activity ladders.
 2. **Interview you (the SME).** Answer its questions about real field cases, common learner

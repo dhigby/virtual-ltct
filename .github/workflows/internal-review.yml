@@ -1,0 +1,122 @@
+name: Internal review (agent)
+
+# Stage 6, run by an agent instead of a human reviewer (INTENT.md, decision 2026-12-01).
+#
+# Starts by itself when the SME posts their pass on the course's tracker issue, in the
+# format stage 5 already prescribes:
+#
+#     SME fact-check: pass — <name>, <YYYY-MM-DD>
+#
+# The agent (.claude/agents/internal-reviewer.md) fixes what it finds as one numbered
+# commit per action, the workflow pushes them to the course branch, and the report lands
+# on the course's pull request. The Author reads it and answers `undo 3` for anything they
+# disagree with (internal-review-undo.yml), then merges.
+#
+# Run it by hand from the Actions tab (Run workflow, give the course slug) for a tracker
+# issue that predates the issue form and so does not name its slug, or to re-run a review.
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Course folder slug (the folder under modules/)
+        required: true
+
+permissions:
+  contents: write        # push the agent's commits to the course branch
+  pull-requests: write   # post the report on the PR
+  issues: write          # tell the tracker issue where the report is
+  actions: write         # ask pages.yml to rebuild the review site
+  id-token: write        # claude-code-action
+
+concurrency:
+  group: internal-review-${{ github.event.issue.number || inputs.slug }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    # Only an SME pass on a course tracker issue (not a PR), from someone with write
+    # access, starts a paid run. startsWith is case-insensitive in Actions expressions.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.issue.pull_request &&
+       contains(github.event.issue.labels.*.name, 'course-production') &&
+       startsWith(github.event.comment.body, 'SME fact-check: pass') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+                github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r publish-requirements.txt
+
+      # Which course? The tracker's issue form records it under "Course folder slug".
+      # Read through env, never interpolated into the script, so issue text can't run.
+      - name: Find the course, its branch and its pull request
+        id: course
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_SLUG: ${{ inputs.slug }}
+        run: |
+          slug="$INPUT_SLUG"
+          if [ -z "$slug" ]; then
+            slug=$(python -c 'import os,re; m=re.search(r"### Course folder slug\s*\n+\s*(\S[^\n]*)", os.environ.get("ISSUE_BODY","")); print(m.group(1).strip() if m else "")')
+          fi
+          folder=$(python scripts/course_stage.py --resolve "$slug" 2>/dev/null || true)
+          if [ -z "$folder" ]; then
+            msg="The agent internal review could not tell which course this tracker is for. A maintainer can start it from the Actions tab: **Internal review (agent) → Run workflow**, giving the course slug."
+            [ -n "$ISSUE" ] && gh issue comment "$ISSUE" --body "$msg"
+            echo "::error::no course for slug '$slug'"; exit 1
+          fi
+          branch=$(python scripts/course_stage.py --branch-for "$folder")
+          pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            msg="The agent internal review needs an open pull request from \`$branch\`, and there isn't one. Open it (or ask the maintainer), then start the review from the Actions tab."
+            [ -n "$ISSUE" ] && gh issue comment "$ISSUE" --body "$msg"
+            echo "::error::no open PR for $branch"; exit 1
+          fi
+          { echo "folder=$folder"; echo "branch=$branch"; echo "pr=$pr"; } >> "$GITHUB_OUTPUT"
+
+      - name: Check out the course branch
+        run: |
+          git checkout "${{ steps.course.outputs.branch }}"
+          git config user.name "LTC internal review (agent)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are the stage 6 internal review for the course in `modules/${{ steps.course.outputs.folder }}/`.
+            Read `.claude/agents/internal-reviewer.md` and follow it exactly.
+            You are already on the course branch, `${{ steps.course.outputs.branch }}`. Commit each action as that file says; do not push.
+            Write your report to `${{ runner.temp }}/internal-review-report.md`.
+          claude_args: |
+            --model claude-opus-5-5
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(python scripts/check_course_package.py:*),Bash(python scripts/quiz_parse.py:*)"
+
+      - name: Push the actions and post the report
+        if: always() && steps.course.outputs.pr != ''
+        run: |
+          pr="${{ steps.course.outputs.pr }}"
+          report="${{ runner.temp }}/internal-review-report.md"
+          git push origin "HEAD:${{ steps.course.outputs.branch }}"
+          if [ -s "$report" ]; then
+            gh pr comment "$pr" --body-file "$report"
+            [ -n "$ISSUE" ] && gh issue comment "$ISSUE" --body "The agent internal review has run. Its report, and every change it made, is on pull request #$pr. The Author reads it, comments \`undo N\` there for anything to put back, then merges."
+          else
+            gh pr comment "$pr" --body "The agent internal review did not finish, so there is no report. See the workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+          # A push with this workflow's token does not start pages.yml, so ask for the
+          # review site rebuild explicitly; reviewers then read the corrected course.
+          gh workflow run pages.yml --ref main || true

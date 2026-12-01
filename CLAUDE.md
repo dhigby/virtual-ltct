@@ -26,7 +26,7 @@ are not comfortable with git. So before doing any course work:
 4. **Do the current stage only.** The eight stages are *gates* — no drafting before the
    design is approved, no publishing before the pilot.
 5. **Route authoring through the stage's agent** (`course-designer`, `module-author`,
-   `quiz-writer`, `video-script-writer`, `alignment-reviewer`) and the matching
+   `quiz-writer`, `video-script-writer`, `alignment-reviewer`, `internal-reviewer`) and the matching
    `process/stages/<NN>-*.md` how-to, rather than free-typing content.
 
 **You do the git; you explain the git.** After any branch operation, say in one plain
@@ -110,7 +110,7 @@ alignment check → SME fact-check → internal review → pilot → publish —
 [`process/stages/`](process/stages/). Each course has one **Course production tracker**
 issue on the board; its checkboxes are the per-course to-do list. The
 [`/next-step`](.claude/commands/next-step.md) command tells a contributor exactly where a
-course is and what to run next. Seven per-stage subagents live in
+course is and what to run next. Eight per-stage subagents live in
 [`.claude/agents/`](.claude/agents/).
 
 **Board "Module Status" values** (the pipeline vocabulary):
@@ -419,6 +419,11 @@ constructing it — the host changes when the server moves.
   only with `--apply --confirm <code>`; people are masked unless `--show-people`.
 - `admin_files.py` — `ltct_admin.py`'s offline half: file validation, the path guard that
   refuses any git tree, masking and the confirmation code. Not run directly.
+- `review_undo.py` — reverts numbered stage-6 agent-review actions when the Author
+  comments `undo N` on a course PR; run by `.github/workflows/internal-review-undo.yml`.
+  The review itself is `.github/workflows/internal-review.yml`, which starts when the SME
+  posts `SME fact-check: pass` on the tracker issue and needs the `ANTHROPIC_API_KEY`
+  repository secret.
 - `spec_status.py` — spec-kit progress (spec, plan, tasks done) for every spec across every
   local branch and worktree; `--best` keeps each spec's most advanced state. Read-only.
 - `gen_site.py` — `mkdocs-gen-files` build hook; generates the site pages + nav from

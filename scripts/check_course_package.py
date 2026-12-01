@@ -44,6 +44,7 @@ MODULES = REPO / "modules"
 
 TIME_RE = re.compile(r"^\*\*Estimated time:\*\*\s*(\d+)\s*minutes", re.MULTILINE)
 DESIGN_STATUS_RE = re.compile(r"^\|\s*\*\*Design status\*\*\s*\|(.+)\|", re.MULTILINE)
+AUTHOR_SME_RE = re.compile(r"^\|\s*\*\*Author is the SME\*\*\s*\|(.+)\|", re.MULTILINE)
 ANSWER_KEY_RE = re.compile(r"^\s*1\.\s*\S+(\s*\\?\|\s*\d+\.\s*\S+)+", re.MULTILINE)
 THRESHOLD_RE = re.compile(r"\b\d{1,3}\s*%|\bto pass\b", re.IGNORECASE)
 
@@ -315,6 +316,18 @@ def check_course(folder):
                 errors.append(f"{slug}/00-design.md: malformed design status '{status}' "
                               f"(expected 'Draft', 'Draft (<note>)', or "
                               f"'Approved by <name> on <YYYY-MM-DD>')")
+        # Stage 6 is an agent review, which cannot check that a course is true; so a course
+        # whose Author is not the SME needs a named third person at stage 5. Asked while the
+        # design is a draft, which is when the Design Approver can still act on it; designs
+        # approved before 2026-12-01 don't have the row and are not nagged about it.
+        sme = AUTHOR_SME_RE.search(text)
+        answer = sme.group(1).strip() if sme else ""
+        draft = bool(m) and m.group(1).strip().startswith("Draft")
+        if draft and not retrofit and not re.match(
+                r"(Yes\b|No\b.*SME:\s*(?!to be found)\S)", answer, re.I):
+            warnings.append(f"{slug}/00-design.md: the '**Author is the SME**' row is "
+                            f"missing or unanswered -- 'Yes', or 'No -- SME: <name>' "
+                            f"(see process/stages/05-sme-factcheck.md)")
 
     # --- lessons + scenario bank: duration header ---
     timed = [p for name, p in files.items()

@@ -13,10 +13,17 @@ detail against reality.
 
 ## Who does this
 
-An SME with real field experience in this course's domain. **The Author may act as SME
-only if the Internal Reviewer (stage 6) is a different person** — a course must not be
-authored, fact-checked, and reviewed by one person alone. If you don't have the expertise,
-route to a colleague SME; the design doc's "SME(s) consulted" field is a starting point.
+An SME with real field experience in this course's domain. The design doc's
+**Author is the SME** row, answered at stage 1, says who:
+
+- **`Yes`**: the Author may do this fact-check themselves.
+- **`No — SME: <name>`**: **that person does it, not the Author.** This matters more now
+  that stage 6 is an agent review: the agent checks whether the course *teaches*, not
+  whether it is *true*, so when the Author isn't the SME, this stage is the only time
+  someone who knows the subject reads the finished course.
+
+Posting the pass comment below is also what **starts the stage-6 agent review**, so post
+it only when the course really is accurate.
 
 ## How
 

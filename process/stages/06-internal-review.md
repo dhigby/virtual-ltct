@@ -1,47 +1,76 @@
 # Stage 6 — Internal review
 
-**Board status:** `Internal Review` · **Who:** Internal Reviewer (**not** the Author) · **Tool:** PR review
+**Board status:** `Internal Review` · **Who:** the `internal-reviewer` agent, then the Author · **Tool:** automatic, on the course's pull request
 
-A final human read for pedagogy, tone, and learner-readiness before the course is piloted.
-This is **not** a re-run of the alignment or SME checks — trust those; look at the things a
-machine and a fact-checker can't.
+The final read for pedagogy, tone, consistency and learner-readiness before the course is
+piloted. An **agent** does this review, not a person (decided 2026-12-01; see
+[`INTENT.md`](../../INTENT.md)). It counts as one of the course's two independent reviews;
+the Design Approver's sign-off at stage 2 is the other.
+
+The agent doesn't just comment: **it makes the fixes itself**, and its report lists every
+change it made. You read the report and put back anything you disagree with.
 
 ## Entry criteria
 
 - Alignment check passed ([stage 4](04-alignment.md)) and SME fact-check passed
-  ([stage 5](05-sme-factcheck.md)), with both recorded on the tracker issue.
+  ([stage 5](05-sme-factcheck.md)).
+- The course has an open pull request from its `course/<slug>` branch.
 - Move the board status to `Internal Review`.
 
-## How
+## How it starts
 
-Use both surfaces, for different questions:
+**By itself.** When the SME posts `SME fact-check: pass — …` on the tracker issue (stage
+5), the review starts within a minute or two. It takes several minutes. When it finishes:
 
-- **The review site** --
-  `https://competencies.languagetechnology.org/review/<course-slug>/` -- for the reading
-  experience. This is the one that tells you whether it *teaches*.
-- **The PR's "Files changed" tab** -- for what actually changed since last time, and to
-  leave line-by-line comments.
+- its changes are on the course branch, one per numbered action;
+- its **report** is a comment on the course's pull request;
+- the tracker issue gets a note pointing at the report;
+- the review site rebuilds, so you can read the corrected course.
 
-Read as if you were the learner:
+If it doesn't start (for example, an older tracker issue that doesn't record the course's
+folder slug), a maintainer starts it from the repo's **Actions** tab: **Internal review
+(agent) → Run workflow**, giving the slug. The same button re-runs a review.
 
-- Does it teach, or just inform? Does each lesson set up the task, teach the minimum, and
-  hand off to practice?
-- Is the tone right for adult professional learners?
-- Is anything confusing, out of order, or assuming knowledge a learner at this outcome
-  level won't have?
-- Are the scenario bank and mentor guide usable by a real facilitator?
-- **Can every screenshot still be read as learners will get it?** The review site shows the
-  full-size originals, but learners get a lighter copy. Ask the author (or a maintainer) to
-  run `python scripts/moodle_payload.py --slug <slug> --out <a folder outside the repo>`
-  and open its `assets/` folder. Check every label, menu and field the lesson text names.
-  If one is unreadable, the fix is to rename that file to `<name>.full.png` and update its
-  link (see stage 3e), not to recapture it.
+## What it does and doesn't touch
 
-Leave comments; when it's ready, **approve and merge the PR**. That merge is the exit
-signal for this stage.
+It **fixes**: wording, clarity, order, tone, consistent terms, formatting, broken
+cross-references, a missing or mislabelled Connect / Content / Challenge / Change phase, an
+ambiguous quiz question or an implausible wrong answer, a lesson that doesn't match the quiz
+or scenario that tests it.
+
+It **never changes**, and lists under *Needs a person* instead:
+
+- anything in or about a local language (it cannot read these languages);
+- tool facts the SME confirmed at stage 5: versions, menu paths, settings, procedure steps;
+- the design: objectives, competencies, target level, the lesson list;
+- which answer is correct in the quiz;
+- field stories, beyond grammar.
+
+The full rules are in [`.claude/agents/internal-reviewer.md`](../../.claude/agents/internal-reviewer.md).
+
+## What the Author does
+
+1. **Read the report** on the pull request. Each change has a number, the file, what
+   changed and why. To see a change in place, open the PR's **Commits** list: each one is
+   titled `Internal review #N: …`.
+2. **Undo anything you disagree with** by commenting on the pull request:
+
+   ```
+   undo 3
+   ```
+
+   or `undo 2, 5` for several. A minute or so later a reply says what was undone. No git
+   needed. If a reply says a change could not be undone automatically, a later change
+   touched the same lines: undo that one first, or ask the maintainer.
+3. **Answer the *Needs a person* items.** Send tool-fact questions to the SME; deal with
+   the rest yourself.
+4. **Merge the pull request** when you're satisfied. That merge is the exit signal for
+   this stage.
 
 ## Exit criteria
 
+- The agent's report is on the pull request.
+- Every *Needs a person* item is answered.
 - The course PR is merged to `main`.
 
 ## Then

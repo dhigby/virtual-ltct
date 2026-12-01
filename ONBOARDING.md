@@ -52,7 +52,7 @@ set of files a finished course has.
   pipeline and pick one.
 - **The board** — the "LTC Training Modules" GitHub Project. Each course has one tracker
   issue with a stage checklist.
-- **The seven agents** (in Claude Code, via the Agent tool):
+- **The eight agents** (in Claude Code, via the Agent tool):
   | Agent | Does |
   | --- | --- |
   | `course-designer` | Writes the design doc (stage 1) |
@@ -60,6 +60,7 @@ set of files a finished course has.
   | `quiz-writer` | Writes the quiz (stage 3) |
   | `video-script-writer` | Writes the overview video script (stage 3) |
   | `alignment-reviewer` | Checks content vs. design (stage 4) |
+  | `internal-reviewer` | Reviews and fixes the finished course (stage 6); starts by itself when the SME check passes |
   | `coverage-strategist` | Recommends what to work on next |
   | `content-backfiller` | Imports legacy Cypher content (backfill) |
 

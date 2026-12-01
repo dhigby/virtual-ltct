@@ -43,7 +43,7 @@ Every content course moves through eight stages. Each has a one-page how-to unde
 | 3 | [Draft](stages/03-draft.md) | Author | `module-author`, `quiz-writer`, `video-script-writer` agents | Drafting |
 | 4 | [Alignment check](stages/04-alignment.md) | Author | `alignment-reviewer` agent | Drafting |
 | 5 | [SME fact-check](stages/05-sme-factcheck.md) | SME | Verify tools/facts/field detail | SME Check |
-| 6 | [Internal review](stages/06-internal-review.md) | Internal Reviewer | Review PR + merge | Internal Review |
+| 6 | [Internal review](stages/06-internal-review.md) | `internal-reviewer` agent, then Author | Starts automatically; Author reads the report, undoes what they disagree with, merges | Internal Review |
 | 7 | [Pilot](stages/07-pilot.md) | Pilot Coordinator | Run with one learner | Pilot |
 | 8 | [Record & publish](stages/08-publish.md) | Publisher | Record the video(s), `/publish-to-moodle` | Publishing → Online |
 
@@ -77,14 +77,15 @@ If you are looking at a board that still shows the old four values
 ## Roles
 
 Roles are **hats, not headcount** — one person can wear several, but a course needs at
-least two humans so that review is independent.
+least two independent reviews: the Design Approver's (stage 2) and the agent internal
+review (stage 6).
 
 | Role | Responsibility | Independence rule |
 | --- | --- | --- |
 | **Author** | Runs the authoring agents, drafts and revises the package. | — |
 | **Design Approver** | Signs off `00-design.md` before drafting begins. | Must not be the Author. |
-| **SME** | Verifies technical/field accuracy at stage 5. | May be the Author only if the Internal Reviewer is someone else. |
-| **Internal Reviewer** | Reviews the finished package for pedagogy and learner-readiness; merges the PR. | Must not be the Author. |
+| **SME** | Verifies technical/field accuracy at stage 5. | May be the Author when the Author is the SME for the topic (asked at stage 1); otherwise must be the person the design names. |
+| **Internal Reviewer** | The `internal-reviewer` agent: reviews the finished package for pedagogy and learner-readiness, fixes what it finds, reports every action. The Author then merges the PR. | An agent, so never the Author. |
 | **Pilot Coordinator** | Recruits one learner, gathers pilot feedback, confirms fixes. | — |
 | **Publisher** | Records the video and publishes the course to Moodle; sets the course Online. | — |
 | **Maintainer** | Board admin (fields, statuses), merge rights, label management. Currently Doug. | — |
@@ -94,7 +95,7 @@ Fill in your team's actual people here:
 | Person | Default hats |
 | --- | --- |
 | _(name)_ | _(e.g. Author, SME)_ |
-| _(name)_ | _(e.g. Internal Reviewer, Design Approver)_ |
+| _(name)_ | _(e.g. Design Approver)_ |
 
 ## One issue per course
 

@@ -268,8 +268,9 @@ only for configuration problems.
    put in the `“` (U+201C), close the results panel, run the check again, and both results
    should clear together. (On a live project the correction goes back to the translation team.)
 2. Once the team has confirmed the text, the remaining results are about the settings, not the
-   text — review each to find the missing rule or setting (e.g. a Quotation types setting that
-   doesn't match how the language uses marks there), adjust, and re-run until they clear. If any
+   text — review each to find the missing rule or setting (e.g. a **Continuer required at** list
+   that is missing a paragraph marker the text continues at), adjust, and re-run until they
+   clear. If any
    of them is the apostrophe collision from Lesson 2, that is the third case: verify it and
    document it.
 3. Most likely a stray opening `‘` with no First level speech around it, perhaps copied from a

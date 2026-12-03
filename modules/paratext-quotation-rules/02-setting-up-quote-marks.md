@@ -43,8 +43,8 @@ Hold those in mind. Two of the three exercises in this lesson are exactly these 
 ## Content
 
 *Configuring the Quote marks tab is the first half of the **Translation Tools** competency's
-"use and troubleshoot" skill for this check. Get the characters right here and the
-default-settings results from Lesson 1 disappear.*
+"use and troubleshoot" skill for this check. Get the characters and the **Continuer required
+at** list right here and the default-settings results from Lesson 1 disappear.*
 
 The **Quote marks** tab tells Paratext which characters your language uses to open and close
 quotations at each nesting level, and which character (if any) continues a speech across a

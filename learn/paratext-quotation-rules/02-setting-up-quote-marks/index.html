@@ -95,7 +95,7 @@
             
   <strong>Draft under review.</strong>
   Not published material, and not part of the LT Consultant competency framework.
-  Built from <code>main</code>.
+  Built from <code>course/paratext-quotation-rules</code>.
 
           </div>
           
@@ -923,7 +923,7 @@
 
 
   
-    <a href="https://github.com/dhigby/virtual-ltct/edit/main/modules/paratext-quotation-rules/02-setting-up-quote-marks.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/dhigby/virtual-ltct/edit/course/paratext-quotation-rules/modules/paratext-quotation-rules/02-setting-up-quote-marks.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1017,8 +1017,7 @@ yellow help pane at the bottom of the dialog.</p>
 has no way to tell a continuer <code>“</code> at the head of a paragraph from a brand-new opening <code>“</code>, so
 it reads every one as a fresh quotation that is never closed. A long speech that runs across
 many paragraphs — the Sermon on the Mount, for instance — then produces an unclosed-quote
-result at every paragraph, even though the continuer cell is filled in correctly. (Confirmed
-against Paratext 9.5.)</p>
+result at every paragraph, even though the continuer cell is filled in correctly.</p>
 <p>The <strong>Continuer required at</strong> field supplies the <em>where</em>. It is a space-separated list of
 paragraph-marker contexts. Each entry takes one of two shapes:</p>
 <ul>
@@ -1075,8 +1074,7 @@ kind of ambiguous character — <strong>☰ &gt; Project settings &gt; Language 
 tab, <strong>Word-medial punctuation</strong> — and its own help text describes it as telling the checker to
 treat a listed character as part of a word rather than punctuation when it sits between two
 letters.</p>
-<p><strong>Verified on Paratext 9.5, this does <em>not</em> work for a character that is also a configured
-quote mark.</strong> Adding <code>’</code> to Word-medial punctuation has no effect on the "Closing quote [ ’ U+2019 ]
+<p><strong>This does <em>not</em> work for a character that is also a configured quote mark.</strong> Adding <code>’</code> to Word-medial punctuation has no effect on the "Closing quote [ ’ U+2019 ]
 found as a word medial character" result when <code>’</code> is also set as a Second (or Third) level closing mark
 — the check keeps flagging every genuine apostrophe, with or without the setting. Once a
 character is claimed as a quote mark in the Quotation Rules dialog, that classification appears
@@ -1109,8 +1107,7 @@ and it can come up late in a project. You'll see this firsthand in the third exe
   character alone does nothing; with the list empty, every continuer is reported as an unclosed
   opening mark.</li>
 <li>When a closing-quote character doubles as an apostrophe, Word-medial punctuation in Language
-  Settings does <strong>not</strong> suppress the resulting check result (confirmed against real Paratext
-  9.5 behavior) — treat every such flag as an expected false positive to verify and set aside
+  Settings does <strong>not</strong> suppress the resulting check result — treat every such flag as an expected false positive to verify and set aside
   during triage, not a configuration problem to fix.</li>
 </ul>
 <h2 id="challenge">Challenge<a class="headerlink" href="#challenge" title="Permanent link">&para;</a></h2>
@@ -1266,8 +1263,8 @@ without matching opening…" at Matthew 5:10.</p>
 <p><img alt="The Quotations check results panel for RUNDA, all books, with the project still at Paratext 9.5's default Quotation Rules. The count reads 1110 results. The visible rows include &quot;Closing quote … found as a word medial character&quot; (naming ’ U+2019 in square brackets) results and &quot;Second-level quote mark found without a preceding first-level quote: ‘&quot; at Matthew 2:6 and 4:4." src="../ss-02-runda-default-results.png" /></p>
 <p>Two different things are behind these results. The flood of word-medial messages comes from
 the text using the same character, <code>’</code>, for more than one job: it is the Second level closing
-mark, and Runda's text also uses it as an apostrophe, in contractions and possibly for a glottal
-stop. Each of those is reported as a closing quote in the middle of a word, which is why most of
+mark, and Runda's text also uses it as an apostrophe, in contractions and possessives. Each of
+those is reported as a closing quote in the middle of a word, which is why most of
 the 1110 results are that one message. The rest come from the settings: Runda's First level
 marks are guillemets, and guillemets aren't in Paratext's defaults. Close the results panel.</p>
 <p><strong>Now correct the defaults.</strong> Navigate to ☰ &gt; Project settings &gt; Quotation Rules &gt; Quote marks
@@ -1383,8 +1380,7 @@ your description of it.</p>
 <h3 id="exercise-23-the-word-medial-punctuation-conflict-and-its-limit">Exercise 2.3 — The word-medial punctuation conflict (and its limit)<a class="headerlink" href="#exercise-23-the-word-medial-punctuation-conflict-and-its-limit" title="Permanent link">&para;</a></h3>
 <p>Recall from the Content section: some languages use the same character as a <strong>closing mark</strong>
 at the single-quote level <em>and</em> as an <strong>apostrophe</strong> within words. Paratext has a field that
-looks designed for exactly this — but verified against real Paratext 9.5 behavior, it does not
-actually resolve the conflict when that character is also a quote mark. This exercise walks you
+looks designed for exactly this, but it does not actually resolve the conflict when that character is also a quote mark. This exercise walks you
 through the setting so you can see that limitation firsthand, rather than assuming it works
 because the field exists.</p>
 <p><strong>☰ &gt; Project settings &gt; Language Settings</strong>, then click the <strong>Other Characters</strong> tab. This tab
@@ -1416,12 +1412,13 @@ you already saw its footprint in the results at the end of Exercise 2.2.</p>
 </ol>
 <p><img alt="The Quotation Rules dialog for RUNDA on the Quote marks tab with Exercise 2.2's settings (First level « « », Second level ‘ none ’, Third level none in all three cells, Continuer required at reading p), a yellow warning triangle in the Second level Closing cell, a Language Settings... link above the Closing column, and the hover message &quot;This is also a word-medial character in the Language settings dialog: ’ U+2019 (in square brackets). Unique characters are recommended.&quot; visible." src="../ss-02-apostrophe-warning.png" /></p>
 <ol>
-<li>Re-run the quotation check (a full re-run, not just "Rerun" on an already-open results
-   panel) on a chapter that has both apostrophes and single-quote speech.</li>
+<li>Close the results panel and run the Quotations check again on Matthew (<strong>Current Book</strong>,
+   with Matthew open), as at the end of Exercise 2.2. Don't click <strong>Rerun</strong> on an open results
+   panel: it doesn't pick up the new setting. Compare the new results with the 252 you got
+   there.</li>
 <li><strong>Observe that the apostrophes are still flagged.</strong> The check keeps reporting "Closing quote
    [ ’ U+2019 ] found as a word medial character" for every genuine apostrophe, exactly as before you added
-   the setting. This is the expected, confirmed outcome — not a sign you configured something
-   wrong.</li>
+   the setting. This is the expected outcome, not a sign you configured something wrong.</li>
 <li><strong>Now look at Matthew 5:3 and 5:10.</strong> The same collision has a second, nastier face. In
    <em>don’t</em> the <code>’</code> sits between two letters, so the check at least recognizes it as
    word-medial and says so. In <code>righteousness’ sake</code> (5:10) the <code>’</code> is at the <strong>end</strong> of the word
@@ -1467,7 +1464,8 @@ you can raise it, but you don't make it, and it isn't something you configure yo
 Orthography changes are sometimes made right up to typesetting, so it is worth raising even
 late in a project: it's the only path that actually eliminates the false positives rather than
 just documenting them.</p>
-<p>A good concrete recommendation: <strong><code>ʼ</code> (U+02BC MODIFIER LETTER APOSTROPHE)</strong>. It's the character
+<p>If the team asks what the options are, one to mention is <strong><code>ʼ</code> (U+02BC MODIFIER LETTER
+APOSTROPHE)</strong>. It's the character
 the Unicode Standard itself recommends for an apostrophe functioning as a letter — marking a
 glottal stop or similar — as distinct from <code>’</code> (U+2019), which is meant for punctuation
 (closing a quotation, or a generic typographic apostrophe in running prose). Visually it's a
@@ -1514,7 +1512,7 @@ tabs, including the Continuer required at field, against the README convention t
    floods a long speech with unclosed-quote results.</li>
 <li>No — adding <code>’</code> to ☰ &gt; Project settings &gt; Language Settings &gt; Other Characters tab &gt;
    Word-medial punctuation does not suppress this result when <code>’</code> is also a configured quote
-   mark (confirmed against real Paratext 9.5 behavior). Treat each flagged instance as an
+   mark. Treat each flagged instance as an
    expected false positive: open the verse, confirm it's a genuine apostrophe, and move past it
    during triage rather than searching for a setting that will clear it.</li>
 </ol>
@@ -1524,7 +1522,8 @@ be configured, then open the project's Quote marks tab and mark every cell that 
 on many projects that means cells still at Paratext's defaults. If any level has a continuer, open the longest speech in the project's text,
 list every paragraph marker that appears inside it, and draft the <strong>Continuer required at</strong>
 list from that — bare markers for paragraphs, pairs for the transitions. Note any character
-that doubles as an apostrophe — that's your word-medial punctuation candidate.</p>
+that doubles as an apostrophe: the check will flag it, no setting clears it, and it is the
+collision to raise with the translation team.</p>
 <p><strong>Next step.</strong> The Quote marks tab tells Paratext <em>which characters</em> are quote marks. In
 <a href="../03-configuring-quotation-types/">Lesson 3</a> you give it the second input — the <strong>Quotation
 types</strong> tab, which tells the check <em>when</em> marks are expected for each kind of speech.</p>

@@ -95,7 +95,7 @@
             
   <strong>Draft under review.</strong>
   Not published material, and not part of the LT Consultant competency framework.
-  Built from <code>main</code>.
+  Built from <code>course/paratext-quotation-rules</code>.
 
           </div>
           
@@ -867,7 +867,7 @@
 
 
   
-    <a href="https://github.com/dhigby/virtual-ltct/edit/main/modules/paratext-quotation-rules/04-interpreting-and-clearing-the-check.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/dhigby/virtual-ltct/edit/course/paratext-quotation-rules/modules/paratext-quotation-rules/04-interpreting-and-clearing-the-check.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -936,12 +936,11 @@ disappear — that corrupts the translation to quiet a tool.</em></p>
 both a Second (or Third) level closing mark and a word-medial apostrophe, Paratext's
 Word-medial punctuation setting (Language Settings &gt; Other Characters) — which looks built for
 exactly this — does not actually suppress the resulting "closing quote found as a word medial
-character" flag, confirmed against real Paratext 9.5 behavior. There is no text fix (the
-apostrophe is correct) and no configuration fix (the setting doesn't take effect once the
-character is already a quote mark). The correct action is to verify the flagged instance really
-is a genuine apostrophe, then leave it and move on — document it for whoever inherits the
-project rather than losing time hunting for a setting that doesn't exist. You'll meet this
-exact case in Exercise 4.1, item 5.</p>
+character" flag, as you saw in Lesson 2. There is no text fix (the apostrophe is correct) and
+no configuration fix (the setting doesn't take effect once the character is already a quote
+mark). The correct action is to verify the flagged instance really is a genuine apostrophe,
+then leave it and move on — document it for whoever inherits the project rather than losing
+time hunting for a setting that doesn't exist.</p>
 <p>The one real fix is upstream of the check entirely: a different, unique character for the
 apostrophe — Lesson 2 recommends <code>ʼ</code> (U+02BC MODIFIER LETTER APOSTROPHE), the character Unicode
 itself designates for an apostrophe functioning as a letter rather than as punctuation. That
@@ -961,7 +960,7 @@ gap</strong>; a one-off result usually points to a <strong>real error</strong> i
 <li>Almost every result is one of two types: real error (fix the text) or configuration problem
   (fix the Quote marks tab or Quotation types tab).</li>
 <li>Never edit correct text to make a result disappear — fix the configuration instead.</li>
-<li>The one confirmed exception: a quote-mark/apostrophe character collision. Neither fix
+<li>The one exception: a quote-mark/apostrophe character collision. Neither fix
   applies — verify it's genuine, document it, and move on.</li>
 <li>Work book by book — Matthew first, then expand. A full-NT result list is overwhelming; a
   single-book list is actionable.</li>
@@ -1056,10 +1055,14 @@ prediction for every row should you read the discovery prompts and open the vers
   problem. The lines Paratext lists under this result point at later verses (2:29, 2:34); open
   them, but start from 2:25. Where should the Second level close, and is the closing mark there?</li>
 <li>Romans 1:1 has no dialogue. How could <code>’</code> (U+2019) inside a word cause the check to report a
-  quotation problem? Try the fix Lesson 2 taught for this exact situation (Word-medial
-  punctuation in Language Settings) and re-run the check with a genuinely fresh run, not just
-  "Rerun" on the open panel. Does the result actually clear?</li>
+  quotation problem? Remember what happened in Lesson 2, Exercise 2.3, when you added <code>’</code> to
+  Word-medial punctuation. Is there a setting or a text change that would clear this result?</li>
 </ul>
+<blockquote>
+<p><strong>Stop here.</strong> Write your prediction and your reasoning for every row before you read the
+answers below. The point of the exercise is the reasoning, and it is lost once you have seen
+the answers.</p>
+</blockquote>
 <p><strong>Expected resolution (answer key):</strong></p>
 <table>
 <thead>
@@ -1093,7 +1096,7 @@ prediction for every row should you read the discovery prompts and open the vers
 <tr>
 <td>5</td>
 <td>Neither — confirmed unresolvable</td>
-<td>The <code>’</code> (U+2019) in Romans 1:1 is a genuine apostrophe inside a word, which Paratext reads as the Second level closing mark with no matching opener. Adding <code>’</code> to ☰ &gt; Project settings &gt; Language Settings &gt; Other Characters &gt; Word-medial punctuation looks like the fix (and is what Lesson 2 teaches), but confirmed against real Paratext 9.5 behavior, it does <strong>not</strong> suppress this result — the check keeps flagging it even after the setting is saved and a fully fresh check is run. There is no text change to make either (the apostrophe is correct as written). Verify the character really is a word-medial apostrophe, then leave the result and move on; note it for anyone else who picks up this project so they don't re-attempt the same fix.</td>
+<td>The <code>’</code> (U+2019) in Romans 1:1 is a genuine apostrophe inside a word, which Paratext reads as the Second level closing mark with no matching opener. Adding <code>’</code> to ☰ &gt; Project settings &gt; Language Settings &gt; Other Characters &gt; Word-medial punctuation looks like the fix, but as you saw in Lesson 2, Exercise 2.3, it does <strong>not</strong> suppress this result — the check keeps flagging it even after the setting is saved and a fully fresh check is run. There is no text change to make either (the apostrophe is correct as written). Verify the character really is a word-medial apostrophe, then leave the result and move on; note it for anyone else who picks up this project so they don't re-attempt the same fix.</td>
 </tr>
 </tbody>
 </table>

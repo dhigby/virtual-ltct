@@ -969,8 +969,8 @@ language uses, in place of the ones Paratext chose.</p>
 <p>Hold those in mind. Two of the three exercises in this lesson are exactly these situations.</p>
 <h2 id="content">Content<a class="headerlink" href="#content" title="Permanent link">&para;</a></h2>
 <p><em>Configuring the Quote marks tab is the first half of the <strong>Translation Tools</strong> competency's
-"use and troubleshoot" skill for this check. Get the characters right here and the
-default-settings results from Lesson 1 disappear.</em></p>
+"use and troubleshoot" skill for this check. Get the characters and the <strong>Continuer required
+at</strong> list right here and the default-settings results from Lesson 1 disappear.</em></p>
 <p>The <strong>Quote marks</strong> tab tells Paratext which characters your language uses to open and close
 quotations at each nesting level, and which character (if any) continues a speech across a
 paragraph break. Navigate to:</p>
@@ -1149,8 +1149,8 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 </tr>
 </tbody>
 </table>
-<p><strong>Continuer required at:</strong> Tamba needs <code>p p/q1 m/q1 pi b/q1</code>. The default is
-<code>p p/q1 b/q1</code>; change it.</p>
+<p><strong>Continuer required at:</strong> Tamba needs <code>p p/q1 b/q1 pi m/q1</code>. The default is
+<code>p p/q1 b/q1</code>, so add <code>pi m/q1</code> to the end of it.</p>
 <p>So the First level already matches, and two continuer cells and the list do not.</p>
 <p><strong>Steps:</strong></p>
 <ol>
@@ -1166,14 +1166,15 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 <li>Check the <strong>Example</strong> section at the bottom of the dialog. The sample text should show
    <code>“…‘…’…”</code> — curly double quotes at the outer level and curly single quotes for embedded
    speech.</li>
-<li>In the <strong>Continuer required at</strong> field below the grid, replace <code>p p/q1 b/q1</code> with exactly:</li>
+<li>In the <strong>Continuer required at</strong> field below the grid, type a space and <code>pi m/q1</code> after
+   <code>p p/q1 b/q1</code>, so the field reads exactly:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p p/q1 m/q1 pi b/q1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p p/q1 b/q1 pi m/q1
 </code></pre></div>
 <p>Type it with single spaces between entries. Do not skip this step — see the table after
    the steps for what each entry is doing.
 7. Click <strong>OK</strong>.</p>
-<p><img alt="The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 m/q1 pi b/q1. The Example section shows “ repeated at the head of each continued \p paragraph." src="../ss-02-tamba-quote-marks.png" /></p>
+<p><img alt="The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 b/q1 pi m/q1. The Example section shows “ repeated at the head of each continued \p paragraph." src="../ss-02-tamba-quote-marks.png" /></p>
 <p>Tamba uses English-style curly quotes at all three levels. First level speech that spans a
 paragraph break repeats the opening mark <code>“</code> (U+201C) as a Quote Continuer at the head of each
 new paragraph; the closing mark <code>”</code> (U+201D) appears only once, at the very end of the whole
@@ -1198,12 +1199,12 @@ one of those situations:</p>
 <tr>
 <td><code>p</code></td>
 <td>at the start of every <code>\p</code> paragraph inside an open speech</td>
-<td>Every verse of the Sermon on the Mount (Matthew 5:4–7:27)</td>
+<td>Every paragraph of the Sermon on the Mount after the Beatitudes (Matthew 5:11–7:27)</td>
 </tr>
 <tr>
 <td><code>p/q1</code></td>
 <td>at a <code>\q1</code> poetry line that follows a <code>\p</code> paragraph</td>
-<td>A speech that quotes Scripture as poetry mid-paragraph</td>
+<td>The Lord's Prayer (Matthew 6:9), set as poetry inside Jesus's speech</td>
 </tr>
 <tr>
 <td><code>m/q1</code></td>
@@ -1213,7 +1214,7 @@ one of those situations:</p>
 <tr>
 <td><code>b/q1</code></td>
 <td>at a <code>\q1</code> line that follows a <code>\b</code> blank line</td>
-<td>A second stanza of quoted poetry</td>
+<td>Each Beatitude after the first (Matthew 5:4–10): a <code>\q1</code> line after a <code>\b</code> blank line</td>
 </tr>
 <tr>
 <td><code>pi</code></td>

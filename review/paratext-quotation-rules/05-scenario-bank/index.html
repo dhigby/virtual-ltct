@@ -1102,10 +1102,10 @@ scenario, and don't do it in another project.</p>
 <li>Read the language conventions table.</li>
 <li>Run the Quotations check on all books once, <em>before</em> changing anything, and note what it reports. Then answer the discovery prompts.</li>
 <li>Open the Quote marks tab and compare every cell with the conventions table. It holds Paratext's defaults (<code>“ “ ”</code> at First level, <code>‘ ‘ ’</code> at Second level, <code>“ “ ”</code> at Third level, Continuer required at <code>p p/q1 b/q1</code>).</li>
-<li>Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to <em>none</em>, and the <strong>Continuer required at</strong> list.</li>
 </ol>
 <p><strong>Rules</strong></p>
 <ol>
+<li>Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to <em>none</em>, and the <strong>Continuer required at</strong> list.</li>
 <li>Configure the Quotation types tab.</li>
 </ol>
 <p><strong>Check</strong></p>
@@ -1424,7 +1424,7 @@ it with the expected configuration below.</p>
 <td>First level</td>
 <td><code>“</code> (U+201C), with <code>—</code> (U+2014) as an alternate opening mark</td>
 <td><em>none</em></td>
-<td><code>”</code> (U+201D)</td>
+<td><code>”</code> (U+201D), with no closing mark as the alternate</td>
 </tr>
 <tr>
 <td>Second level</td>
@@ -1441,13 +1441,16 @@ it with the expected configuration below.</p>
 </tbody>
 </table>
 <p>On the Quote marks tab, the First level Opening cell shows both marks as <code>“|—</code>: the main mark
-first, then the alternate.</p>
+first, then the alternate. The First level Closing cell shows <code>”|</code>: a closing <code>”</code>, or nothing,
+so the check accepts an em-dash quote that ends at the end of its paragraph without a closing mark.</p>
 <p>To enter both marks in the First level Opening cell:</p>
 <ol>
 <li>Choose <code>“</code> from the cell's drop-down list.</li>
 <li>Type a vertical line <code>|</code> straight after it.</li>
 <li>Type <code>2014</code>, then press <strong>Alt+X</strong> to turn it into the em dash <code>—</code>.</li>
 </ol>
+<p>In the First level Closing cell, leave <code>”</code> in place and type a vertical line <code>|</code> straight after
+it, with nothing after the line.</p>
 <p>The vertical line separates the main mark from the alternate. The em dash is in the cell's
 drop-down list too, but you can choose only one item from the list, so it can place only one
 character in a cell. When a cell holds two marks separated by <code>|</code>, the second mark cannot be
@@ -1455,17 +1458,18 @@ placed from the drop-down and has to be typed.</p>
 <p><strong>What changes from the defaults:</strong> fewer cells than in Scenarios A and B.</p>
 <ul>
 <li>First level Opening: keeps <code>“</code> and gains <code>—</code> as an alternate (<code>“</code> → <code>“|—</code>).</li>
+<li>First level Closing: keeps <code>”</code> and gains "nothing" as an alternate (<code>”</code> → <code>”|</code>).</li>
 <li>All three continuers: clear them from <code>“</code>, <code>‘</code> and <code>“</code> to <em>none</em>.</li>
 <li><strong>Continuer required at</strong>: empty it.</li>
 </ul>
-<p>Everything else already matches: the First level Closing <code>”</code>, the Second level <code>‘ ’</code> and the Third level
+<p>Everything else already matches: the Second level <code>‘ ’</code> and the Third level
 <code>“ ”</code>. The one mark the defaults lack is the em dash, and that is enough for the 202 results.
 Matching cells are not a reason to skip them: check every cell against the conventions table
 rather than assume it is right.</p>
 <p>Continuer required at: empty. As with Menda, Waku has no continuer at any level, so the list
 has nothing to require. Do it in the same order: set all three continuers to <em>none</em> first, then
 clear the list. Paratext won't accept an empty list while any continuer is still set.</p>
-<p><img alt="The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”. Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty." src="../ss-05-waku-quote-marks.png" /></p>
+<p><img alt="The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”| (a closing ” or nothing). Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty." src="../ss-05-waku-quote-marks.png" /></p>
 <p><strong>Check your work:</strong></p>
 <ul>
 <li>Before you run anything, press <strong>Alt+X</strong> in each cell you changed to confirm the character (press <strong>Alt+X</strong> again to switch it back). In the First level Opening cell, confirm that both marks are there: <code>“</code> (201C) and <code>—</code> (2014). An en dash <code>–</code> (U+2013) or a hyphen looks very like an em dash.</li>
@@ -1501,14 +1505,14 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 </ul>
 <p><img alt="The Results list for the Waku project, headed Waku; All Books; Checks run: Quotations, reading No errors found." src="../ss-05-waku-no-errors.png" /></p>
 <ul>
-<li>Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognise Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.</li>
+<li>Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognize Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.</li>
 </ul>
 <h2 id="scenario-bank-summary">Scenario bank summary<a class="headerlink" href="#scenario-bank-summary" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The same four-step workflow (inventory → rules → check → triage) applies to every language, however unusual its quotation conventions.</li>
 <li>Every project starts from Paratext's defaults, and the defaults can mislead in either direction: 264 results for Velna, 202 for Waku, "No errors found" for Menda. Correct every cell to the conventions, including the ones that must become <em>none</em>, before you trust any result.</li>
 <li>Always verify entered characters with <strong>Alt+X</strong> in each cell (then <strong>Alt+X</strong> again to switch it back) — on unfamiliar languages it is easy to confuse visually similar characters, and neither the cell nor the Example section at the bottom of the Quote marks tab can tell them apart, because both show only shapes. Use the Example section to check that the marks sit together in the right order.</li>
-<li>A level can have more than one opening mark: Waku's First level opens with <code>“</code> or, as an alternate, <code>—</code>, and its Opening cell shows <code>“|—</code>.</li>
+<li>A level can have more than one opening mark: Waku's First level opens with <code>“</code> or, as an alternate, <code>—</code>, and its Opening cell shows <code>“|—</code>. A closing mark can be optional the same way: <code>”|</code> means <code>”</code> or nothing.</li>
 <li>Once the configuration is right, read what is left. Some results survive a correct configuration, like Velna's apostrophes, and you verify and document them. Others point to a real error in the text, like the result at Waku's Mark 2:11. You can see from the markers that one speech is still open when the next begins, but the translation team says which explanation is right. Here it is a missing paragraph break at verse 12, and you insert the <code>\p</code> there. Only after that does "No errors found." mean the text is clean.</li>
 </ul>
 <h2 id="scenario-check-your-understanding">Scenario check-your-understanding<a class="headerlink" href="#scenario-check-your-understanding" title="Permanent link">&para;</a></h2>
@@ -1521,7 +1525,7 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 <ol>
 <li>The characters were entered in the wrong fields — the left-pointing guillemet (<code>‹</code>, U+2039) is in the Opening field when it should be in the Closing field, and vice versa. Swap them: Opening should be <code>›</code> (right-pointing, U+203A), Closing should be <code>‹</code> (left-pointing, U+2039). Confirm by checking the Example section — the correct order shows <code>›</code> as the inner opening and <code>‹</code> as the inner closing.</li>
 <li>It isn't evidence that the marks are fine. None of Menda's quote marks are in Paratext's default grid, so the check recognized no quote marks at all: it was reporting silence, not correctness (Lesson 1). It becomes worth trusting once the Quote marks tab matches Menda's conventions, so the check can see Menda's marks, and a fresh run reports "No errors found" again. The check on John, with its nested speech and the Third level at 19:21, is a good test that it really is reading them.</li>
-<li>The configuration matches the conventions and this is a single result in one verse, so it points to the text rather than the settings. An em-dash quote may end at the end of its paragraph with no closing mark. The speech at 2:11 has none, and before its paragraph ends, verse 12 has a second em dash that opens another speech, so Paratext finds the first speech still open. That much you can see from the tool and the markers. What you can't tell, in a language you don't read, is the cause: a missing paragraph break, a missing closing <code>”</code>, or an em dash that shouldn't be there. Take those three explanations to the translation team. In the practice project, the team's answer is that both em dashes belong in the text and a new paragraph starts at verse 12, so it is a <strong>real error</strong> in the text: a missing paragraph break. Don't remove <code>—</code> from the First level Opening cell, and don't delete either dash. Either would make the result disappear, and both are wrong: <code>—</code> is an opening mark in Waku's conventions, and the team has confirmed the dashes. Insert a <code>\p</code> paragraph marker where the team says: in the practice project, by typing <code>\p</code> immediately before the <code>\v 12</code> verse marker. Then close the results panel and run the check again (not <strong>Rerun</strong> on the open panel). You're finished when the check on all books reports "No errors found." You can trust that message because the configured check has shown it recognizes Waku's marks: it found the missing break. The 202 results at the defaults came from the settings: without the em dash in the First level Opening cell, the check couldn't recognise Waku's em-dash speeches, so every <code>‘</code> inside one looked like a Second level mark with no First level around it, and the open speech at Mark 2:11 couldn't be reported at all.</li>
+<li>The configuration matches the conventions and this is a single result in one verse, so it points to the text rather than the settings. An em-dash quote may end at the end of its paragraph with no closing mark. The speech at 2:11 has none, and before its paragraph ends, verse 12 has a second em dash that opens another speech, so Paratext finds the first speech still open. That much you can see from the tool and the markers. What you can't tell, in a language you don't read, is the cause: a missing paragraph break, a missing closing <code>”</code>, or an em dash that shouldn't be there. Take those three explanations to the translation team. In the practice project, the team's answer is that both em dashes belong in the text and a new paragraph starts at verse 12, so it is a <strong>real error</strong> in the text: a missing paragraph break. Don't remove <code>—</code> from the First level Opening cell, and don't delete either dash. Either would make the result disappear, and both are wrong: <code>—</code> is an opening mark in Waku's conventions, and the team has confirmed the dashes. Insert a <code>\p</code> paragraph marker where the team says: in the practice project, by typing <code>\p</code> immediately before the <code>\v 12</code> verse marker. Then close the results panel and run the check again (not <strong>Rerun</strong> on the open panel). You're finished when the check on all books reports "No errors found." You can trust that message because the configured check has shown it recognizes Waku's marks: it found the missing break. The 202 results at the defaults came from the settings: without the em dash in the First level Opening cell, the check couldn't recognize Waku's em-dash speeches, so every <code>‘</code> inside one looked like a Second level mark with no First level around it, and the open speech at Mark 2:11 couldn't be reported at all.</li>
 </ol>
 <hr />
 <h2 id="where-to-go-from-here">Where to Go from Here<a class="headerlink" href="#where-to-go-from-here" title="Permanent link">&para;</a></h2>

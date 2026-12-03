@@ -162,7 +162,7 @@ Each backup already carries the project's Paratext Registry registration (visibi
    3. Click **Book Permissions...** and give them **all books**. A new user starts with *Editable Books: None*, even as an Administrator, so don't skip this step. Do it before the learner receives the project.
    4. Click **OK**.
 
-   The learner needs Administrator because Lesson 3 has them tick *Enable the Quotation types check*, and Lesson 2 and the scenarios have them change Language Settings. Those are administrator-only settings.
+   The learner needs Administrator because Lesson 3 and the scenarios have them tick *Enable the Quotation types check*, and Lesson 2 has them change Language Settings. Those are administrator-only settings.
 2. Send the changes to the server: **☰ > Send/Receive this project**. This is how the learner's access reaches the server.
 
 ![The User permissions dialog for a practice project, listing two users with the Administrator role. One shows Editable Books: None and the other All books in project. Across the bottom, numbered callouts mark the order of use: 1 Add User..., 2 Book Permissions..., 3 Other Permissions... and 4 OK.](assets/ss-06-user-permissions.png)

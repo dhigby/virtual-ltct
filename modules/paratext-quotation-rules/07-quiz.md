@@ -2,7 +2,7 @@
 
 ## Assessment quiz (20 questions)
 
-This quiz covers all five lessons of the course, including the scenario bank. You need
+This quiz covers all four lessons of the course and the scenario bank. You need
 **80% (16/20)** to pass. Questions are a mix of recall, scenario-based application, and
 true/false. Everything asked here is drawn directly from the lessons — work them first.
 

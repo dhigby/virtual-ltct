@@ -10,13 +10,11 @@ content_type: content
 # Configuring Quotation Rules in Paratext
 ### An Interactive Course for Intermediate Users
 
-**Version 1.0** | June 2026
-
 ---
 
 ## About This Course
 
-**Audience:** Translators and translation helpers who are comfortable navigating Paratext but have not yet configured quotation checking for a project.
+**Audience:** Language Technology Consultants, and others who support translation teams in Paratext, who are comfortable navigating Paratext but have not yet configured quotation checking for a project. You don't need to read the languages of the projects you support: the course teaches you to configure the tool and diagnose what it reports.
 
 **Goal:** By the end of this course you will be able to open a project still at Paratext's default quotation settings, identify the quotation characters a language uses, correct the Quote marks tab to match them, configure the checking rules, run the check, and interpret the results.
 
@@ -201,4 +199,4 @@ A unique number assigned to every character in the Unicode standard, written as 
 A tagged code in Paratext’s text format (Unified Standard Format Markers) that identifies the role of a paragraph or span — for example \p (body paragraph), \q (poetry line), \v (verse).
 
 **Word-medial punctuation**
-A setting in ☰ > Project settings > Language Settings > Other Characters tab. Any character listed here is treated as part of a word when it appears between two alphabetic characters — genuinely useful for punctuation that isn't otherwise a quote mark. It does **not**, however, resolve the case it looks built for: when a character serves as both a closing quotation mark and an apostrophe (e.g., U+2019 ’), confirmed against real Paratext 9.5 behavior, the quotation checker keeps flagging in-word instances as unclosed quotation marks even after the character is added here. That specific collision has no configuration fix — verify each flagged instance is a genuine apostrophe and document it rather than continuing to adjust settings.
+A setting in ☰ > Project settings > Language Settings > Other Characters tab. Any character listed here is treated as part of a word when it appears between two alphabetic characters — genuinely useful for punctuation that isn't otherwise a quote mark. It does **not**, however, resolve the case it looks built for: when a character serves as both a closing quotation mark and an apostrophe (e.g., U+2019 ’), the quotation checker keeps flagging in-word instances as unclosed quotation marks even after the character is added here. That specific collision has no configuration fix — verify each flagged instance is a genuine apostrophe and document it rather than continuing to adjust settings.

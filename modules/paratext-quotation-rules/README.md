@@ -113,7 +113,7 @@ Lessons 1–4 use the **Tamba New Testament** project: `TAMBA` for Lessons 1–3
 - Second and Third level have no continuer (set to *none*; the defaults fill them, so they must be changed). Nothing is repeated at the head of a new paragraph at those levels, and a Second level quotation can run across paragraph breaks unbroken: in Peter's Psalm 16 citation in Acts 2:25–28, an opening phrase is followed by a `\q1` line that opens both First and Second level (`“ ‘`), and the Second level closes with `’` in 2:28, with no Second level mark repeated at the breaks between.
 - Third level is used only in Matthew, John, and Revelation where a character quotes scripture inside dialogue.
 - When a speech quotes Scripture as poetry, the First level continuer `“` is repeated at the head of the first `\q1` line (e.g. Matthew 2:6 `\q1 “ ‘Oro iu, Betliem…`); the following `\q2`/`\q1` lines of the same poem carry no mark.
-- **Continuer required at:** `p p/q1 m/q1 pi b/q1` — every `\p` inside a speech, a `\q1` that follows `\p`, `\m` or `\b`, and every indented `\pi` inside a speech, whatever comes before it (a `\s1` heading, another `\pi` or anything else).
+- **Continuer required at:** `p p/q1 b/q1 pi m/q1` — every `\p` inside a speech, a `\q1` that follows `\p`, `\m` or `\b`, and every indented `\pi` inside a speech, whatever comes before it (a `\s1` heading, another `\pi` or anything else).
 - Phase A text contains no apostrophes, so the `’` collision described under Runda does not arise in Tamba.
 
 Lesson 2 also uses a second practice project, **Runda** (`RUNDA`), for the guillemet and apostrophe exercises:

@@ -221,8 +221,8 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 | Second level | `‘` (U+2018) — default matches | *none* — default is `‘`; **change it** | `’` (U+2019) — default matches |
 | Third level | `“` (U+201C) — default matches | *none* — default is `“`; **change it** (step 2 does this for you) | `”` (U+201D) — default matches |
 
-**Continuer required at:** Tamba needs `p p/q1 m/q1 pi b/q1`. The default is
-`p p/q1 b/q1`; change it.
+**Continuer required at:** Tamba needs `p p/q1 b/q1 pi m/q1`. The default is
+`p p/q1 b/q1`, so add `pi m/q1` to the end of it.
 
 So the First level already matches, and two continuer cells and the list do not.
 
@@ -240,17 +240,18 @@ So the First level already matches, and two continuer cells and the list do not.
 5. Check the **Example** section at the bottom of the dialog. The sample text should show
    `“…‘…’…”` — curly double quotes at the outer level and curly single quotes for embedded
    speech.
-6. In the **Continuer required at** field below the grid, replace `p p/q1 b/q1` with exactly:
+6. In the **Continuer required at** field below the grid, type a space and `pi m/q1` after
+   `p p/q1 b/q1`, so the field reads exactly:
 
    ```
-   p p/q1 m/q1 pi b/q1
+   p p/q1 b/q1 pi m/q1
    ```
 
    Type it with single spaces between entries. Do not skip this step — see the table after
    the steps for what each entry is doing.
 7. Click **OK**.
 
-![The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 m/q1 pi b/q1. The Example section shows “ repeated at the head of each continued \p paragraph.](assets/ss-02-tamba-quote-marks.png)
+![The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 b/q1 pi m/q1. The Example section shows “ repeated at the head of each continued \p paragraph.](assets/ss-02-tamba-quote-marks.png)
 
 Tamba uses English-style curly quotes at all three levels. First level speech that spans a
 paragraph break repeats the opening mark `“` (U+201C) as a Quote Continuer at the head of each
@@ -268,10 +269,10 @@ one of those situations:
 
 | Entry | Continuer required… | Where Tamba does this |
 | --- | --- | --- |
-| `p` | at the start of every `\p` paragraph inside an open speech | Every verse of the Sermon on the Mount (Matthew 5:4–7:27) |
-| `p/q1` | at a `\q1` poetry line that follows a `\p` paragraph | A speech that quotes Scripture as poetry mid-paragraph |
+| `p` | at the start of every `\p` paragraph inside an open speech | Every paragraph of the Sermon on the Mount after the Beatitudes (Matthew 5:11–7:27) |
+| `p/q1` | at a `\q1` poetry line that follows a `\p` paragraph | The Lord's Prayer (Matthew 6:9), set as poetry inside Jesus's speech |
 | `m/q1` | at a `\q1` line that follows a `\m` (no-indent) paragraph | Same, after a continuation paragraph |
-| `b/q1` | at a `\q1` line that follows a `\b` blank line | A second stanza of quoted poetry |
+| `b/q1` | at a `\q1` line that follows a `\b` blank line | Each Beatitude after the first (Matthew 5:4–10): a `\q1` line after a `\b` blank line |
 | `pi` | at the start of every indented `\pi` paragraph inside an open speech, whether it follows a `\s1` heading, another `\pi` or anything else | John 17, where the five results you saw in Lesson 1 fall |
 
 If you were building this list yourself you would read Matthew 5–7, John 17 and Acts 2 and note

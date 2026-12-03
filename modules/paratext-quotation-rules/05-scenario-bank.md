@@ -231,18 +231,22 @@ Third level quote never sits directly inside a First level one: there is always 
 
 | Level | Opening | Quote Continuer at new paragraph | Closing |
 |-------|---------|----------------------------------|--------|
-| First level | `“` (U+201C), with `—` (U+2014) as an alternate opening mark | *none* | `”` (U+201D) |
+| First level | `“` (U+201C), with `—` (U+2014) as an alternate opening mark | *none* | `”` (U+201D), with no closing mark as the alternate |
 | Second level | `‘` (U+2018) | *none* | `’` (U+2019) |
 | Third level | `“` (U+201C) | *none* | `”` (U+201D) |
 
 On the Quote marks tab, the First level Opening cell shows both marks as `“|—`: the main mark
-first, then the alternate.
+first, then the alternate. The First level Closing cell shows `”|`: a closing `”`, or nothing,
+so the check accepts an em-dash quote that ends at the end of its paragraph without a closing mark.
 
 To enter both marks in the First level Opening cell:
 
 1. Choose `“` from the cell's drop-down list.
 2. Type a vertical line `|` straight after it.
 3. Type `2014`, then press **Alt+X** to turn it into the em dash `—`.
+
+In the First level Closing cell, leave `”` in place and type a vertical line `|` straight after
+it, with nothing after the line.
 
 The vertical line separates the main mark from the alternate. The em dash is in the cell's
 drop-down list too, but you can choose only one item from the list, so it can place only one
@@ -252,10 +256,11 @@ placed from the drop-down and has to be typed.
 **What changes from the defaults:** fewer cells than in Scenarios A and B.
 
 - First level Opening: keeps `“` and gains `—` as an alternate (`“` → `“|—`).
+- First level Closing: keeps `”` and gains "nothing" as an alternate (`”` → `”|`).
 - All three continuers: clear them from `“`, `‘` and `“` to *none*.
 - **Continuer required at**: empty it.
 
-Everything else already matches: the First level Closing `”`, the Second level `‘ ’` and the Third level
+Everything else already matches: the Second level `‘ ’` and the Third level
 `“ ”`. The one mark the defaults lack is the em dash, and that is enough for the 202 results.
 Matching cells are not a reason to skip them: check every cell against the conventions table
 rather than assume it is right.
@@ -264,7 +269,7 @@ Continuer required at: empty. As with Menda, Waku has no continuer at any level,
 has nothing to require. Do it in the same order: set all three continuers to *none* first, then
 clear the list. Paratext won't accept an empty list while any continuer is still set.
 
-![The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”. Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty.](assets/ss-05-waku-quote-marks.png)
+![The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”| (a closing ” or nothing). Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty.](assets/ss-05-waku-quote-marks.png)
 
 **Check your work:**
 
@@ -304,7 +309,7 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 - The same four-step workflow (inventory → rules → check → triage) applies to every language, however unusual its quotation conventions.
 - Every project starts from Paratext's defaults, and the defaults can mislead in either direction: 264 results for Velna, 202 for Waku, "No errors found" for Menda. Correct every cell to the conventions, including the ones that must become *none*, before you trust any result.
 - Always verify entered characters with **Alt+X** in each cell (then **Alt+X** again to switch it back) — on unfamiliar languages it is easy to confuse visually similar characters, and neither the cell nor the Example section at the bottom of the Quote marks tab can tell them apart, because both show only shapes. Use the Example section to check that the marks sit together in the right order.
-- A level can have more than one opening mark: Waku's First level opens with `“` or, as an alternate, `—`, and its Opening cell shows `“|—`.
+- A level can have more than one opening mark: Waku's First level opens with `“` or, as an alternate, `—`, and its Opening cell shows `“|—`. A closing mark can be optional the same way: `”|` means `”` or nothing.
 - Once the configuration is right, read what is left. Some results survive a correct configuration, like Velna's apostrophes, and you verify and document them. Others point to a real error in the text, like the result at Waku's Mark 2:11. You can see from the markers that one speech is still open when the next begins, but the translation team says which explanation is right. Here it is a missing paragraph break at verse 12, and you insert the `\p` there. Only after that does "No errors found." mean the text is clean.
 
 ## Scenario check-your-understanding

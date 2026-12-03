@@ -20,10 +20,10 @@ These exercises use three new practice projects. Each has a different quotation 
 1. Read the language conventions table.
 2. Run the Quotations check on all books once, *before* changing anything, and note what it reports. Then answer the discovery prompts.
 3. Open the Quote marks tab and compare every cell with the conventions table. It holds Paratext's defaults (`“ “ ”` at First level, `‘ ‘ ’` at Second level, `“ “ ”` at Third level, Continuer required at `p p/q1 b/q1`).
-4. Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to *none*, and the **Continuer required at** list.
 
 **Rules**
 
+4. Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to *none*, and the **Continuer required at** list.
 5. Configure the Quotation types tab.
 
 **Check**

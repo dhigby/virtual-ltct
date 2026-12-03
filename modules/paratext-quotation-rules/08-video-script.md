@@ -175,6 +175,6 @@ mentor for review. See you in Paratext."
   build shows the recommended defaults" rather than reading a fixed table — the exact
   defaults should be confirmed against the learner's actual 9.5 build.
 - **Gaps flagged (not filled here):** this script assumes the screenshots
-  `ss-*.png` in the module folder reflect current Paratext 9.5 UI. If the recording
+  `ss-*.png` in the course's `assets/` folder reflect current Paratext 9.5 UI. If the recording
   reveals the UI has drifted, flag it to the lesson author rather than re-editing lesson
   content from the recording.

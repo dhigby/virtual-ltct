@@ -5,7 +5,7 @@
 > the course into the pipeline (opt into CI, document objectives ⇄ assessment alignment). The
 > content already exists in the numbered lesson files; this doc records the design those
 > lessons *actually* implement. Design approval (stage 2) is complete; SME fact-check
-> (stage 5) is **in progress** and has **not** yet passed (as of 2026-11-11).
+> (stage 5) passed on 2026-11-27 (Jenni Beadle, on the tracker issue).
 
 ## Course overview
 
@@ -14,7 +14,7 @@
 | **Title** | Configuring Quotation Rules in Paratext |
 | **Competencies addressed** | Translation Tools |
 | **Target outcome level** | 2 - With Assistance |
-| **SME(s) consulted** | Jenni Beadle — retro-fit, so no design-stage SME interview; SME fact-check (stage 5) in progress since early October 2026, not yet signed off as of 2026-11-11 |
+| **SME(s) consulted** | Jenni Beadle — retro-fit, so no design-stage SME interview; SME fact-check (stage 5) from early October 2026, passed on 2026-11-27 |
 | **Design status** | Approved by Jenni Beadle on 2026-09-28 |
 
 Source component: `competencies/translation-tools.md` §2.0 Translation Tools —
@@ -77,8 +77,9 @@ following field knowledge (to be confirmed at SME fact-check, stage 5):_
   field on the same tab. With the field empty, every continuer is read as a fresh opening mark
   that is never closed, and a long speech such as the Sermon on the Mount produces an unclosed
   quote result at every paragraph — confirmed against Paratext 9.5 (K. Nicholas, 2026-09-03).
-  The shipped Tamba Phase B project carries `p p/q1 b/q1 pi m/q1`; Lesson 2 has the
-  learner enter that value on Phase A so Lesson 3's expected results are reproducible. The
+  The shipped Tamba Phase B project carries the same entries, as `p p/q1 m/q1 pi b/q1`
+  (the order makes no difference to the check); Lesson 2 has the learner enter
+  `p p/q1 b/q1 pi m/q1` on Phase A so Lesson 3's expected results are reproducible. The
   list is derived from where the project's text actually places continuers, not from a fixed
   catalogue: Runda quotes poetry inside speech without repeating `«` on the `\q1` line, so its
   list is `p` alone, and adding `p/q1` produces "Expected continuers [«] are missing" at

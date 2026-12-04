@@ -286,9 +286,11 @@ Two other outcomes tell you what went wrong:
 
 - *The same five John 17 results* — your changes didn't save. The dialog was closed with Cancel
   or the window's X instead of **OK**. Reopen it, make the changes again, click OK.
-- A run of unclosed-quote results at every verse from Matthew 5:4 onward — the **Continuer
-  required at** field is empty or has a typo. That field is by far the most common cause of
-  this pattern.
+- A run of "Opening quote mark found without matching closing quote mark: “" results, one at
+  each Beatitude from Matthew 5:3 to 5:9, with more in Acts — an entry in the **Continuer
+  required at** field has a typo (for example `b/ql`, with a letter l, for `b/q1`). That field
+  is by far the most common cause of this pattern. (Paratext won't let you leave the field
+  empty while a continuer is set: **OK** stays greyed out.)
 
 **A clean result is not the finish line.** Of all your changes, adding `pi` to the default list
 (giving `p p/q1 b/q1 pi`) is the only one the check needed. That entry alone clears all five John 17 results. (The pair
@@ -512,9 +514,9 @@ glottal stop or similar — as distinct from `’` (U+2019), which is meant for 
 (closing a quotation, or a generic typographic apostrophe in running prose). Visually it's a
 small raised mark close in shape to `’`, so the orthography doesn't change much for readers, but
 it's a completely different code point, so Paratext never confuses it with a configured quote
-mark. For example, a word written `Kalaʼu` (U+02BC) would never generate a quotation result no
-matter what the Second level closing mark is configured to — compare that to `Kala’u` (U+2019),
-which collides the moment `’` is also a quote mark, exactly like Runda above.
+mark. For example, a word with `ʼ` (U+02BC) inside it would never generate a quotation result no
+matter what the Second level closing mark is configured to — compare a word with `’` (U+2019)
+inside it, which collides the moment `’` is also a quote mark, exactly like Runda above.
 
 **Tamba scenario:** Tamba's Second level closing mark is `’` (U+2019). Tamba's Phase A text has
 no contractions or apostrophes, so this conflict never comes up there — but if Tamba's real
@@ -534,8 +536,9 @@ tabs, including the Continuer required at field, against the README convention t
 
 **Self-assessment — can you explain it to a colleague?**
 
-1. A language uses `««` (U+00AB U+00AB) and `»»` (U+00BB U+00BB) for First level speech and `«`
-   / `»` for Second level speech. Where do you enter these characters in PT 9.5?
+1. A language uses `«` (U+00AB) and `»` (U+00BB) for First level speech, and `›` (U+203A) to
+   open and `‹` (U+2039) to close Second level speech. Where do you enter these characters in
+   PT 9.5, and which Second level mark goes in which cell?
 2. What is the Quote Continuer at new paragraph column for? Give an example of when you would
    set it to *none*. And if you *do* fill it, what else must you fill, and what happens if you
    don't?
@@ -546,8 +549,10 @@ tabs, including the Continuer required at field, against the README convention t
 **You should be able to say:**
 
 1. In the **Quote marks tab** of the Quotation Rules dialog (☰ > Project settings > Quotation
-   Rules) — `««` in the First level Opening cell, `»»` in the First level Closing cell, `«` in
-   the Second level Opening cell, and `»` in the Second level Closing cell.
+   Rules) — `«` in the First level Opening cell, `»` in the First level Closing cell, `›` in
+   the Second level Opening cell, and `‹` in the Second level Closing cell. The Second level
+   marks point the opposite way from many conventions, so go by the language's own order (and
+   the Unicode values), not by which way the mark seems to point.
 2. It is the character repeated at the start of each new paragraph when one speech spans
    multiple paragraphs; set it to *none* when the language doesn't repeat a mark at the head of
    a continued paragraph (Tamba and Runda at Second level — remember the defaults fill it, so

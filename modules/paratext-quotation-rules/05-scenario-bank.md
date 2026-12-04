@@ -99,7 +99,7 @@ Indirect, Hypothetical — stays at its recommended default.
 
 **Check your work:**
 
-- After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left? **[Placeholder — Kevin/Jenni:** expected result count after configuration, all books, and the kinds of message left. Run it in Paratext 9.5 and add it here, as the other scenarios do.**]**
+- After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left? The expected configuration gives **3** results, all "Closing quote [ ’ U+2019 ] found as a word medial character…", at Matthew 1:1, Luke 1:1 and John 1:1. Everything else in the 264 has cleared. If you have more, compare your Quote marks tab with the expected configuration before you go on.
 - Run the check on Luke. Verify that `«...»` speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses `’` for more than its Second level closing mark. It also appears inside words (at Matthew 1:1, Luke 1:1 and John 1:1, for example, though not at Mark 1:1, and at Matthew 1:6 and 1:20), in narrative as well as in speech.
 - Confirm that each `’` inside a word is still flagged. That is the expected outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in [Lesson 2, Exercise 2.3](02-setting-up-quote-marks.md): a `’` between two letters is word-medial; for a `’` at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any `’` you still couldn't account for would go to the translation team as a question; you don't decide it.
 - Confirm the First level Quote Continuer (`«`) at the start of continued paragraphs is not flagged as an unexpected mark.
@@ -130,7 +130,7 @@ At Third level Menda returns to **double guillemets** — `«` opens and `»` cl
 - Menda's text is full of dialogue, and the check at the defaults says "No errors found." Why isn't that good news? Which of Menda's quote marks appear anywhere in Paratext's default grid?
 - Why might it be confusing that the opening mark for Second level is the right-pointing single guillemet? What would happen if you entered it in the Closing field by mistake?
 - How would you verify which direction the single guillemet in the text actually points? (Hint: open the **Punctuation inventory** or the **Characters inventory**. The upper pane always shows each character's Unicode value in its own column, so you can read 203A or 2039 there without selecting anything. Select a single guillemet and the lower pane lists the verses where it occurs, and in short verses you can see both marks of the pair. Or place the cursor just after the character and press **Alt+X** (Edit > Show/hide Unicode) to show its code, then press **Alt+X** again to switch it back.)
-- If a verse shows `«Il a dit ‹oui›»` and the check flags Second level as having incorrect marks, what is the most likely cause?
+- Menda's text shows its Second level marks the Menda way round, `«… ›…‹ …»`, but after you configure the project the check flags every Second level mark. What is the most likely cause?
 - John 19:21 nests speech three levels deep. What characters does Menda use at the Third level, and what might the check report at 19:21 if the Third level cells are left at the defaults?
 
 > **Stop here.** Work out the configuration yourself, enter it in `MENDA`, and only then compare
@@ -358,7 +358,7 @@ Open **☰ > Project settings > Quotation Rules** on the destination project. At
 
 A project with correctly configured Quotation Rules will:
 
-- Return no results in narrative passages with no speech, except where the text uses a quote-mark character for another purpose as well (as Velna's text uses `’` for a glottal stop and in contractions); those are the results covered by the next point.
+- Return no results in narrative passages with no speech, except where the text uses a quote-mark character for another purpose as well (as Velna's text uses `’` inside words); those are the results covered by the next point.
 - Have every result on an apostrophe or possessive verified as a genuine apostrophe and documented as a known false positive, or raised with the translation team (where `’` is also a quote mark, no setting removes these).
 - Flag only genuine mismatches — missing marks, extra marks, wrong-level marks — in speech sections.
 - Have any residual results (where the same character serves two linguistic purposes and configuration cannot distinguish them) documented in Project Notes (☰ > Insert > Project note...) so a consultant reviewer can verify them without asking for clarification.

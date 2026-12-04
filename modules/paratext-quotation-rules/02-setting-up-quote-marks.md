@@ -342,7 +342,7 @@ tab and compare each cell with Runda's conventions:
 **Continuer required at:** Runda needs just `p`. The default is `p p/q1 b/q1`.
 
 Runda uses French-style guillemets at the first level, no continuation mark at the second
-level, and no Third level at all. Five cells and the list differ from the defaults.
+level, and no Third level at all. Seven cells and the list differ from the defaults.
 
 **Steps:**
 
@@ -452,9 +452,9 @@ you already saw its footprint in the results at the end of Exercise 2.2.
 
    ![The Quotation Rules dialog for RUNDA on the Quote marks tab with Exercise 2.2's settings (First level « « », Second level ‘ none ’, Third level none in all three cells, Continuer required at reading p), a yellow warning triangle in the Second level Closing cell, a Language Settings... link above the Closing column, and the hover message "This is also a word-medial character in the Language settings dialog: ’ U+2019 (in square brackets). Unique characters are recommended." visible.](assets/ss-02-apostrophe-warning.png)
 
-4. Close the results panel and run the Quotations check again on Matthew (**Current Book**,
-   with Matthew open), as at the end of Exercise 2.2. Don't click **Rerun** on an open results
-   panel: it doesn't pick up the new setting. Compare the new results with the 252 you got
+4. Run the Quotations check again on Matthew (**Current Book**, with Matthew open), as at the
+   end of Exercise 2.2. You can click **Rerun** on the open results panel, or close it and run
+   the check again from **Run basic checks**. Compare the new results with the 252 you got
    there.
 5. **Observe that the apostrophes are still flagged.** The check keeps reporting "Closing quote
    [ ’ U+2019 ] found as a word medial character" for every genuine apostrophe, exactly as before you added
@@ -543,8 +543,9 @@ tabs, including the Continuer required at field, against the README convention t
    set it to *none*. And if you *do* fill it, what else must you fill, and what happens if you
    don't?
 3. Your Second level closing mark is `’` (U+2019). The quotation check is flagging apostrophes
-   inside words as unclosed quotations. Can you make this result disappear through
-   configuration, and if not, what should you actually do about it?
+   inside words with the message "Closing quote [ ’ U+2019 ] found as a word medial character".
+   Can you make this result disappear through configuration, and if not, what should you
+   actually do about it?
 
 **You should be able to say:**
 
@@ -567,8 +568,10 @@ tabs, including the Continuer required at field, against the README convention t
    during triage rather than searching for a setting that will clear it.
 
 **✏️ Take it to your context.** For one real language you support, write the three-row Quote
-marks table (First/Second/Third level, Opening / Continuer / Closing) as you believe it should
-be configured, then open the project's Quote marks tab and mark every cell that still differs —
+marks table (First/Second/Third level, Opening / Continuer / Closing) from the team's stated
+conventions. You can't work these out yourself: ask the translation team which marks they use
+at each level, or list the marks the project's Punctuation inventory shows and check them with
+the team. Then open the project's Quote marks tab and mark every cell that still differs —
 on many projects that means cells still at Paratext's defaults. If any level has a continuer, open the longest speech in the project's text,
 list every paragraph marker that appears inside it, and draft the **Continuer required at**
 list from that — bare markers for paragraphs, pairs for the transitions. Note any character

@@ -156,6 +156,8 @@ Each backup already carries the project's Paratext Registry registration (visibi
 
 **For each learner, in your own Paratext**
 
+You add the learner by the user name their copy of Paratext is registered under (**Help > Registration information...**). Get that name from them before you set them up.
+
 1. Add the learner to each project they need now. In the project's window, open **☰ > Project settings > User permissions...**, then:
    1. Click **Add User...** and add the learner.
    2. Click **Change Role...** next to the learner's name and choose **Administrator**.
@@ -174,8 +176,6 @@ Each backup already carries the project's Paratext Registry registration (visibi
 3. The list shows every project the learner has been given access to. A project they don't have on their computer yet is counted under the **New** button above the list. Tick the course project(s) they need now, and click **Send/Receive**. Paratext downloads them.
 
 > **WARNING:** Tell the learner: receive each project once. After that, never Send/Receive it, because their changes would go to every other learner. They save their work instead. The check runs on their own copy, so their work counts without sending it. If Paratext offers to Send/Receive (for example, after a permission change), they cancel it. In testing, when Book Permissions were granted, Paratext offered a Send/Receive; cancelling it was fine and the permission still worked locally.
-
-You add the learner by the user name their copy of Paratext is registered under (**Help > Registration information...**). Get that name from them before you set them up.
 
 ![The Send/Receive Projects dialog with Internet server selected under Send/Receive With. The project list shows the five course projects, MENDA, RUNDA, TAMBA, VELNA and Waku, each ticked, with its full name, last Send/Receive time and language. Above the list, filter buttons read All, None, Edited 2 and New 8.](assets/ss-06-send-receive-projects.png)
 

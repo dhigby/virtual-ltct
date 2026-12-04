@@ -107,6 +107,11 @@ The `TAMBAB` project is Tamba in **Phase B**: fully configured, but seeded with 
 issues. Your job is to triage them correctly, then clear a book to zero. Your filled-in tables
 and reasoning are what a mentor reviews.
 
+> **NOTE — Running the check again.** In this lesson you run the check again after every fix.
+> You can click **Rerun** on the results panel, or close it and run the check again from
+> **☰ > Tools > Run basic checks...** (with only **Quotations** ticked). If Paratext asks
+> whether to save your edits, click **Yes**, or the results won't update.
+
 ### Exercise 4.1 — Triage a dirty result set
 
 Run the check on all books of `TAMBAB` with only **Quotations** ticked in Run basic checks.
@@ -147,8 +152,8 @@ prediction for every row should you read the discovery prompts and open the vers
   Verse 3:16 begins a new `\p` paragraph inside Jesus's speech. What character should open a
   continued paragraph of First level speech in Tamba? If you see a straight `"` (U+0022) there
   instead, will the check recognize it as the continuer? Once you spot the one broken mark, ask
-  yourself: does fixing only that one character, then running the check again (close the
-  results panel and run it fresh, not "Rerun"), clear all three results, or just one?
+  yourself: does fixing only that one character, then running the check again, clear all three
+  results, or just one?
 - Acts 2:25–28: Peter cites Psalm 16. In 2:25 an opening phrase is followed by a `\q1` line
   that opens both First and Second level (`“ ‘`), and the Second level runs as one continuous
   span across several paragraph breaks. Tamba's Second level has no continuer, and `TAMBA`
@@ -180,12 +185,6 @@ either been cleared (by fixing the text or adjusting the configuration) or, for 
 confirmed unresolvable case, verified and documented as an expected false positive. "Zero
 actionable errors" does not mean a literal zero-length results list once Romans is in scope —
 it means nothing left in the list still needs your action.
-
-> **NOTE:** In this exercise, "re-run" means a full re-run: close the results panel, then run
-> the check again (**☰ > Tools > Run basic checks...**, with only **Quotations** ticked).
-> Clicking **Rerun** on the panel that is
-> already open does not pick up your text changes. It keeps showing the old results, so a
-> correct fix looks as if it failed.
 
 **Step 1** — Clear Matthew.
 

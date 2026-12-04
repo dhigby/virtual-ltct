@@ -156,8 +156,12 @@ mentor for review. See you in Paratext."
   all); this video names it but doesn't demonstrate it. In the Segment 2 **Alt+X** demo, don't skip the
   second press: if you click OK while the cell shows the code, Paratext saves that text as
   the quote mark.
-- **Fresh runs only.** To show a changed result, close the results panel and run the check
-  again from **Run basic checks**. **Rerun** on an open panel keeps showing the old results.
+- **Showing a changed result.** After changing a setting, either click **Rerun** on the open
+  results panel or close the panel and run the check again from **Run basic checks**. Both
+  pick up the change. If a **Save Edits** box appears (Yes / No / Cancel), the results don't
+  refresh until you answer it. Click **Yes**, which saves and refreshes. **No** undoes all
+  changes. The box follows a text edit, and nothing in this video edits text, so you're
+  unlikely to see it.
 - **Pronunciation / naming:** Tamba, Runda, Velna, Menda and Waku are course names for
   practice projects built from real languages' text; say them plainly. Don't name, describe or
   make claims about the real languages behind them, and don't read any of the text aloud.

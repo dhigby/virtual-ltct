@@ -26,7 +26,7 @@ content_type: content
 
 ## Course package
 
-This course follows the repo's [content package structure](../../process/PROCESS.md). Work through the numbered files in order:
+Work through the numbered files in order:
 
 | File | What it is |
 | --- | --- |
@@ -35,9 +35,7 @@ This course follows the repo's [content package structure](../../process/PROCESS
 | [`03-configuring-quotation-types.md`](03-configuring-quotation-types.md) | Lesson 3 — the Quotation types tab (60 min) |
 | [`04-interpreting-and-clearing-the-check.md`](04-interpreting-and-clearing-the-check.md) | Lesson 4 — triage to zero errors (75 min) |
 | [`05-scenario-bank.md`](05-scenario-bank.md) | Applied practice: Velna, Menda, Waku (90 min) |
-| [`06-mentor-guide.md`](06-mentor-guide.md) | Facilitator notes: project setup, phasing, error seeding |
 | [`07-quiz.md`](07-quiz.md) | Assessment quiz |
-| [`08-video-script.md`](08-video-script.md) | Recording script for the overview video (delivered on Moodle) |
 
 ---
 
@@ -56,7 +54,7 @@ Before starting this course confirm you have the following:
 - Able to run a basic check (☰ > Tools > Run basic checks...)
 - Familiar with the idea that `\p`, `\q`, `\v` etc. are USFM markers (you do not need to know them in depth — the course explains the relevant ones as they appear)
 
-**Practice projects** (see the [mentor guide](06-mentor-guide.md) for setup and distribution)
+**Practice projects** (your mentor sets these up for you)
 
 Your mentor gives you access to each practice project when you need it, and adds you as an
 **Administrator** (Lesson 3 and the scenarios change settings only an administrator can change).
@@ -199,4 +197,4 @@ A unique number assigned to every character in the Unicode standard, written as 
 A tagged code in Paratext’s text format (Unified Standard Format Markers) that identifies the role of a paragraph or span — for example \p (body paragraph), \q (poetry line), \v (verse).
 
 **Word-medial punctuation**
-A setting in ☰ > Project settings > Language Settings > Other Characters tab. Any character listed here is treated as part of a word when it appears between two alphabetic characters — genuinely useful for punctuation that isn't otherwise a quote mark. It does **not**, however, resolve the case it looks built for: when a character serves as both a closing quotation mark and an apostrophe (e.g., U+2019 ’), the quotation checker keeps flagging in-word instances as unclosed quotation marks even after the character is added here. That specific collision has no configuration fix — verify each flagged instance is a genuine apostrophe and document it rather than continuing to adjust settings.
+A setting in ☰ > Project settings > Language Settings > Other Characters tab. Any character listed here is treated as part of a word when it appears between two alphabetic characters — genuinely useful for punctuation that isn't otherwise a quote mark. It does **not**, however, resolve the case it looks built for: when a character serves as both a closing quotation mark and an apostrophe (e.g., U+2019 ’), the quotation checker keeps flagging in-word instances with "Closing quote [ ’ U+2019 ] found as a word medial character" even after the character is added here. That specific collision has no configuration fix — verify each flagged instance is a genuine apostrophe and document it rather than continuing to adjust settings.

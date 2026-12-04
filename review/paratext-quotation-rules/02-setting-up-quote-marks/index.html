@@ -1447,7 +1447,7 @@ tab and compare each cell with Runda's conventions:</p>
 </table>
 <p><strong>Continuer required at:</strong> Runda needs just <code>p</code>. The default is <code>p p/q1 b/q1</code>.</p>
 <p>Runda uses French-style guillemets at the first level, no continuation mark at the second
-level, and no Third level at all. Five cells and the list differ from the defaults.</p>
+level, and no Third level at all. Seven cells and the list differ from the defaults.</p>
 <p><strong>Steps:</strong></p>
 <ol>
 <li>Click the dropdown arrow (▼) on the <strong>Opening</strong> cell for First level. Select « from the
@@ -1558,9 +1558,9 @@ you already saw its footprint in the results at the end of Exercise 2.2.</p>
 </ol>
 <p><img alt="The Quotation Rules dialog for RUNDA on the Quote marks tab with Exercise 2.2's settings (First level « « », Second level ‘ none ’, Third level none in all three cells, Continuer required at reading p), a yellow warning triangle in the Second level Closing cell, a Language Settings... link above the Closing column, and the hover message &quot;This is also a word-medial character in the Language settings dialog: ’ U+2019 (in square brackets). Unique characters are recommended.&quot; visible." src="../ss-02-apostrophe-warning.png" /></p>
 <ol>
-<li>Close the results panel and run the Quotations check again on Matthew (<strong>Current Book</strong>,
-   with Matthew open), as at the end of Exercise 2.2. Don't click <strong>Rerun</strong> on an open results
-   panel: it doesn't pick up the new setting. Compare the new results with the 252 you got
+<li>Run the Quotations check again on Matthew (<strong>Current Book</strong>, with Matthew open), as at the
+   end of Exercise 2.2. You can click <strong>Rerun</strong> on the open results panel, or close it and run
+   the check again from <strong>Run basic checks</strong>. Compare the new results with the 252 you got
    there.</li>
 <li><strong>Observe that the apostrophes are still flagged.</strong> The check keeps reporting "Closing quote
    [ ’ U+2019 ] found as a word medial character" for every genuine apostrophe, exactly as before you added
@@ -1642,8 +1642,9 @@ tabs, including the Continuer required at field, against the README convention t
    set it to <em>none</em>. And if you <em>do</em> fill it, what else must you fill, and what happens if you
    don't?</li>
 <li>Your Second level closing mark is <code>’</code> (U+2019). The quotation check is flagging apostrophes
-   inside words as unclosed quotations. Can you make this result disappear through
-   configuration, and if not, what should you actually do about it?</li>
+   inside words with the message "Closing quote [ ’ U+2019 ] found as a word medial character".
+   Can you make this result disappear through configuration, and if not, what should you
+   actually do about it?</li>
 </ol>
 <p><strong>You should be able to say:</strong></p>
 <ol>
@@ -1666,8 +1667,10 @@ tabs, including the Continuer required at field, against the README convention t
    during triage rather than searching for a setting that will clear it.</li>
 </ol>
 <p><strong>✏️ Take it to your context.</strong> For one real language you support, write the three-row Quote
-marks table (First/Second/Third level, Opening / Continuer / Closing) as you believe it should
-be configured, then open the project's Quote marks tab and mark every cell that still differs —
+marks table (First/Second/Third level, Opening / Continuer / Closing) from the team's stated
+conventions. You can't work these out yourself: ask the translation team which marks they use
+at each level, or list the marks the project's Punctuation inventory shows and check them with
+the team. Then open the project's Quote marks tab and mark every cell that still differs —
 on many projects that means cells still at Paratext's defaults. If any level has a continuer, open the longest speech in the project's text,
 list every paragraph marker that appears inside it, and draft the <strong>Continuer required at</strong>
 list from that — bare markers for paragraphs, pairs for the transitions. Note any character

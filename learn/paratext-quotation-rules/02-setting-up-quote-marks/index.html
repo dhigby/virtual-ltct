@@ -1233,9 +1233,11 @@ Two other outcomes tell you what went wrong:</p>
 <ul>
 <li><em>The same five John 17 results</em> — your changes didn't save. The dialog was closed with Cancel
   or the window's X instead of <strong>OK</strong>. Reopen it, make the changes again, click OK.</li>
-<li>A run of unclosed-quote results at every verse from Matthew 5:4 onward — the <strong>Continuer
-  required at</strong> field is empty or has a typo. That field is by far the most common cause of
-  this pattern.</li>
+<li>A run of "Opening quote mark found without matching closing quote mark: “" results, one at
+  each Beatitude from Matthew 5:3 to 5:9, with more in Acts — an entry in the <strong>Continuer
+  required at</strong> field has a typo (for example <code>b/ql</code>, with a letter l, for <code>b/q1</code>). That field
+  is by far the most common cause of this pattern. (Paratext won't let you leave the field
+  empty while a continuer is set: <strong>OK</strong> stays greyed out.)</li>
 </ul>
 <p><strong>A clean result is not the finish line.</strong> Of all your changes, adding <code>pi</code> to the default list
 (giving <code>p p/q1 b/q1 pi</code>) is the only one the check needed. That entry alone clears all five John 17 results. (The pair
@@ -1472,9 +1474,9 @@ glottal stop or similar — as distinct from <code>’</code> (U+2019), which is
 (closing a quotation, or a generic typographic apostrophe in running prose). Visually it's a
 small raised mark close in shape to <code>’</code>, so the orthography doesn't change much for readers, but
 it's a completely different code point, so Paratext never confuses it with a configured quote
-mark. For example, a word written <code>Kalaʼu</code> (U+02BC) would never generate a quotation result no
-matter what the Second level closing mark is configured to — compare that to <code>Kala’u</code> (U+2019),
-which collides the moment <code>’</code> is also a quote mark, exactly like Runda above.</p>
+mark. For example, a word with <code>ʼ</code> (U+02BC) inside it would never generate a quotation result no
+matter what the Second level closing mark is configured to — compare a word with <code>’</code> (U+2019)
+inside it, which collides the moment <code>’</code> is also a quote mark, exactly like Runda above.</p>
 <p><strong>Tamba scenario:</strong> Tamba's Second level closing mark is <code>’</code> (U+2019). Tamba's Phase A text has
 no contractions or apostrophes, so this conflict never comes up there — but if Tamba's real
 orthography later needed apostrophes written with <code>’</code>, this is the same unresolvable collision
@@ -1490,8 +1492,9 @@ tabs, including the Continuer required at field, against the README convention t
 <h2 id="change">Change<a class="headerlink" href="#change" title="Permanent link">&para;</a></h2>
 <p><strong>Self-assessment — can you explain it to a colleague?</strong></p>
 <ol>
-<li>A language uses <code>««</code> (U+00AB U+00AB) and <code>»»</code> (U+00BB U+00BB) for First level speech and <code>«</code>
-   / <code>»</code> for Second level speech. Where do you enter these characters in PT 9.5?</li>
+<li>A language uses <code>«</code> (U+00AB) and <code>»</code> (U+00BB) for First level speech, and <code>›</code> (U+203A) to
+   open and <code>‹</code> (U+2039) to close Second level speech. Where do you enter these characters in
+   PT 9.5, and which Second level mark goes in which cell?</li>
 <li>What is the Quote Continuer at new paragraph column for? Give an example of when you would
    set it to <em>none</em>. And if you <em>do</em> fill it, what else must you fill, and what happens if you
    don't?</li>
@@ -1502,8 +1505,10 @@ tabs, including the Continuer required at field, against the README convention t
 <p><strong>You should be able to say:</strong></p>
 <ol>
 <li>In the <strong>Quote marks tab</strong> of the Quotation Rules dialog (☰ &gt; Project settings &gt; Quotation
-   Rules) — <code>««</code> in the First level Opening cell, <code>»»</code> in the First level Closing cell, <code>«</code> in
-   the Second level Opening cell, and <code>»</code> in the Second level Closing cell.</li>
+   Rules) — <code>«</code> in the First level Opening cell, <code>»</code> in the First level Closing cell, <code>›</code> in
+   the Second level Opening cell, and <code>‹</code> in the Second level Closing cell. The Second level
+   marks point the opposite way from many conventions, so go by the language's own order (and
+   the Unicode values), not by which way the mark seems to point.</li>
 <li>It is the character repeated at the start of each new paragraph when one speech spans
    multiple paragraphs; set it to <em>none</em> when the language doesn't repeat a mark at the head of
    a continued paragraph (Tamba and Runda at Second level — remember the defaults fill it, so

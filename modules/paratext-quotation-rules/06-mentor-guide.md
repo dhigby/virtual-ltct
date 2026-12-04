@@ -150,7 +150,7 @@ Use this table to know which file to ask for and give an offline learner, for th
 
 The Phase A and Phase B projects both have the full name *Tamba New Testament*, so Paratext's default backup names for them differ only by date. Keep the Phase B file named `TAMBAB Phase B …`, so it can't be mistaken for the Phase A backup. Giving the Phase B file to a learner in Lessons 1–3 gives them the answers.
 
-Each backup already carries the project's Paratext Registry registration (visibility: Test), so restoring one does not create a new project on the Registry.
+Each backup already carries the project's Paratext Registry registration (visibility: Test), so restoring one does not create a new project on the Registry, as long as the learner doesn't register the restored copy (see *When Send/Receive isn't an option* below).
 
 **Nothing to restore in your own Paratext.** The projects are already set up on the server and marked, so a mentor doesn't restore any backup. Don't restore a backup over a project you already have, and never Send/Receive a restored backup: it would push over the shared project that every learner receives.
 
@@ -266,7 +266,7 @@ Reverting doesn't remove users. That doesn't matter here, because the learner ke
 
 **When Send/Receive isn't an option.** If a learner has no reliable internet connection, give them the matching backup file to restore on their own computer instead (**Paratext menu > Advanced > Restore project from file...**). Ask Kevin for the specific file (see the backup table in Step 5). Give each project's backup only when the learner reaches the lesson that uses it, as in the README's Before…/Receive table: `TAMBA` before Lesson 1, `RUNDA` before Lesson 2, `TAMBAB` before Lesson 4, and `VELNA`, `MENDA` and `Waku` before the scenario bank. Never hand out the `TAMBAB` backup before Lesson 4 in particular: it holds the answers to Lessons 2 and 3.
 
-> **[Placeholder — Kevin/Jenni:** test restoring a backup on a computer where the learner is not a member of the project: does it open, and does Paratext then offer to Send/Receive it? Decide and verify this.**]**
+**What an offline learner sees.** The restored project opens and can be edited: the learner can save Quotation Rules and run the checks, so the course works. Paratext treats it as a new, unregistered copy, and shows a banner: "For full Paratext functionality, please register project via Project properties...". Tell the learner to close the banner and **not** register the project, because registering creates a new project on the Paratext Registry. The copy can't be sent anywhere: Send/Receive lists no projects shared with them. (Checked in Paratext 9.5 on 2026-12-04, restoring the `MENDA` backup as a user who isn't a member.)
 
 ---
 

@@ -20,10 +20,10 @@ These exercises use three new practice projects. Each has a different quotation 
 1. Read the language conventions table.
 2. Run the Quotations check on all books once, *before* changing anything, and note what it reports. Then answer the discovery prompts.
 3. Open the Quote marks tab and compare every cell with the conventions table. It holds Paratext's defaults (`“ “ ”` at First level, `‘ ‘ ’` at Second level, `“ “ ”` at Third level, Continuer required at `p p/q1 b/q1`).
-4. Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to *none*, and the **Continuer required at** list.
 
 **Rules**
 
+4. Correct the defaults: change every cell that differs, including continuers and unused levels that must be set to *none*, and the **Continuer required at** list.
 5. Configure the Quotation types tab.
 
 **Check**
@@ -55,8 +55,12 @@ No Third level. First level opening mark `«` also appears at the start of conti
 **Discovery prompts:**
 
 - Most of the 264 results say a Second level `‘` has no First level quote around it. Velna's conventions use `‘` only inside `«…»` speech. What does that tell you about whether the check can see Velna's First level marks at the defaults? Is it the text or the settings that needs attention?
-- Velna uses `’` (U+2019) as both its Second level closing mark and as an apostrophe. Try adding `’` to Word-medial punctuation as Lesson 2 taught — does it actually clear the resulting check result here too?
+- Velna uses `’` (U+2019) as both its Second level closing mark and as an apostrophe. From what you saw in Lesson 2, Exercise 2.3, what will the check do with those apostrophes once Velna is configured, and is there a setting that clears them?
 - How would you verify that the text contains `«` (U+00AB) rather than `<<` (two less-than signs)?
+- Velna repeats `«` at the head of a continued paragraph. Work out its **Continuer required at** list the way Lesson 2 taught: open a long speech in `VELNA`, such as the Sermon on the Mount, note each paragraph marker inside it where `«` appears at the head, and write the list.
+
+> **Stop here.** Work out the configuration yourself, enter it in `VELNA`, and only then compare
+> it with the expected configuration below.
 
 **Expected configuration:**
 
@@ -75,15 +79,18 @@ No Third level. First level opening mark `«` also appears at the start of conti
 
 The Second level Opening `‘` and Closing `’` already match.
 
-Continuation: `«` at First level only. The verified configuration also replaces the default
-**Continuer required at** list (`p p/q1 b/q1`) with `p b/q1 pi` — the paragraph-marker
-contexts where the check must insist on the continuer. Copy it exactly; without the right list
-the check reads continuers `«` as new opening marks that are never closed, and a long speech
-floods with unclosed-quote results.
+Continuation: `«` at First level only. **Continuer required at:** `p b/q1 pi`, in place of the
+default `p p/q1 b/q1`. These are the paragraph-marker contexts where Velna's text carries the
+continuer. If your list differs, go back to the speech and check each marker you listed (or
+left out): does `«` actually appear at the head of that paragraph? Without the right list the
+check reads continuers `«` as new opening marks that are never closed, and a long speech floods
+with unclosed-quote results.
 
-Word-medial punctuation: add `’` (U+2019) in ☰ > Project settings > Language Settings > Other Characters tab > Word-medial punctuation — do this anyway, since it's the correct habit to build, but confirmed on a real Paratext 9.5 build, it will **not** stop the check from flagging Velna's word-medial apostrophes. That's expected: once `’` is already a configured quote mark, this setting has no effect on it. You will also see the same yellow warning triangle (⚠) Lesson 2 Exercise 2.3 showed you, in both dialogs: at the end of the Word-medial punctuation field and in the Second level Closing cell on the Quote marks tab, each with the hover message described there. That is expected too; click **OK** anyway. Treat any remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names `ʼ` (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Velna itself keeps `’` for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the `ʼ` alternative is illustrated in Lesson 2's text, not built into this project.
+Word-medial punctuation: leave it empty. As you saw in Lesson 2, Exercise 2.3, once `’` is a
+configured quote mark, adding it there has no effect on the check, and Paratext warns about the
+collision in both dialogs. Treat the remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names `ʼ` (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Velna itself keeps `’` for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the `ʼ` alternative is illustrated in Lesson 2's text, not built into this project.
 
-**Quotation types tab:** confirmed on a real Paratext 9.5 build: Velna needs exactly **one**
+**Quotation types tab:** Velna needs exactly **one**
 change from recommended defaults — **Continued quotation = Use quote marks** (the First level
 continuer means a mark is expected at every continued paragraph, same reasoning as Tamba in
 Lesson 3). Tamba's other customization was Quotation from another source, for its unmarked
@@ -92,9 +99,9 @@ Indirect, Hypothetical — stays at its recommended default.
 
 **Check your work:**
 
-- After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left?
-- Run the check on Luke. Verify that `«...»` speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses `’` for more than its Second level closing mark. It is also a glottal stop (at Matthew 1:1, Luke 1:1 and John 1:1, for example, though not at Mark 1:1) and appears in contractions (Matthew 1:6 and 1:20, for example), in narrative as well as in speech.
-- Confirm that the `’` used as a glottal stop or in a contraction is still flagged even after configuring Word-medial punctuation — that's the expected, confirmed outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in [Lesson 2, Exercise 2.3](02-setting-up-quote-marks.md): a `’` between two letters is word-medial; for a `’` at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any `’` you still couldn't account for would go to the translation team as a question; you don't decide it.
+- After configuration, run the check on all books again and compare with the 264 you started from. Read the messages, not just the count: which kinds of result has your configuration cleared, and which are left? The expected configuration gives **3** results, all "Closing quote [ ’ U+2019 ] found as a word medial character…", at Matthew 1:1, Luke 1:1 and John 1:1. Everything else in the 264 has cleared. If you have more, compare your Quote marks tab with the expected configuration before you go on.
+- Run the check on Luke. Verify that `«...»` speech boundaries are recognized correctly. Don't expect narrative passages to be free of results: Velna's text uses `’` for more than its Second level closing mark. It also appears inside words, in narrative as well as in speech. That is where the 3 results above come from: "Closing quote [ ’ U+2019 ] found as a word medial character…" at Matthew 1:1, Luke 1:1 and John 1:1. On Luke alone, expect the one at Luke 1:1.
+- Confirm that each `’` inside a word is still flagged. That is the expected outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in [Lesson 2, Exercise 2.3](02-setting-up-quote-marks.md): a `’` between two letters is word-medial; for a `’` at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any `’` you still couldn't account for would go to the translation team as a question; you don't decide it.
 - Confirm the First level Quote Continuer (`«`) at the start of continued paragraphs is not flagged as an unexpected mark.
 - Enable the Quotation types check, tick the **Quotation types** box that then appears in Run basic checks, and run it on Matthew, Luke, and John. It should return clean once Continued quotation is set to Use quote marks — this check is separate from the apostrophe results above, which live in the Quotations check and remain regardless.
 
@@ -123,8 +130,11 @@ At Third level Menda returns to **double guillemets** — `«` opens and `»` cl
 - Menda's text is full of dialogue, and the check at the defaults says "No errors found." Why isn't that good news? Which of Menda's quote marks appear anywhere in Paratext's default grid?
 - Why might it be confusing that the opening mark for Second level is the right-pointing single guillemet? What would happen if you entered it in the Closing field by mistake?
 - How would you verify which direction the single guillemet in the text actually points? (Hint: open the **Punctuation inventory** or the **Characters inventory**. The upper pane always shows each character's Unicode value in its own column, so you can read 203A or 2039 there without selecting anything. Select a single guillemet and the lower pane lists the verses where it occurs, and in short verses you can see both marks of the pair. Or place the cursor just after the character and press **Alt+X** (Edit > Show/hide Unicode) to show its code, then press **Alt+X** again to switch it back.)
-- If a verse shows `«Il a dit ‹oui›»` and the check flags Second level as having incorrect marks, what is the most likely cause?
+- Menda's text shows its Second level marks the Menda way round, `«… ›…‹ …»`, but after you configure the project the check flags every Second level mark. What is the most likely cause?
 - John 19:21 nests speech three levels deep. What characters does Menda use at the Third level, and what might the check report at 19:21 if the Third level cells are left at the defaults?
+
+> **Stop here.** Work out the configuration yourself, enter it in `MENDA`, and only then compare
+> it with the expected configuration below.
 
 **Expected configuration:**
 
@@ -154,7 +164,7 @@ Continuation: none. Apostrophe handling: not needed — Menda's Quote marks tab 
 ![The Quote marks tab for the Menda project. First level: Opening «, Quote Continuer *none*, Closing ». Second level: Opening ›, Quote Continuer *none*, Closing ‹. Third level: Opening «, Quote Continuer *none*, Closing ». The Continuer required at field is empty. In the Example section, › opens the inner quotation and ‹ closes it.](assets/ss-05-menda-quote-marks.png)
 
 **Quotation types tab:** unlike Tamba (Lesson 3), Menda needs **no customization at all** — leave
-it on **Use recommended settings**. Confirmed on a real Paratext 9.5 build: with the Quotation
+it on **Use recommended settings**. With the Quotation
 types check enabled, Menda's text passes clean at the recommended defaults (Normal/Quotation
 from another source/Self quote = Use quote marks; Continued quotation = Never use quote marks;
 Potential/Indirect = Quote marks are optional; Hypothetical = Never use quote marks). Step 5 of
@@ -211,25 +221,32 @@ Third level quote never sits directly inside a First level one: there is always 
 - Apart from the continuers, which of Waku's Opening and Closing cells already match the defaults? Would you still check each one?
 - Waku's First level has two opening marks. The Quote marks tab has one Opening cell per level. How does that one cell hold both?
 - Waku has no continuers at any level. What does that mean for the three continuer cells and for the **Continuer required at** list? Remember from Scenario B the order Paratext makes you do it in.
-- When the configured check reports a single result in one verse, which is more likely: a real error or a configuration problem? (Lesson 4, Exercise 4.2, step 6.)
+- When the configured check reports a single result in one verse, which is more likely: a real error or a configuration problem? (Lesson 4, Exercise 4.2, the TIP "Real error or configuration problem?")
 - You can't read Waku. If a result points at an em dash, what can you check for yourself, and what do you take to the translation team?
+
+> **Stop here.** Work out the configuration yourself, enter it in `Waku`, and only then compare
+> it with the expected configuration below.
 
 **Expected configuration:**
 
 | Level | Opening | Quote Continuer at new paragraph | Closing |
 |-------|---------|----------------------------------|--------|
-| First level | `“` (U+201C), with `—` (U+2014) as an alternate opening mark | *none* | `”` (U+201D) |
+| First level | `“` (U+201C), with `—` (U+2014) as an alternate opening mark | *none* | `”` (U+201D), with no closing mark as the alternate |
 | Second level | `‘` (U+2018) | *none* | `’` (U+2019) |
 | Third level | `“` (U+201C) | *none* | `”` (U+201D) |
 
 On the Quote marks tab, the First level Opening cell shows both marks as `“|—`: the main mark
-first, then the alternate.
+first, then the alternate. The First level Closing cell shows `”|`: a closing `”`, or nothing,
+so the check accepts an em-dash quote that ends at the end of its paragraph without a closing mark.
 
 To enter both marks in the First level Opening cell:
 
 1. Choose `“` from the cell's drop-down list.
 2. Type a vertical line `|` straight after it.
 3. Type `2014`, then press **Alt+X** to turn it into the em dash `—`.
+
+In the First level Closing cell, leave `”` in place and type a vertical line `|` straight after
+it, with nothing after the line.
 
 The vertical line separates the main mark from the alternate. The em dash is in the cell's
 drop-down list too, but you can choose only one item from the list, so it can place only one
@@ -239,10 +256,11 @@ placed from the drop-down and has to be typed.
 **What changes from the defaults:** fewer cells than in Scenarios A and B.
 
 - First level Opening: keeps `“` and gains `—` as an alternate (`“` → `“|—`).
+- First level Closing: keeps `”` and gains "nothing" as an alternate (`”` → `”|`).
 - All three continuers: clear them from `“`, `‘` and `“` to *none*.
 - **Continuer required at**: empty it.
 
-Everything else already matches: the First level Closing `”`, the Second level `‘ ’` and the Third level
+Everything else already matches: the Second level `‘ ’` and the Third level
 `“ ”`. The one mark the defaults lack is the em dash, and that is enough for the 202 results.
 Matching cells are not a reason to skip them: check every cell against the conventions table
 rather than assume it is right.
@@ -251,12 +269,12 @@ Continuer required at: empty. As with Menda, Waku has no continuer at any level,
 has nothing to require. Do it in the same order: set all three continuers to *none* first, then
 clear the list. Paratext won't accept an empty list while any continuer is still set.
 
-![The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”. Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty.](assets/ss-05-waku-quote-marks.png)
+![The Quote marks tab for the Waku project. First level: Opening “|—, Quote Continuer *none*, Closing ”| (a closing ” or nothing). Second level: Opening ‘, Quote Continuer *none*, Closing ’. Third level: Opening “, Quote Continuer *none*, Closing ”. The Continuer required at field is empty.](assets/ss-05-waku-quote-marks.png)
 
 **Check your work:**
 
 - Before you run anything, press **Alt+X** in each cell you changed to confirm the character (press **Alt+X** again to switch it back). In the First level Opening cell, confirm that both marks are there: `“` (201C) and `—` (2014). An en dash `–` (U+2013) or a hyphen looks very like an em dash.
-- Run the Quotations check on all books. Confirmed on a real Paratext 9.5 build, the expected configuration gives exactly **one result**: `MRK 2:11`, "Opening quote mark found without matching closing quote mark: —". If you see more than that, compare your Quote marks tab with the expected configuration before you go any further.
+- Run the Quotations check on all books. The expected configuration gives exactly **one result**: `MRK 2:11`, "Opening quote mark found without matching closing quote mark: —". If you see more than that, compare your Quote marks tab with the expected configuration before you go any further.
 
 ![The Quotations check results panel for Waku across all books, showing a single result: MRK 2:11, Opening quote mark found without matching closing quote mark: —. Mark 2:11 is open in the text pane alongside.](assets/ss-05-waku-mrk-2-11.png)
 
@@ -281,30 +299,30 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 - Insert a `\p` paragraph marker there: in Mark 2, click immediately before the `\v 12` verse
   marker and type `\p`.
 
-- Close the results panel and run the check again from **☰ > Tools > Run basic checks...**. Don't click **Rerun** on the open panel, because it doesn't pick up your text change. The check on all books now reports **"No errors found."**
+- Run the check again: click **Rerun** on the results panel, or close it and run the check again from **☰ > Tools > Run basic checks...**. If Paratext asks whether to save your edits, click **Yes**, or the results won't update. The check on all books now reports **"No errors found."**
 
 ![The Results list for the Waku project, headed Waku; All Books; Checks run: Quotations, reading No errors found.](assets/ss-05-waku-no-errors.png)
 
-- Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognise Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.
+- Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognize Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.
 
 ## Scenario bank summary
 - The same four-step workflow (inventory → rules → check → triage) applies to every language, however unusual its quotation conventions.
 - Every project starts from Paratext's defaults, and the defaults can mislead in either direction: 264 results for Velna, 202 for Waku, "No errors found" for Menda. Correct every cell to the conventions, including the ones that must become *none*, before you trust any result.
 - Always verify entered characters with **Alt+X** in each cell (then **Alt+X** again to switch it back) — on unfamiliar languages it is easy to confuse visually similar characters, and neither the cell nor the Example section at the bottom of the Quote marks tab can tell them apart, because both show only shapes. Use the Example section to check that the marks sit together in the right order.
-- A level can have more than one opening mark: Waku's First level opens with `“` or, as an alternate, `—`, and its Opening cell shows `“|—`.
+- A level can have more than one opening mark: Waku's First level opens with `“` or, as an alternate, `—`, and its Opening cell shows `“|—`. A closing mark can be optional the same way: `”|` means `”` or nothing.
 - Once the configuration is right, read what is left. Some results survive a correct configuration, like Velna's apostrophes, and you verify and document them. Others point to a real error in the text, like the result at Waku's Mark 2:11. You can see from the markers that one speech is still open when the next begins, but the translation team says which explanation is right. Here it is a missing paragraph break at verse 12, and you insert the `\p` there. Only after that does "No errors found." mean the text is clean.
 
 ## Scenario check-your-understanding
 
 1. You enter Second level Opening as `‹` and Second level Closing as `›` for the Menda project, then run the check and find that every Second level opening mark generates a result. The Example section in the Quote marks tab shows the marks in reversed order from what you expect. What went wrong, and what is the fix?
-2. In Scenario B you enter Second level as Opening: U+2039, Closing: U+203A (reversed from the correct order). What will the check report?
+2. Before you configured Menda, the Quotations check on all books reported "No errors found", although Menda's text is full of dialogue. A team lead reads that and says the quotation marks must be fine. What do you tell them, and what would make a "No errors found" on Menda worth trusting?
 3. You configure Waku to its conventions and run the Quotations check on all books. It reports one result: `MRK 2:11`, "Opening quote mark found without matching closing quote mark: —". What kind of result is this, what do you do about it, and how do you know you're finished? Why can you trust your final "No errors found." when the 202 results at the defaults told you nothing about the text?
 
 **Answers**
 
 1. The characters were entered in the wrong fields — the left-pointing guillemet (`‹`, U+2039) is in the Opening field when it should be in the Closing field, and vice versa. Swap them: Opening should be `›` (right-pointing, U+203A), Closing should be `‹` (left-pointing, U+2039). Confirm by checking the Example section — the correct order shows `›` as the inner opening and `‹` as the inner closing.
-2. The check will fire on every Second level opening mark (treating the right-pointing guillemet as an unexpected closing mark) and on every Second level closing mark (treating the left-pointing guillemet as an unexpected opening mark). The entire Second level configuration will appear as errors.
-3. The configuration matches the conventions and this is a single result in one verse, so it points to the text rather than the settings. An em-dash quote may end at the end of its paragraph with no closing mark. The speech at 2:11 has none, and before its paragraph ends, verse 12 has a second em dash that opens another speech, so Paratext finds the first speech still open. That much you can see from the tool and the markers. What you can't tell, in a language you don't read, is the cause: a missing paragraph break, a missing closing `”`, or an em dash that shouldn't be there. Take those three explanations to the translation team. In the practice project, the team's answer is that both em dashes belong in the text and a new paragraph starts at verse 12, so it is a **real error** in the text: a missing paragraph break. Don't remove `—` from the First level Opening cell, and don't delete either dash. Either would make the result disappear, and both are wrong: `—` is an opening mark in Waku's conventions, and the team has confirmed the dashes. Insert a `\p` paragraph marker where the team says: in the practice project, by typing `\p` immediately before the `\v 12` verse marker. Then close the results panel and run the check again (not **Rerun** on the open panel). You're finished when the check on all books reports "No errors found." You can trust that message because the configured check has shown it recognizes Waku's marks: it found the missing break. The 202 results at the defaults came from the settings: without the em dash in the First level Opening cell, the check couldn't recognise Waku's em-dash speeches, so every `‘` inside one looked like a Second level mark with no First level around it, and the open speech at Mark 2:11 couldn't be reported at all.
+2. It isn't evidence that the marks are fine. None of Menda's quote marks are in Paratext's default grid, so the check recognized no quote marks at all: it was reporting silence, not correctness (Lesson 1). It becomes worth trusting once the Quote marks tab matches Menda's conventions, so the check can see Menda's marks, and a fresh run reports "No errors found" again. The check on John, with its nested speech and the Third level at 19:21, is a good test that it really is reading them.
+3. The configuration matches the conventions and this is a single result in one verse, so it points to the text rather than the settings. An em-dash quote may end at the end of its paragraph with no closing mark. The speech at 2:11 has none, and before its paragraph ends, verse 12 has a second em dash that opens another speech, so Paratext finds the first speech still open. That much you can see from the tool and the markers. What you can't tell, in a language you don't read, is the cause: a missing paragraph break, a missing closing `”`, or an em dash that shouldn't be there. Take those three explanations to the translation team. In the practice project, the team's answer is that both em dashes belong in the text and a new paragraph starts at verse 12, so it is a **real error** in the text: a missing paragraph break. Don't remove `—` from the First level Opening cell, and don't delete either dash. Either would make the result disappear, and both are wrong: `—` is an opening mark in Waku's conventions, and the team has confirmed the dashes. Insert a `\p` paragraph marker where the team says: in the practice project, by typing `\p` immediately before the `\v 12` verse marker. Then run the check again (**Rerun** on the results panel works; if Paratext asks whether to save your edits, click **Yes**). You're finished when the check on all books reports "No errors found." You can trust that message because the configured check has shown it recognizes Waku's marks: it found the missing break. The 202 results at the defaults came from the settings: without the em dash in the First level Opening cell, the check couldn't recognize Waku's em-dash speeches, so every `‘` inside one looked like a Second level mark with no First level around it, and the open speech at Mark 2:11 couldn't be reported at all.
 
 ---
 
@@ -340,7 +358,7 @@ Open **☰ > Project settings > Quotation Rules** on the destination project. At
 
 A project with correctly configured Quotation Rules will:
 
-- Return no results in narrative passages with no speech, except where the text uses a quote-mark character for another purpose as well (as Velna's text uses `’` for a glottal stop and in contractions); those are the results covered by the next point.
+- Return no results in narrative passages with no speech, except where the text uses a quote-mark character for another purpose as well (as Velna's text uses `’` inside words); those are the results covered by the next point.
 - Have every result on an apostrophe or possessive verified as a genuine apostrophe and documented as a known false positive, or raised with the translation team (where `’` is also a quote mark, no setting removes these).
 - Flag only genuine mismatches — missing marks, extra marks, wrong-level marks — in speech sections.
 - Have any residual results (where the same character serves two linguistic purposes and configuration cannot distinguish them) documented in Project Notes (☰ > Insert > Project note...) so a consultant reviewer can verify them without asking for clarification.

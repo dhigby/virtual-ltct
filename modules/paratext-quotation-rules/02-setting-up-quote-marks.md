@@ -43,8 +43,8 @@ Hold those in mind. Two of the three exercises in this lesson are exactly these 
 ## Content
 
 *Configuring the Quote marks tab is the first half of the **Translation Tools** competency's
-"use and troubleshoot" skill for this check. Get the characters right here and the
-default-settings results from Lesson 1 disappear.*
+"use and troubleshoot" skill for this check. Get the characters and the **Continuer required
+at** list right here and the default-settings results from Lesson 1 disappear.*
 
 The **Quote marks** tab tells Paratext which characters your language uses to open and close
 quotations at each nesting level, and which character (if any) continues a speech across a
@@ -100,8 +100,7 @@ The continuer cell in the grid tells Paratext *which character* continues a spee
 has no way to tell a continuer `“` at the head of a paragraph from a brand-new opening `“`, so
 it reads every one as a fresh quotation that is never closed. A long speech that runs across
 many paragraphs — the Sermon on the Mount, for instance — then produces an unclosed-quote
-result at every paragraph, even though the continuer cell is filled in correctly. (Confirmed
-against Paratext 9.5.)
+result at every paragraph, even though the continuer cell is filled in correctly.
 
 The **Continuer required at** field supplies the *where*. It is a space-separated list of
 paragraph-marker contexts. Each entry takes one of two shapes:
@@ -164,8 +163,7 @@ tab, **Word-medial punctuation** — and its own help text describes it as telli
 treat a listed character as part of a word rather than punctuation when it sits between two
 letters.
 
-**Verified on Paratext 9.5, this does *not* work for a character that is also a configured
-quote mark.** Adding `’` to Word-medial punctuation has no effect on the "Closing quote [ ’ U+2019 ]
+**This does *not* work for a character that is also a configured quote mark.** Adding `’` to Word-medial punctuation has no effect on the "Closing quote [ ’ U+2019 ]
 found as a word medial character" result when `’` is also set as a Second (or Third) level closing mark
 — the check keeps flagging every genuine apostrophe, with or without the setting. Once a
 character is claimed as a quote mark in the Quotation Rules dialog, that classification appears
@@ -200,8 +198,7 @@ and it can come up late in a project. You'll see this firsthand in the third exe
   character alone does nothing; with the list empty, every continuer is reported as an unclosed
   opening mark.
 - When a closing-quote character doubles as an apostrophe, Word-medial punctuation in Language
-  Settings does **not** suppress the resulting check result (confirmed against real Paratext
-  9.5 behavior) — treat every such flag as an expected false positive to verify and set aside
+  Settings does **not** suppress the resulting check result — treat every such flag as an expected false positive to verify and set aside
   during triage, not a configuration problem to fix.
 
 ## Challenge
@@ -224,8 +221,8 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 | Second level | `‘` (U+2018) — default matches | *none* — default is `‘`; **change it** | `’` (U+2019) — default matches |
 | Third level | `“` (U+201C) — default matches | *none* — default is `“`; **change it** (step 2 does this for you) | `”` (U+201D) — default matches |
 
-**Continuer required at:** Tamba needs `p p/q1 m/q1 pi b/q1`. The default is
-`p p/q1 b/q1`; change it.
+**Continuer required at:** Tamba needs `p p/q1 b/q1 pi m/q1`. The default is
+`p p/q1 b/q1`, so add `pi m/q1` to the end of it.
 
 So the First level already matches, and two continuer cells and the list do not.
 
@@ -243,17 +240,18 @@ So the First level already matches, and two continuer cells and the list do not.
 5. Check the **Example** section at the bottom of the dialog. The sample text should show
    `“…‘…’…”` — curly double quotes at the outer level and curly single quotes for embedded
    speech.
-6. In the **Continuer required at** field below the grid, replace `p p/q1 b/q1` with exactly:
+6. In the **Continuer required at** field below the grid, type a space and `pi m/q1` after
+   `p p/q1 b/q1`, so the field reads exactly:
 
    ```
-   p p/q1 m/q1 pi b/q1
+   p p/q1 b/q1 pi m/q1
    ```
 
    Type it with single spaces between entries. Do not skip this step — see the table after
    the steps for what each entry is doing.
 7. Click **OK**.
 
-![The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 m/q1 pi b/q1. The Example section shows “ repeated at the head of each continued \p paragraph.](assets/ss-02-tamba-quote-marks.png)
+![The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 b/q1 pi m/q1. The Example section shows “ repeated at the head of each continued \p paragraph.](assets/ss-02-tamba-quote-marks.png)
 
 Tamba uses English-style curly quotes at all three levels. First level speech that spans a
 paragraph break repeats the opening mark `“` (U+201C) as a Quote Continuer at the head of each
@@ -271,10 +269,10 @@ one of those situations:
 
 | Entry | Continuer required… | Where Tamba does this |
 | --- | --- | --- |
-| `p` | at the start of every `\p` paragraph inside an open speech | Every verse of the Sermon on the Mount (Matthew 5:4–7:27) |
-| `p/q1` | at a `\q1` poetry line that follows a `\p` paragraph | A speech that quotes Scripture as poetry mid-paragraph |
+| `p` | at the start of every `\p` paragraph inside an open speech | Every paragraph of the Sermon on the Mount after the Beatitudes (Matthew 5:11–7:27) |
+| `p/q1` | at a `\q1` poetry line that follows a `\p` paragraph | The Lord's Prayer (Matthew 6:9), set as poetry inside Jesus's speech |
 | `m/q1` | at a `\q1` line that follows a `\m` (no-indent) paragraph | Same, after a continuation paragraph |
-| `b/q1` | at a `\q1` line that follows a `\b` blank line | A second stanza of quoted poetry |
+| `b/q1` | at a `\q1` line that follows a `\b` blank line | Each Beatitude after the first (Matthew 5:4–10): a `\q1` line after a `\b` blank line |
 | `pi` | at the start of every indented `\pi` paragraph inside an open speech, whether it follows a `\s1` heading, another `\pi` or anything else | John 17, where the five results you saw in Lesson 1 fall |
 
 If you were building this list yourself you would read Matthew 5–7, John 17 and Acts 2 and note
@@ -288,9 +286,11 @@ Two other outcomes tell you what went wrong:
 
 - *The same five John 17 results* — your changes didn't save. The dialog was closed with Cancel
   or the window's X instead of **OK**. Reopen it, make the changes again, click OK.
-- A run of unclosed-quote results at every verse from Matthew 5:4 onward — the **Continuer
-  required at** field is empty or has a typo. That field is by far the most common cause of
-  this pattern.
+- A run of "Opening quote mark found without matching closing quote mark: “" results, one at
+  each Beatitude from Matthew 5:3 to 5:9, with more in Acts — an entry in the **Continuer
+  required at** field has a typo (for example `b/ql`, with a letter l, for `b/q1`). That field
+  is by far the most common cause of this pattern. (Paratext won't let you leave the field
+  empty while a continuer is set: **OK** stays greyed out.)
 
 **A clean result is not the finish line.** Of all your changes, adding `pi` to the default list
 (giving `p p/q1 b/q1 pi`) is the only one the check needed. That entry alone clears all five John 17 results. (The pair
@@ -325,8 +325,8 @@ without matching opening…" at Matthew 5:10.
 
 Two different things are behind these results. The flood of word-medial messages comes from
 the text using the same character, `’`, for more than one job: it is the Second level closing
-mark, and Runda's text also uses it as an apostrophe, in contractions and possibly for a glottal
-stop. Each of those is reported as a closing quote in the middle of a word, which is why most of
+mark, and Runda's text also uses it as an apostrophe, in contractions and possessives. Each of
+those is reported as a closing quote in the middle of a word, which is why most of
 the 1110 results are that one message. The rest come from the settings: Runda's First level
 marks are guillemets, and guillemets aren't in Paratext's defaults. Close the results panel.
 
@@ -342,7 +342,7 @@ tab and compare each cell with Runda's conventions:
 **Continuer required at:** Runda needs just `p`. The default is `p p/q1 b/q1`.
 
 Runda uses French-style guillemets at the first level, no continuation mark at the second
-level, and no Third level at all. Five cells and the list differ from the defaults.
+level, and no Third level at all. Seven cells and the list differ from the defaults.
 
 **Steps:**
 
@@ -416,8 +416,7 @@ your description of it.
 
 Recall from the Content section: some languages use the same character as a **closing mark**
 at the single-quote level *and* as an **apostrophe** within words. Paratext has a field that
-looks designed for exactly this — but verified against real Paratext 9.5 behavior, it does not
-actually resolve the conflict when that character is also a quote mark. This exercise walks you
+looks designed for exactly this, but it does not actually resolve the conflict when that character is also a quote mark. This exercise walks you
 through the setting so you can see that limitation firsthand, rather than assuming it works
 because the field exists.
 
@@ -453,12 +452,13 @@ you already saw its footprint in the results at the end of Exercise 2.2.
 
    ![The Quotation Rules dialog for RUNDA on the Quote marks tab with Exercise 2.2's settings (First level « « », Second level ‘ none ’, Third level none in all three cells, Continuer required at reading p), a yellow warning triangle in the Second level Closing cell, a Language Settings... link above the Closing column, and the hover message "This is also a word-medial character in the Language settings dialog: ’ U+2019 (in square brackets). Unique characters are recommended." visible.](assets/ss-02-apostrophe-warning.png)
 
-4. Re-run the quotation check (a full re-run, not just "Rerun" on an already-open results
-   panel) on a chapter that has both apostrophes and single-quote speech.
+4. Run the Quotations check again on Matthew (**Current Book**, with Matthew open), as at the
+   end of Exercise 2.2. You can click **Rerun** on the open results panel, or close it and run
+   the check again from **Run basic checks**. Compare the new results with the 252 you got
+   there.
 5. **Observe that the apostrophes are still flagged.** The check keeps reporting "Closing quote
    [ ’ U+2019 ] found as a word medial character" for every genuine apostrophe, exactly as before you added
-   the setting. This is the expected, confirmed outcome — not a sign you configured something
-   wrong.
+   the setting. This is the expected outcome, not a sign you configured something wrong.
 6. **Now look at Matthew 5:3 and 5:10.** The same collision has a second, nastier face. In
    *don’t* the `’` sits between two letters, so the check at least recognizes it as
    word-medial and says so. In `righteousness’ sake` (5:10) the `’` is at the **end** of the word
@@ -507,15 +507,16 @@ Orthography changes are sometimes made right up to typesetting, so it is worth r
 late in a project: it's the only path that actually eliminates the false positives rather than
 just documenting them.
 
-A good concrete recommendation: **`ʼ` (U+02BC MODIFIER LETTER APOSTROPHE)**. It's the character
+If the team asks what the options are, one to mention is **`ʼ` (U+02BC MODIFIER LETTER
+APOSTROPHE)**. It's the character
 the Unicode Standard itself recommends for an apostrophe functioning as a letter — marking a
 glottal stop or similar — as distinct from `’` (U+2019), which is meant for punctuation
 (closing a quotation, or a generic typographic apostrophe in running prose). Visually it's a
 small raised mark close in shape to `’`, so the orthography doesn't change much for readers, but
 it's a completely different code point, so Paratext never confuses it with a configured quote
-mark. For example, a word written `Kalaʼu` (U+02BC) would never generate a quotation result no
-matter what the Second level closing mark is configured to — compare that to `Kala’u` (U+2019),
-which collides the moment `’` is also a quote mark, exactly like Runda above.
+mark. For example, a word with `ʼ` (U+02BC) inside it would never generate a quotation result no
+matter what the Second level closing mark is configured to — compare a word with `’` (U+2019)
+inside it, which collides the moment `’` is also a quote mark, exactly like Runda above.
 
 **Tamba scenario:** Tamba's Second level closing mark is `’` (U+2019). Tamba's Phase A text has
 no contractions or apostrophes, so this conflict never comes up there — but if Tamba's real
@@ -535,20 +536,24 @@ tabs, including the Continuer required at field, against the README convention t
 
 **Self-assessment — can you explain it to a colleague?**
 
-1. A language uses `««` (U+00AB U+00AB) and `»»` (U+00BB U+00BB) for First level speech and `«`
-   / `»` for Second level speech. Where do you enter these characters in PT 9.5?
+1. A language uses `«` (U+00AB) and `»` (U+00BB) for First level speech, and `›` (U+203A) to
+   open and `‹` (U+2039) to close Second level speech. Where do you enter these characters in
+   PT 9.5, and which Second level mark goes in which cell?
 2. What is the Quote Continuer at new paragraph column for? Give an example of when you would
    set it to *none*. And if you *do* fill it, what else must you fill, and what happens if you
    don't?
 3. Your Second level closing mark is `’` (U+2019). The quotation check is flagging apostrophes
-   inside words as unclosed quotations. Can you make this result disappear through
-   configuration, and if not, what should you actually do about it?
+   inside words with the message "Closing quote [ ’ U+2019 ] found as a word medial character".
+   Can you make this result disappear through configuration, and if not, what should you
+   actually do about it?
 
 **You should be able to say:**
 
 1. In the **Quote marks tab** of the Quotation Rules dialog (☰ > Project settings > Quotation
-   Rules) — `««` in the First level Opening cell, `»»` in the First level Closing cell, `«` in
-   the Second level Opening cell, and `»` in the Second level Closing cell.
+   Rules) — `«` in the First level Opening cell, `»` in the First level Closing cell, `›` in
+   the Second level Opening cell, and `‹` in the Second level Closing cell. The Second level
+   marks point the opposite way from many conventions, so go by the language's own order (and
+   the Unicode values), not by which way the mark seems to point.
 2. It is the character repeated at the start of each new paragraph when one speech spans
    multiple paragraphs; set it to *none* when the language doesn't repeat a mark at the head of
    a continued paragraph (Tamba and Runda at Second level — remember the defaults fill it, so
@@ -558,17 +563,20 @@ tabs, including the Continuer required at field, against the README convention t
    floods a long speech with unclosed-quote results.
 3. No — adding `’` to ☰ > Project settings > Language Settings > Other Characters tab >
    Word-medial punctuation does not suppress this result when `’` is also a configured quote
-   mark (confirmed against real Paratext 9.5 behavior). Treat each flagged instance as an
+   mark. Treat each flagged instance as an
    expected false positive: open the verse, confirm it's a genuine apostrophe, and move past it
    during triage rather than searching for a setting that will clear it.
 
 **✏️ Take it to your context.** For one real language you support, write the three-row Quote
-marks table (First/Second/Third level, Opening / Continuer / Closing) as you believe it should
-be configured, then open the project's Quote marks tab and mark every cell that still differs —
+marks table (First/Second/Third level, Opening / Continuer / Closing) from the team's stated
+conventions. You can't work these out yourself: ask the translation team which marks they use
+at each level, or list the marks the project's Punctuation inventory shows and check them with
+the team. Then open the project's Quote marks tab and mark every cell that still differs —
 on many projects that means cells still at Paratext's defaults. If any level has a continuer, open the longest speech in the project's text,
 list every paragraph marker that appears inside it, and draft the **Continuer required at**
 list from that — bare markers for paragraphs, pairs for the transitions. Note any character
-that doubles as an apostrophe — that's your word-medial punctuation candidate.
+that doubles as an apostrophe: the check will flag it, no setting clears it, and it is the
+collision to raise with the translation team.
 
 **Next step.** The Quote marks tab tells Paratext *which characters* are quote marks. In
 [Lesson 3](03-configuring-quotation-types.md) you give it the second input — the **Quotation

@@ -68,12 +68,11 @@ After configuration you will typically have two kinds of results:
 both a Second (or Third) level closing mark and a word-medial apostrophe, Paratext's
 Word-medial punctuation setting (Language Settings > Other Characters) — which looks built for
 exactly this — does not actually suppress the resulting "closing quote found as a word medial
-character" flag, confirmed against real Paratext 9.5 behavior. There is no text fix (the
-apostrophe is correct) and no configuration fix (the setting doesn't take effect once the
-character is already a quote mark). The correct action is to verify the flagged instance really
-is a genuine apostrophe, then leave it and move on — document it for whoever inherits the
-project rather than losing time hunting for a setting that doesn't exist. You'll meet this
-exact case in Exercise 4.1, item 5.
+character" flag, as you saw in Lesson 2. There is no text fix (the apostrophe is correct) and
+no configuration fix (the setting doesn't take effect once the character is already a quote
+mark). The correct action is to verify the flagged instance really is a genuine apostrophe,
+then leave it and move on — document it for whoever inherits the project rather than losing
+time hunting for a setting that doesn't exist.
 
 The one real fix is upstream of the check entirely: a different, unique character for the
 apostrophe — Lesson 2 recommends `ʼ` (U+02BC MODIFIER LETTER APOSTROPHE), the character Unicode
@@ -85,7 +84,7 @@ changes are sometimes made right up to typesetting — so you can raise it whene
 appears, but you don't make it. In this course's practice text, leave the apostrophe as
 written.
 
-![The TAMBAB project in Paratext 9.5, with Matthew 5:3 open in the left pane and the Quotations check results panel on the right, headed 7 Items and TAMBAB; All Books; Checks run: Quotations. The seven results are: MAT 5:3, Closing quote mark is possibly missing before verse 7.28; LUK 4:18, Closing quote mark is possibly missing before verse 20; JHN 3:10, Quote opened; see following message for error; JHN 3:16, Expected continuers are missing OR quote not closed; see preceding message; JHN 3:21, Closing quote [ ” U+201D ] found without matching opening, followed by the rest of that message; ACT 2:25, Opening quote mark found without matching closing quote mark: ‘; ROM 1:1, Closing quote [ ’ U+2019 ] found as a word medial character, followed by the rest of that message. The MAT 5:3 result is selected and outlined in red.](assets/ss-04-results-with-highlight.png)
+![The TAMBAB project in Paratext 9.5, with Matthew 5:3 open in the left pane and the Quotations check results panel on the right, headed 7 Items and TAMBAB; All Books; Checks run: Quotations. The seven results are: MAT 5:3, Closing quote mark is possibly missing before verse 7:28; LUK 4:18, Closing quote mark is possibly missing before verse 20; JHN 3:10, Quote opened; see following message for error; JHN 3:16, Expected continuers are missing OR quote not closed; see preceding message; JHN 3:21, Closing quote [ ” U+201D ] found without matching opening, followed by the rest of that message; ACT 2:25, Opening quote mark found without matching closing quote mark: ‘; ROM 1:1, Closing quote [ ’ U+2019 ] found as a word medial character, followed by the rest of that message. The MAT 5:3 result is selected and outlined in red.](assets/ss-04-results-with-highlight.png)
 
 Read each result as three parts: the **location** (book, chapter, verse), the **message** (what
 the check thinks is wrong), and the **text in context** (open the verse and look). A useful
@@ -97,7 +96,7 @@ gap**; a one-off result usually points to a **real error** in that verse.
 - Almost every result is one of two types: real error (fix the text) or configuration problem
   (fix the Quote marks tab or Quotation types tab).
 - Never edit correct text to make a result disappear — fix the configuration instead.
-- The one confirmed exception: a quote-mark/apostrophe character collision. Neither fix
+- The one exception: a quote-mark/apostrophe character collision. Neither fix
   applies — verify it's genuine, document it, and move on.
 - Work book by book — Matthew first, then expand. A full-NT result list is overwhelming; a
   single-book list is actionable.
@@ -107,6 +106,11 @@ gap**; a one-off result usually points to a **real error** in that verse.
 The `TAMBAB` project is Tamba in **Phase B**: fully configured, but seeded with five deliberate
 issues. Your job is to triage them correctly, then clear a book to zero. Your filled-in tables
 and reasoning are what a mentor reviews.
+
+> **NOTE — Running the check again.** In this lesson you run the check again after every fix.
+> You can click **Rerun** on the results panel, or close it and run the check again from
+> **☰ > Tools > Run basic checks...** (with only **Quotations** ticked). If Paratext asks
+> whether to save your edits, click **Yes**, or the results won't update.
 
 ### Exercise 4.1 — Triage a dirty result set
 
@@ -148,8 +152,8 @@ prediction for every row should you read the discovery prompts and open the vers
   Verse 3:16 begins a new `\p` paragraph inside Jesus's speech. What character should open a
   continued paragraph of First level speech in Tamba? If you see a straight `"` (U+0022) there
   instead, will the check recognize it as the continuer? Once you spot the one broken mark, ask
-  yourself: does fixing only that one character, then running the check again (close the
-  results panel and run it fresh, not "Rerun"), clear all three results, or just one?
+  yourself: does fixing only that one character, then running the check again, clear all three
+  results, or just one?
 - Acts 2:25–28: Peter cites Psalm 16. In 2:25 an opening phrase is followed by a `\q1` line
   that opens both First and Second level (`“ ‘`), and the Second level runs as one continuous
   span across several paragraph breaks. Tamba's Second level has no continuer, and `TAMBA`
@@ -157,9 +161,12 @@ prediction for every row should you read the discovery prompts and open the vers
   problem. The lines Paratext lists under this result point at later verses (2:29, 2:34); open
   them, but start from 2:25. Where should the Second level close, and is the closing mark there?
 - Romans 1:1 has no dialogue. How could `’` (U+2019) inside a word cause the check to report a
-  quotation problem? Try the fix Lesson 2 taught for this exact situation (Word-medial
-  punctuation in Language Settings) and re-run the check with a genuinely fresh run, not just
-  "Rerun" on the open panel. Does the result actually clear?
+  quotation problem? Remember what happened in Lesson 2, Exercise 2.3, when you added `’` to
+  Word-medial punctuation. Is there a setting or a text change that would clear this result?
+
+> **Stop here.** Write your prediction and your reasoning for every row before you read the
+> answers below. The point of the exercise is the reasoning, and it is lost once you have seen
+> the answers.
 
 **Expected resolution (answer key):**
 
@@ -169,7 +176,7 @@ prediction for every row should you read the discovery prompts and open the vers
 | 2 | Real error | Delete the stray `“` (U+201C) before the Isaiah citation in Luke 4:18. Tamba does not mark narrator scripture citations; the mark was added by mistake. |
 | 3 | Real error (one fix, three results) | Verse 3:16 begins a new `\p` paragraph inside Jesus's speech, so it should open with Tamba's First level Quote Continuer `“` (U+201C) — but a straight `"` (U+0022) sits there instead. That single wrong character is what produces all three results: the check doesn't recognize it as the continuer, so it reports the speech as "opened" at 3:10 (where it actually starts), reports the missing continuer at 3:16, and then reports the speech's closing `”` at 3:21 as orphaned, with nothing left to match against. Replace the `"` at the start of 3:16 with `“` (U+201C), re-run the check, and all three results — 3:10, 3:16, and 3:21 — clear together. Do not chase 3:10 or 3:21 individually; there is nothing wrong at those verses themselves. |
 | 4 | Real error | Add the missing closing `’` (U+2019) in 2:28 that ends the Second level of Peter's Psalm 16 citation. In 2:25, after an opening phrase, a `\q1` line opens both First and Second level (`“ ‘`, U+201C U+2018); 2:28 closes only the Second level. The Second level runs as one span across several paragraph breaks; that is valid under Tamba's configuration (Second level has no continuer, and Phase A passes the check with the span unbroken), so don't add close/reopen pairs at the breaks. Only the closing mark is missing. |
-| 5 | Neither — confirmed unresolvable | The `’` (U+2019) in Romans 1:1 is a genuine apostrophe inside a word, which Paratext reads as the Second level closing mark with no matching opener. Adding `’` to ☰ > Project settings > Language Settings > Other Characters > Word-medial punctuation looks like the fix (and is what Lesson 2 teaches), but confirmed against real Paratext 9.5 behavior, it does **not** suppress this result — the check keeps flagging it even after the setting is saved and a fully fresh check is run. There is no text change to make either (the apostrophe is correct as written). Verify the character really is a word-medial apostrophe, then leave the result and move on; note it for anyone else who picks up this project so they don't re-attempt the same fix. |
+| 5 | Neither — confirmed unresolvable | The `’` (U+2019) in Romans 1:1 is a genuine apostrophe inside a word, which Paratext reads as the Second level closing mark with no matching opener. Adding `’` to ☰ > Project settings > Language Settings > Other Characters > Word-medial punctuation looks like the fix, but as you saw in Lesson 2, Exercise 2.3, it does **not** suppress this result — the check keeps flagging it even after the setting is saved and a fully fresh check is run. There is no text change to make either (the apostrophe is correct as written). Verify the character really is a word-medial apostrophe, then leave the result and move on; note it for anyone else who picks up this project so they don't re-attempt the same fix. |
 
 ### Exercise 4.2 — Reach zero *actionable* errors
 
@@ -178,12 +185,6 @@ either been cleared (by fixing the text or adjusting the configuration) or, for 
 confirmed unresolvable case, verified and documented as an expected false positive. "Zero
 actionable errors" does not mean a literal zero-length results list once Romans is in scope —
 it means nothing left in the list still needs your action.
-
-> **NOTE:** In this exercise, "re-run" means a full re-run: close the results panel, then run
-> the check again (**☰ > Tools > Run basic checks...**, with only **Quotations** ticked).
-> Clicking **Rerun** on the panel that is
-> already open does not pick up your text changes. It keeps showing the old results, so a
-> correct fix looks as if it failed.
 
 **Step 1** — Clear Matthew.
 
@@ -266,8 +267,9 @@ only for configuration problems.
    put in the `“` (U+201C), close the results panel, run the check again, and both results
    should clear together. (On a live project the correction goes back to the translation team.)
 2. Once the team has confirmed the text, the remaining results are about the settings, not the
-   text — review each to find the missing rule or setting (e.g. a Quotation types setting that
-   doesn't match how the language uses marks there), adjust, and re-run until they clear. If any
+   text — review each to find the missing rule or setting (e.g. a **Continuer required at** list
+   that is missing a paragraph marker the text continues at), adjust, and re-run until they
+   clear. If any
    of them is the apostrophe collision from Lesson 2, that is the third case: verify it and
    document it.
 3. Most likely a stray opening `‘` with no First level speech around it, perhaps copied from a

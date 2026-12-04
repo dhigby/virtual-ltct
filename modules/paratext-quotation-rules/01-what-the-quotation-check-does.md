@@ -119,8 +119,9 @@ honest explanation.
 2. Click **☰ > Tools > Run basic checks...**
 3. In the dialog, tick **Quotations** only. (A separate **Quotation types** box appears in
    this dialog only after that check is enabled in Lesson 3, so it isn't there yet.)
-4. Click **Choose Books** and select all NT books available in the `TAMBA` project, then click
-   **OK**. This runs the check across the whole project.
+4. Click **Choose Books**, select all NT books available in the `TAMBA` project, then click
+   **OK**.
+5. Click **OK** to run the check. It runs across the whole project.
 
 **NOTE** The yellow help pane at the bottom of the dialog reads *"The accuracy of the
 results of these checks is dependent upon the information you have provided in the inventories
@@ -128,11 +129,11 @@ and quotation rules for your project."* That sentence is the point of this lesso
 
 ![The Run basic checks dialog with Quotations ticked, Choose Books selected, and all NT books included.](assets/ss-01-run-basic-checks.png)
 
-5. Look at the results list.
+6. Look at the results list.
 
 ![The Quotations check results panel for TAMBA, all books, with the project still at Paratext 9.5's default Quotation Rules. It lists five results, all in John 17, at 17:1, 17:6, 17:13, 17:20 and 17:24, and each reads "Opening quote mark found without matching closing quote mark: “".](assets/ss-01-default-results.png)
 
-6. Open **☰ > Project settings > Quotation Rules**, look at the **Quote marks** tab, and compare
+7. Open **☰ > Project settings > Quotation Rules**, look at the **Quote marks** tab, and compare
    it with Tamba's conventions in the [README](README.md#the-practice-projects). Then click
    **Cancel**. You change nothing in this lesson.
 

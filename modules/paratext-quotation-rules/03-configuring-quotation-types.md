@@ -123,12 +123,11 @@ If your language follows these conventions, select **Use recommended settings** 
 done. If your language diverges, select **Custom settings** and adjust each type's drop-down
 individually.
 
-**NOTE** The values Paratext pre-fills under "Use recommended settings" are set by Paratext —
-verify what appears in your version before relying on the table above as the exact recommended
-defaults. (The table above reflects Paratext 9.5 defaults confirmed on a built `TAMBA` project.
-Don't assume Quotation from another source and Indirect default to "never": the first defaults
-to marks expected and the second to optional. That is why Exercise 3.2 below changes Quotation
-from another source for Tamba and leaves Indirect as it is.)
+**NOTE** The table shows Paratext 9.5's recommended settings. Paratext chooses them, so a
+later version may differ: if your tab shows something else, go by what you see. Don't assume
+Quotation from another source and Indirect default to "never": the first defaults to *Use quote
+marks* and the second to *Quote marks are optional*. That is why Exercise 3.2 below changes
+Quotation from another source for Tamba and leaves Indirect as it is.
 
 **TIP** Complete the settings on both the Quote marks tab and the Quotation types tab before
 clicking **OK** — the OK button saves all changes from both tabs at once.

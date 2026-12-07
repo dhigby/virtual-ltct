@@ -10,8 +10,8 @@ true/false. Everything asked here is drawn directly from the lessons — work th
 
 ### Section 1: What the Quotation Check Does (Questions 1-3)
 
-**Question 1:** Which two inputs must be configured before the Quotations check can produce
-trustworthy results?
+**Question 1:** What must be set to match the team's conventions before Paratext's quotation
+checks give trustworthy results?
 
 - A) Language Settings and its Other Characters tab
 - B) The book scope and the Quotations tick box in Run basic checks
@@ -226,7 +226,7 @@ describe the language, the Quotations check run on every book will return zero r
 
 **Rationales**
 
-1. C — Lesson 1: the check reads the Quote marks tab (which characters are quote marks, and at what level) and the Quotation types tab (whether each kind of speech requires, forbids or optionally allows marks), and both must be set to match the team's conventions. Language Settings, the Run basic checks options and the Example/Copy controls are not those two inputs.
+1. C — Lesson 1: the two tabs of ☰ > Project settings > Quotation Rules drive two separate checks. The Quote marks tab (which characters are quote marks, and at what level) drives the Quotations check. The Quotation types tab (whether each kind of speech requires, forbids or optionally allows marks) drives the Quotation types check, which is off until **Enable the Quotation types check in Run basic checks** is ticked on that tab and then appears as its own box in Run basic checks. Both tabs need the team's conventions before either check can be trusted. Language Settings, the book scope and tick boxes in Run basic checks, and the Example/Copy controls are not where those conventions are set.
 2. B — Lesson 1 Exercise 1.1: the five John 17 results come from Paratext's default settings, not from the text, which the course has checked and found correct. Correct the settings first and run the check again; anything that still points at the text then goes back to the translation team. Adding or deleting marks to clear a default-settings result changes correct Scripture to satisfy a setting nobody chose, and enabling the Quotation types check does not change that.
 3. A (True) — Lesson 1 Content: at the defaults the check can show a handful of plausible results (Tamba's five in John 17), a flood (Runda's 1110) or a false silence (Menda's "No errors found" on a text full of dialogue, because none of its marks are in the defaults). The defaults are Paratext's, not the team's, so none of these results can be trusted yet.
 4. D — Lesson 2 Exercise 2.2 and the scenario workflow: the grid is never empty, so correcting it means changing every cell that differs from the conventions, including unused levels that must be set to *none*. A cell you leave at the default is still Paratext's choice, not the team's: in Runda's current text the Third level defaults happen to add no results (A's reason is true), but a clean check does not prove the settings are right: on Tamba, adding `pi` to the list empties the result list while two of its continuer cells are still at the wrong defaults. Runda's First and Second level marks are not its Third level, because Runda has none.

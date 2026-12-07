@@ -88,7 +88,7 @@ with unclosed-quote results.
 
 Word-medial punctuation: leave it empty. As you saw in Lesson 2, Exercise 2.3, once `’` is a
 configured quote mark, adding it there has no effect on the check, and Paratext warns about the
-collision in both dialogs. Treat the remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names `ʼ` (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Velna itself keeps `’` for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the `ʼ` alternative is illustrated in Lesson 2's text, not built into this project.
+collision in both dialogs. Treat the remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names `ʼ` (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Find out who approves orthography changes for the project (in Chad, for example, it is the project's linguist), and don't make the change without that approval. Velna itself keeps `’` for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the `ʼ` alternative is illustrated in Lesson 2's text, not built into this project.
 
 **Quotation types tab:** Velna needs exactly **one**
 change from recommended defaults — **Continued quotation = Use quote marks** (the First level
@@ -104,6 +104,15 @@ Indirect, Hypothetical — stays at its recommended default.
 - Confirm that each `’` inside a word is still flagged. That is the expected outcome for this collision, not a sign of a missing setting. You can't read Velna, so verify each one by position and structure, as in [Lesson 2, Exercise 2.3](02-setting-up-quote-marks.md): a `’` between two letters is word-medial; for a `’` at the end of a word, check that the enclosing speech opens and closes where Velna's conventions say it should without it. Then move on. On a live project, any `’` you still couldn't account for would go to the translation team as a question; you don't decide it.
 - Confirm the First level Quote Continuer (`«`) at the start of continued paragraphs is not flagged as an unexpected mark.
 - Enable the Quotation types check, tick the **Quotation types** box that then appears in Run basic checks, and run it on Matthew, Luke, and John. It should return clean once Continued quotation is set to Use quote marks — this check is separate from the apostrophe results above, which live in the Quotations check and remain regardless.
+
+**✏️ Produce this (a mentor will review it).** Submit:
+
+- a screenshot of the **Quote marks** tab for `VELNA`, with the Continuer required at field visible;
+- a screenshot of the **Quotation types** tab for `VELNA`, showing the Enable the Quotation types check box and all seven types;
+- a screenshot of the results list from your final check run on all books;
+- one sentence per remaining result, saying whether it is a real error, a configuration problem, or neither, and why.
+
+Your mentor can't see your settings any other way, because your project stays on your computer.
 
 ---
 
@@ -179,6 +188,15 @@ is nothing to change.
 - After entering Second level, check the Example section at the bottom. If › opens and ‹ closes in the example, you have the correct order. The visual difference between `›` and `‹` is easy to miss — use the Example to confirm the order, and press **Alt+X** in each cell to confirm the character (203A in Opening, 2039 in Closing; press **Alt+X** again to switch it back) before clicking OK.
 - John 19:21 contains Menda's rare Third level quotation. Verify it passes once Third level is configured — if 19:21 is flagged, check that the Third level cells really hold `«` and `»`, not the default `“` and `”`.
 - Enable the Quotation types check, tick the **Quotation types** box that then appears in Run basic checks, and run it on John. It should return clean at recommended settings with no customization — if it doesn't, re-check your Quote marks tab entries first, since a character-level mistake there is more likely than a genuine need to customize types.
+
+**✏️ Produce this (a mentor will review it).** Submit:
+
+- a screenshot of the **Quote marks** tab for `MENDA`, with the Continuer required at field visible;
+- a screenshot of the **Quotation types** tab for `MENDA`, showing the Enable the Quotation types check box and all seven types;
+- a screenshot of the results list from your final check run on all books;
+- one sentence per remaining result, saying whether it is a real error, a configuration problem, or neither, and why. If the list reads "No errors found.", write one sentence instead on why you can trust it now, when you couldn't at the defaults.
+
+Your mentor can't see your settings any other way, because your project stays on your computer.
 
 ---
 
@@ -304,6 +322,14 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 ![The Results list for the Waku project, headed Waku; All Books; Checks run: Quotations, reading No errors found.](assets/ss-05-waku-no-errors.png)
 
 - Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognize Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.
+
+**✏️ Produce this (a mentor will review it).** Submit:
+
+- a screenshot of the **Quote marks** tab for `Waku`, with the Continuer required at field visible;
+- a screenshot of the results list from your final check run on all books;
+- one sentence on the result the configured check reported at `MRK 2:11`, saying whether it is a real error, a configuration problem, or neither, and why.
+
+Your mentor can't see your settings any other way, because your project stays on your computer.
 
 ## Scenario bank summary
 - The same four-step workflow (inventory → rules → check → triage) applies to every language, however unusual its quotation conventions.

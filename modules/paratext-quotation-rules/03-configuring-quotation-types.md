@@ -33,7 +33,7 @@ well):
   is it left as plain text?
 - When the text reports speech indirectly — "He said that the road was long" — should quote
   marks appear at all?
-- If a checker flagged *every* indirect-speech verse as "missing quotation mark," would that be
+- If a check flagged *every* indirect-speech verse as "missing quotation mark," would that be
   the translation's fault or the check's setup?
 
 Those are exactly the distinctions the Quotation types tab exists to encode. Hold your answers —
@@ -163,7 +163,8 @@ translation team. Each exercise produces settings a mentor can check against Tam
 
 1. Open the `TAMBA` project.
 2. Go to ☰ > Project settings > Quotation Rules, and click the **Quotation types** tab.
-3. **✏️** Before changing anything, record the current setting for each type in this table:
+3. **✏️** Before changing anything, write down the current setting for each type in your own
+   notes. You can copy this table to do it:
 
 | Type | Current setting |
 | --- | --- |
@@ -313,8 +314,8 @@ goal of this check. A reviewed list is.
 **✏️ Produce this (a mentor will review it).** Submit three things:
 
 - One sentence per type explaining *why* Tamba diverges from the recommended default or keeps
-  it — two diverge (Quotation from another source, Continued quotation), and two you checked
-  and kept (Self quote, Indirect).
+  it — two diverge (Quotation from another source, Continued quotation), and one you checked
+  and kept (Self quote).
 - Your list of the 12 remaining results, grouped by message type, with the question you would
   ask the translation team about each group.
 - A screenshot of the **Quotation types** tab for `TAMBA`, showing the Enable the Quotation
@@ -350,9 +351,10 @@ grouped the results and framed your questions.
    from another source" to **Quote marks are optional** and re-run; fix the configuration rather
    than editing correct text.
 
-**✏️ Take it to your context.** For one real language you support, fill in the seven-type
-table with the setting you'd choose for each, and flag any type where the language diverges
-from Paratext's recommended default.
+**✏️ Take it to your context.** For one real language you support, write down in your own
+notes the setting you'd choose for each of the seven types (you can copy the table from
+Exercise 3.1), and flag any type where the language diverges from Paratext's recommended
+default.
 
 **Next step.** You have now given the check both of its inputs — characters (Lesson 2) and
 expectations (this lesson). In [Lesson 4](04-interpreting-and-clearing-the-check.md) you put a

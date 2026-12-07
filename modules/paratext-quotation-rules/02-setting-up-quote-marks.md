@@ -35,7 +35,7 @@ language uses, in place of the ones Paratext chose.
   guillemets (`« »`), straight quotes, or something else?
 - When speech is quoted *inside* other speech, does the language use a different mark for that
   inner level?
-- Have you ever seen a checker flag an apostrophe *inside* a word — a contraction or a glottal
+- Have you ever seen a check flag an apostrophe *inside* a word — a contraction or a glottal
   stop — as a broken quotation? What did you do about it?
 
 Hold those in mind. Two of the three exercises in this lesson are exactly these situations.
@@ -143,8 +143,8 @@ mechanics; the **Take it to your context** task at the end asks you to derive on
 
 At the bottom of the dialog:
 
-- **Example** — a live text preview showing how your configured marks look in a sample
-  passage. Use it to check that the marks sit together in the order you expect. It shows only
+- **Example** — a fixed sample passage that shows how your configured marks look. It isn't
+  your project's text, and nothing typed or left in it affects the text. Use it to check that the marks sit together in the order you expect. It shows only
   the shapes, so it can't tell you which of two look-alike characters a cell holds; use
   **Alt+X** in the cell for that.
 - **Copy quote mark settings...** button, at the bottom left — imports the quote marks from
@@ -178,7 +178,9 @@ false positive — a real apostrophe, not a translation error — and move past 
 hunting for a setting to clear it, or (b) raise with the translation team whether to use a
 different, unique character for the apostrophe so the two roles don't collide in the first
 place. That is an orthography decision for the team and the language community, not for you,
-and it can come up late in a project. You'll see this firsthand in the third exercise below.
+and it can come up late in a project. Find out who approves orthography changes for the project
+(in Chad, for example, it is the project's linguist), and don't make the change without that
+approval. You'll see this firsthand in the third exercise below.
 
 **Key takeaways**
 
@@ -249,6 +251,7 @@ So the First level already matches, and two continuer cells and the list do not.
 
    Type it with single spaces between entries. Do not skip this step — see the table after
    the steps for what each entry is doing.
+
 7. Click **OK**.
 
 ![The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 b/q1 pi m/q1. The Example section shows “ repeated at the head of each continued \p paragraph.](assets/ss-02-tamba-quote-marks.png)
@@ -370,6 +373,7 @@ level, and no Third level at all. Seven cells and the list differ from the defau
    `p` is the whole list. Leaving the default `p/q1` here would make the check demand a `«` the
    text never carries, and you would get "Expected continuers [«] are missing" at every quoted
    poem.
+
 8. Click **OK**.
 
 **Check it worked.** Run the Quotation check on all books again. The count drops from 1110 to
@@ -503,7 +507,8 @@ are recommended") is pointing at it. A different, unique character for the apost
 commonly, for the closing mark) means the two roles never collide. Choosing that character is
 an orthography decision, and it belongs to the translation team and the language community —
 you can raise it, but you don't make it, and it isn't something you configure your way around.
-Orthography changes are sometimes made right up to typesetting, so it is worth raising even
+Find out who approves orthography changes for the project (in Chad, for example, it is the
+project's linguist), and don't make the change without that approval. Orthography changes are sometimes made right up to typesetting, so it is worth raising even
 late in a project: it's the only path that actually eliminates the false positives rather than
 just documenting them.
 

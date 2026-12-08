@@ -7,9 +7,9 @@
 
 **Purpose:** The Quote marks tab from Lesson 2 tells Paratext *which* characters are quote
 marks; it does not say *when* marks should appear. On a real project a language may mark
-narrator citations one way and self-quotes another. This lesson gives the check its second
-input — the rules that decide, per kind of speech, whether marks are expected — so that what it
-reports follows the language's conventions rather than Paratext's defaults, and what is left is
+narrator citations one way and self-quotes another. This lesson sets up the second tab,
+Quotation types — the rules that decide, per kind of speech, whether marks are expected. They
+drive a separate Quotation types check, so that what it reports follows the language's conventions rather than Paratext's defaults, and what is left is
 a list worth taking to the translation team.
 
 ## Learning objectives
@@ -33,7 +33,7 @@ well):
   is it left as plain text?
 - When the text reports speech indirectly — "He said that the road was long" — should quote
   marks appear at all?
-- If a checker flagged *every* indirect-speech verse as "missing quotation mark," would that be
+- If a check flagged *every* indirect-speech verse as "missing quotation mark," would that be
   the translation's fault or the check's setup?
 
 Those are exactly the distinctions the Quotation types tab exists to encode. Hold your answers —
@@ -123,12 +123,11 @@ If your language follows these conventions, select **Use recommended settings** 
 done. If your language diverges, select **Custom settings** and adjust each type's drop-down
 individually.
 
-**NOTE** The values Paratext pre-fills under "Use recommended settings" are set by Paratext —
-verify what appears in your version before relying on the table above as the exact recommended
-defaults. (The table above reflects Paratext 9.5 defaults confirmed on a built `TAMBA` project.
-Don't assume Quotation from another source and Indirect default to "never": the first defaults
-to marks expected and the second to optional. That is why Exercise 3.2 below changes Quotation
-from another source for Tamba and leaves Indirect as it is.)
+**NOTE** The table shows Paratext 9.5's recommended settings. Paratext chooses them, so a
+later version may differ: if your tab shows something else, go by what you see. Don't assume
+Quotation from another source and Indirect default to "never": the first defaults to *Use quote
+marks* and the second to *Quote marks are optional*. That is why Exercise 3.2 below changes
+Quotation from another source for Tamba and leaves Indirect as it is.
 
 **TIP** Complete the settings on both the Quote marks tab and the Quotation types tab before
 clicking **OK** — the OK button saves all changes from both tabs at once.
@@ -164,7 +163,8 @@ translation team. Each exercise produces settings a mentor can check against Tam
 
 1. Open the `TAMBA` project.
 2. Go to ☰ > Project settings > Quotation Rules, and click the **Quotation types** tab.
-3. **✏️** Before changing anything, record the current setting for each type in this table:
+3. **✏️** Before changing anything, write down the current setting for each type in your own
+   notes. You can copy this table to do it:
 
 | Type | Current setting |
 | --- | --- |
@@ -314,8 +314,8 @@ goal of this check. A reviewed list is.
 **✏️ Produce this (a mentor will review it).** Submit three things:
 
 - One sentence per type explaining *why* Tamba diverges from the recommended default or keeps
-  it — two diverge (Quotation from another source, Continued quotation), and two you checked
-  and kept (Self quote, Indirect).
+  it — two diverge (Quotation from another source, Continued quotation), and one you checked
+  and kept (Self quote).
 - Your list of the 12 remaining results, grouped by message type, with the question you would
   ask the translation team about each group.
 - A screenshot of the **Quotation types** tab for `TAMBA`, showing the Enable the Quotation
@@ -351,12 +351,13 @@ grouped the results and framed your questions.
    from another source" to **Quote marks are optional** and re-run; fix the configuration rather
    than editing correct text.
 
-**✏️ Take it to your context.** For one real language you support, fill in the seven-type
-table with the setting you'd choose for each, and flag any type where the language diverges
-from Paratext's recommended default.
+**✏️ Take it to your context.** For one real language you support, write down in your own
+notes the setting you'd choose for each of the seven types (you can copy the table from
+Exercise 3.1), and flag any type where the language diverges from Paratext's recommended
+default.
 
-**Next step.** You have now given the check both of its inputs — characters (Lesson 2) and
-expectations (this lesson). In [Lesson 4](04-interpreting-and-clearing-the-check.md) you put a
+**Next step.** You have now set up both tabs — characters (Lesson 2), which the Quotations
+check uses, and expectations (this lesson), which the Quotation types check uses. In [Lesson 4](04-interpreting-and-clearing-the-check.md) you put a
 configured project to work: reading real results, telling real errors from configuration
 problems, and working the Quotations check down to zero actionable errors. Lesson 4 runs the
 Quotations check on its own, so the Quotation types results you listed here are not part of

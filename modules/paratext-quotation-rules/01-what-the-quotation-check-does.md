@@ -25,8 +25,9 @@ By the end of this lesson you will be able to:
 
 - Explain why the Quotation check cannot produce trustworthy results until its settings
   describe the team's own conventions.
-- Name the two inputs Paratext needs — the Quote marks tab and the Quotation types tab — before
-  the check is meaningful.
+- Name the two Quotation Rules tabs that must match the team's conventions — the Quote marks tab, which drives the Quotations check,
+  and the Quotation types tab, which drives the separate Quotation types check — before their
+  results are meaningful.
 - Run the check on a project still at Paratext's default settings and explain why its results
   are not yet a list of things to fix in the text.
 
@@ -54,13 +55,20 @@ Quotation check is a good first case because its results mean little until its s
 describe the team's conventions, and recognizing that is half the skill.*
 
 Paratext's **Quotation check** (☰ > Tools > Run basic checks... > Quotations) scans your
-translation for unmatched, unopened, or incorrectly nested quotation marks. It reads two sets
-of settings, both in **☰ > Project settings > Quotation Rules**:
+translation for unmatched, unopened, or incorrectly nested quotation marks. Its settings, and
+those of a second, separate check, are on two tabs of **☰ > Project settings > Quotation
+Rules**:
 
 1. **Quote marks tab** — which characters in your text are quotation marks, and at what level
-   (Opening, Quote Continuer at new paragraph, Closing for each level).
+   (Opening, Quote Continuer at new paragraph, Closing for each level). This tab drives the
+   **Quotations** check.
 2. **Quotation types tab** — for each semantic category of speech, whether marks are required,
-   forbidden, or optional.
+   forbidden, or optional. This tab drives a separate **Quotation types** check. It is off by
+   default: it runs only after the **Enable the Quotation types check in Run basic checks** box
+   on this tab is ticked, and then it appears as its own **Quotation types** box in Run basic
+   checks.
+
+Both tabs need the team's conventions before you can trust what either check reports.
 
 ### A new project already has settings — Paratext's, not the team's
 
@@ -96,8 +104,10 @@ quote marks. The check is reporting silence, not correctness.
 
 **Key takeaways**
 
-- The Quotation check needs both the Quote marks tab (which characters are quote marks) and
-  the Quotation types tab (when marks are expected) before it gives trustworthy results.
+- The Quote marks tab (which characters are quote marks) drives the Quotations check. The
+  Quotation types tab (when marks are expected) drives a separate Quotation types check, which
+  is off until it is enabled on that tab. Both tabs need the team's conventions before either
+  check gives trustworthy results.
 - A new project starts with Paratext's defaults. They look like a configuration, but they are
   not the team's conventions.
 - Don't interpret results, or touch the text, until the settings match the team's conventions.
@@ -119,8 +129,9 @@ honest explanation.
 2. Click **☰ > Tools > Run basic checks...**
 3. In the dialog, tick **Quotations** only. (A separate **Quotation types** box appears in
    this dialog only after that check is enabled in Lesson 3, so it isn't there yet.)
-4. Click **Choose Books** and select all NT books available in the `TAMBA` project, then click
-   **OK**. This runs the check across the whole project.
+4. Click **Choose Books**, select all NT books available in the `TAMBA` project, then click
+   **OK**.
+5. Click **OK** to run the check. It runs across the whole project.
 
 **NOTE** The yellow help pane at the bottom of the dialog reads *"The accuracy of the
 results of these checks is dependent upon the information you have provided in the inventories
@@ -128,11 +139,11 @@ and quotation rules for your project."* That sentence is the point of this lesso
 
 ![The Run basic checks dialog with Quotations ticked, Choose Books selected, and all NT books included.](assets/ss-01-run-basic-checks.png)
 
-5. Look at the results list.
+6. Look at the results list.
 
 ![The Quotations check results panel for TAMBA, all books, with the project still at Paratext 9.5's default Quotation Rules. It lists five results, all in John 17, at 17:1, 17:6, 17:13, 17:20 and 17:24, and each reads "Opening quote mark found without matching closing quote mark: “".](assets/ss-01-default-results.png)
 
-6. Open **☰ > Project settings > Quotation Rules**, look at the **Quote marks** tab, and compare
+7. Open **☰ > Project settings > Quotation Rules**, look at the **Quote marks** tab, and compare
    it with Tamba's conventions in the [README](README.md#the-practice-projects). Then click
    **Cancel**. You change nothing in this lesson.
 
@@ -175,7 +186,8 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 
 1. The Quotations check on a project still at Paratext's defaults returns "No errors found."
    Does this mean the translation has no quotation errors?
-2. What are the two things Paratext needs before the Quotations check gives meaningful results?
+2. Which two tabs of Quotation Rules need the team's conventions, and which check does each one
+   drive?
 3. The team lead wants to add closing marks in John 17 to clear the five results. What do you
    tell them?
 
@@ -183,9 +195,10 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 
 1. No — the defaults may not include the project's quote marks at all, so the check may not
    recognize any marks in the text. It is reporting silence, not correctness.
-2. The Quote marks tab (which characters are quote marks and at what level) and the Quotation
-   types tab (whether each category of speech requires, forbids, or optionally allows marks),
-   both set to match the team's conventions.
+2. The Quote marks tab (which characters are quote marks and at what level) drives the
+   Quotations check. The Quotation types tab (whether each category of speech requires, forbids,
+   or optionally allows marks) drives the separate Quotation types check, once that check is
+   enabled on the tab. Both must be set to match the team's conventions.
 3. Don't — the results come from Paratext's default settings, not from the team's conventions.
    First correct the settings and re-run the check. If anything still points at the text after
    that, it goes back to the translation team; it isn't yours to rewrite.
@@ -195,8 +208,8 @@ ever compared its Quotation Rules with the team's conventions, or is it still at
 defaults? Write down one sentence you would use to set the team's expectations before running
 the check for the first time.
 
-**Next step.** In [Lesson 2](02-setting-up-quote-marks.md) you correct the first of the two
-inputs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
+**Next step.** In [Lesson 2](02-setting-up-quote-marks.md) you set up the first of the two
+tabs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
 change the ones that differ — so the check finally looks for what the team actually writes.
 
 ---

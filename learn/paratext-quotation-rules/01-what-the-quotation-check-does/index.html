@@ -909,8 +909,9 @@ another project.</p>
 <ul>
 <li>Explain why the Quotation check cannot produce trustworthy results until its settings
   describe the team's own conventions.</li>
-<li>Name the two inputs Paratext needs — the Quote marks tab and the Quotation types tab — before
-  the check is meaningful.</li>
+<li>Name the two Quotation Rules tabs that must match the team's conventions — the Quote marks tab, which drives the Quotations check,
+  and the Quotation types tab, which drives the separate Quotation types check — before their
+  results are meaningful.</li>
 <li>Run the check on a project still at Paratext's default settings and explain why its results
   are not yet a list of things to fix in the text.</li>
 </ul>
@@ -933,14 +934,20 @@ competency — being able to "use translation tools and troubleshoot issues that
 Quotation check is a good first case because its results mean little until its settings
 describe the team's conventions, and recognizing that is half the skill.</em></p>
 <p>Paratext's <strong>Quotation check</strong> (☰ &gt; Tools &gt; Run basic checks... &gt; Quotations) scans your
-translation for unmatched, unopened, or incorrectly nested quotation marks. It reads two sets
-of settings, both in <strong>☰ &gt; Project settings &gt; Quotation Rules</strong>:</p>
+translation for unmatched, unopened, or incorrectly nested quotation marks. Its settings, and
+those of a second, separate check, are on two tabs of <strong>☰ &gt; Project settings &gt; Quotation
+Rules</strong>:</p>
 <ol>
 <li><strong>Quote marks tab</strong> — which characters in your text are quotation marks, and at what level
-   (Opening, Quote Continuer at new paragraph, Closing for each level).</li>
+   (Opening, Quote Continuer at new paragraph, Closing for each level). This tab drives the
+   <strong>Quotations</strong> check.</li>
 <li><strong>Quotation types tab</strong> — for each semantic category of speech, whether marks are required,
-   forbidden, or optional.</li>
+   forbidden, or optional. This tab drives a separate <strong>Quotation types</strong> check. It is off by
+   default: it runs only after the <strong>Enable the Quotation types check in Run basic checks</strong> box
+   on this tab is ticked, and then it appears as its own <strong>Quotation types</strong> box in Run basic
+   checks.</li>
 </ol>
+<p>Both tabs need the team's conventions before you can trust what either check reports.</p>
 <h3 id="a-new-project-already-has-settings-paratexts-not-the-teams">A new project already has settings — Paratext's, not the team's<a class="headerlink" href="#a-new-project-already-has-settings-paratexts-not-the-teams" title="Permanent link">&para;</a></h3>
 <p>Those tabs are never empty. Every new project in Paratext 9.5 starts with these default quote
 marks:</p>
@@ -995,8 +1002,10 @@ has no quotation errors. It can mean the check doesn't recognize any of the text
 quote marks. The check is reporting silence, not correctness.</p>
 <p><strong>Key takeaways</strong></p>
 <ul>
-<li>The Quotation check needs both the Quote marks tab (which characters are quote marks) and
-  the Quotation types tab (when marks are expected) before it gives trustworthy results.</li>
+<li>The Quote marks tab (which characters are quote marks) drives the Quotations check. The
+  Quotation types tab (when marks are expected) drives a separate Quotation types check, which
+  is off until it is enabled on that tab. Both tabs need the team's conventions before either
+  check gives trustworthy results.</li>
 <li>A new project starts with Paratext's defaults. They look like a configuration, but they are
   not the team's conventions.</li>
 <li>Don't interpret results, or touch the text, until the settings match the team's conventions.
@@ -1065,7 +1074,8 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 <ol>
 <li>The Quotations check on a project still at Paratext's defaults returns "No errors found."
    Does this mean the translation has no quotation errors?</li>
-<li>What are the two things Paratext needs before the Quotations check gives meaningful results?</li>
+<li>Which two tabs of Quotation Rules need the team's conventions, and which check does each one
+   drive?</li>
 <li>The team lead wants to add closing marks in John 17 to clear the five results. What do you
    tell them?</li>
 </ol>
@@ -1073,9 +1083,10 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 <ol>
 <li>No — the defaults may not include the project's quote marks at all, so the check may not
    recognize any marks in the text. It is reporting silence, not correctness.</li>
-<li>The Quote marks tab (which characters are quote marks and at what level) and the Quotation
-   types tab (whether each category of speech requires, forbids, or optionally allows marks),
-   both set to match the team's conventions.</li>
+<li>The Quote marks tab (which characters are quote marks and at what level) drives the
+   Quotations check. The Quotation types tab (whether each category of speech requires, forbids,
+   or optionally allows marks) drives the separate Quotation types check, once that check is
+   enabled on the tab. Both must be set to match the team's conventions.</li>
 <li>Don't — the results come from Paratext's default settings, not from the team's conventions.
    First correct the settings and re-run the check. If anything still points at the text after
    that, it goes back to the translation team; it isn't yours to rewrite.</li>
@@ -1084,8 +1095,8 @@ the check can be trusted. Keep it plain enough for a non-technical translator to
 ever compared its Quotation Rules with the team's conventions, or is it still at Paratext's
 defaults? Write down one sentence you would use to set the team's expectations before running
 the check for the first time.</p>
-<p><strong>Next step.</strong> In <a href="../02-setting-up-quote-marks/">Lesson 2</a> you correct the first of the two
-inputs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
+<p><strong>Next step.</strong> In <a href="../02-setting-up-quote-marks/">Lesson 2</a> you set up the first of the two
+tabs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
 change the ones that differ — so the check finally looks for what the team actually writes.</p>
 <hr />
 <p>Next: <a href="../02-setting-up-quote-marks/">Lesson 2 — Setting Up Quote Marks</a></p>

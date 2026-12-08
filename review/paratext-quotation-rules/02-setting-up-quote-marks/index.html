@@ -1083,8 +1083,8 @@
 <p><strong>Purpose:</strong> Every language marks speech differently — curly quotes, guillemets, a character
 that doubles as an apostrophe. On a real project your job is to translate those conventions
 into Paratext's Quote marks grid correctly, replacing Paratext's defaults, so the Quotation
-check finally looks for what the team actually writes. This lesson gives the check the first of
-its two inputs.</p>
+check finally looks for what the team actually writes. This lesson sets up the first of the two
+Quotation Rules tabs.</p>
 <h2 id="learning-objectives">Learning objectives<a class="headerlink" href="#learning-objectives" title="Permanent link">&para;</a></h2>
 <p>By the end of this lesson you will be able to:</p>
 <ul>
@@ -1106,7 +1106,7 @@ language uses, in place of the ones Paratext chose.</p>
   guillemets (<code>« »</code>), straight quotes, or something else?</li>
 <li>When speech is quoted <em>inside</em> other speech, does the language use a different mark for that
   inner level?</li>
-<li>Have you ever seen a checker flag an apostrophe <em>inside</em> a word — a contraction or a glottal
+<li>Have you ever seen a check flag an apostrophe <em>inside</em> a word — a contraction or a glottal
   stop — as a broken quotation? What did you do about it?</li>
 </ul>
 <p>Hold those in mind. Two of the three exercises in this lesson are exactly these situations.</p>
@@ -1199,8 +1199,8 @@ exercises below give you the finished list for the project so you can concentrat
 mechanics; the <strong>Take it to your context</strong> task at the end asks you to derive one yourself.</p>
 <p>At the bottom of the dialog:</p>
 <ul>
-<li><strong>Example</strong> — a live text preview showing how your configured marks look in a sample
-  passage. Use it to check that the marks sit together in the order you expect. It shows only
+<li><strong>Example</strong> — a fixed sample passage that shows how your configured marks look. It isn't
+  your project's text, and nothing typed or left in it affects the text. Use it to check that the marks sit together in the order you expect. It shows only
   the shapes, so it can't tell you which of two look-alike characters a cell holds; use
   <strong>Alt+X</strong> in the cell for that.</li>
 <li><strong>Copy quote mark settings...</strong> button, at the bottom left — imports the quote marks from
@@ -1231,7 +1231,9 @@ false positive — a real apostrophe, not a translation error — and move past 
 hunting for a setting to clear it, or (b) raise with the translation team whether to use a
 different, unique character for the apostrophe so the two roles don't collide in the first
 place. That is an orthography decision for the team and the language community, not for you,
-and it can come up late in a project. You'll see this firsthand in the third exercise below.</p>
+and it can come up late in a project. Find out who approves orthography changes for the project
+(in Chad, for example, it is the project's linguist), and don't make the change without that
+approval. You'll see this firsthand in the third exercise below.</p>
 <p><strong>Key takeaways</strong></p>
 <ul>
 <li>The Quote marks tab grid has three rows (First, Second, Third level) and three columns
@@ -1315,8 +1317,10 @@ the five John 17 results you saw in Lesson 1. Compare them with Tamba's conventi
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p p/q1 b/q1 pi m/q1
 </code></pre></div>
 <p>Type it with single spaces between entries. Do not skip this step — see the table after
-   the steps for what each entry is doing.
-7. Click <strong>OK</strong>.</p>
+   the steps for what each entry is doing.</p>
+<ol>
+<li>Click <strong>OK</strong>.</li>
+</ol>
 <p><img alt="The Quote marks tab for Tamba after entry: “ in the First level Opening and Continuer cells and ” in its Closing cell, ‘ and ’ at Second level with the Continuer cell at *none*, “ and ” at Third level with the Continuer cell also at *none*, and the Continuer required at field below the grid reading p p/q1 b/q1 pi m/q1. The Example section shows “ repeated at the head of each continued \p paragraph." src="../ss-02-tamba-quote-marks.png" /></p>
 <p>Tamba uses English-style curly quotes at all three levels. First level speech that spans a
 paragraph break repeats the opening mark <code>“</code> (U+201C) as a Quote Continuer at the head of each
@@ -1471,8 +1475,10 @@ level, and no Third level at all. Seven cells and the list differ from the defau
    level <code>‘</code> with no <code>«</code> in front of it. Runda repeats its continuer only at <code>\p</code> paragraphs, so
    <code>p</code> is the whole list. Leaving the default <code>p/q1</code> here would make the check demand a <code>«</code> the
    text never carries, and you would get "Expected continuers [«] are missing" at every quoted
-   poem.
-8. Click <strong>OK</strong>.</p>
+   poem.</p>
+<ol>
+<li>Click <strong>OK</strong>.</li>
+</ol>
 <p><strong>Check it worked.</strong> Run the Quotation check on all books again. The count drops from 1110 to
 <strong>847</strong>. Then run it on Matthew alone (<strong>Current Book</strong>, with Matthew open): <strong>252 results</strong>.</p>
 <p>1110 to 847 looks like your changes barely helped. Read the messages, not the count. The
@@ -1607,7 +1613,8 @@ are recommended") is pointing at it. A different, unique character for the apost
 commonly, for the closing mark) means the two roles never collide. Choosing that character is
 an orthography decision, and it belongs to the translation team and the language community —
 you can raise it, but you don't make it, and it isn't something you configure your way around.
-Orthography changes are sometimes made right up to typesetting, so it is worth raising even
+Find out who approves orthography changes for the project (in Chad, for example, it is the
+project's linguist), and don't make the change without that approval. Orthography changes are sometimes made right up to typesetting, so it is worth raising even
 late in a project: it's the only path that actually eliminates the false positives rather than
 just documenting them.</p>
 <p>If the team asks what the options are, one to mention is <strong><code>ʼ</code> (U+02BC MODIFIER LETTER
@@ -1677,8 +1684,9 @@ list from that — bare markers for paragraphs, pairs for the transitions. Note 
 that doubles as an apostrophe: the check will flag it, no setting clears it, and it is the
 collision to raise with the translation team.</p>
 <p><strong>Next step.</strong> The Quote marks tab tells Paratext <em>which characters</em> are quote marks. In
-<a href="../03-configuring-quotation-types/">Lesson 3</a> you give it the second input — the <strong>Quotation
-types</strong> tab, which tells the check <em>when</em> marks are expected for each kind of speech.</p>
+<a href="../03-configuring-quotation-types/">Lesson 3</a> you set up the second tab, <strong>Quotation
+types</strong>, which says <em>when</em> marks are expected for each kind of speech. It drives a separate
+Quotation types check.</p>
 <hr />
 <p>Previous: <a href="../01-what-the-quotation-check-does/">Lesson 1 — What the Quotation Check Does</a> · Next: <a href="../03-configuring-quotation-types/">Lesson 3 — Configuring Quotation Types</a></p>
 

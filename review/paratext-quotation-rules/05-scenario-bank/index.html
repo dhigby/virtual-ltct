@@ -1208,7 +1208,7 @@ check reads continuers <code>«</code> as new opening marks that are never close
 with unclosed-quote results.</p>
 <p>Word-medial punctuation: leave it empty. As you saw in Lesson 2, Exercise 2.3, once <code>’</code> is a
 configured quote mark, adding it there has no effect on the check, and Paratext warns about the
-collision in both dialogs. Treat the remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names <code>ʼ</code> (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Velna itself keeps <code>’</code> for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the <code>ʼ</code> alternative is illustrated in Lesson 2's text, not built into this project.</p>
+collision in both dialogs. Treat the remaining apostrophe results as verified false positives, not something left to configure away. This is also the moment to remember the real fix: on a live translation team's project, you would raise with the team adopting a different, unique apostrophe character — Lesson 2 names <code>ʼ</code> (U+02BC MODIFIER LETTER APOSTROPHE) as a concrete option — rather than living with the collision indefinitely. Choosing it is an orthography decision for the translation team and the language community, not for you, and it can come up late, even close to typesetting. Find out who approves orthography changes for the project (in Chad, for example, it is the project's linguist), and don't make the change without that approval. Velna itself keeps <code>’</code> for its apostrophes so the scenario still demonstrates the unresolvable case firsthand; the <code>ʼ</code> alternative is illustrated in Lesson 2's text, not built into this project.</p>
 <p><strong>Quotation types tab:</strong> Velna needs exactly <strong>one</strong>
 change from recommended defaults — <strong>Continued quotation = Use quote marks</strong> (the First level
 continuer means a mark is expected at every continued paragraph, same reasoning as Tamba in
@@ -1223,6 +1223,14 @@ Indirect, Hypothetical — stays at its recommended default.</p>
 <li>Confirm the First level Quote Continuer (<code>«</code>) at the start of continued paragraphs is not flagged as an unexpected mark.</li>
 <li>Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on Matthew, Luke, and John. It should return clean once Continued quotation is set to Use quote marks — this check is separate from the apostrophe results above, which live in the Quotations check and remain regardless.</li>
 </ul>
+<p><strong>✏️ Produce this (a mentor will review it).</strong> Submit:</p>
+<ul>
+<li>a screenshot of the <strong>Quote marks</strong> tab for <code>VELNA</code>, with the Continuer required at field visible;</li>
+<li>a screenshot of the <strong>Quotation types</strong> tab for <code>VELNA</code>, showing the Enable the Quotation types check box and all seven types;</li>
+<li>a screenshot of the results list from your final check run on all books;</li>
+<li>one sentence per remaining result, saying whether it is a real error, a configuration problem, or neither, and why.</li>
+</ul>
+<p>Your mentor can't see your settings any other way, because your project stays on your computer.</p>
 <hr />
 <h2 id="scenario-b-angle-bracket-guillemets-frenchgerman-style-with-nesting-reversal">Scenario B — Angle-bracket guillemets (French/German style with nesting reversal)<a class="headerlink" href="#scenario-b-angle-bracket-guillemets-frenchgerman-style-with-nesting-reversal" title="Permanent link">&para;</a></h2>
 <p><strong>Project:</strong> Menda New Testament (<code>MENDA</code>)</p>
@@ -1338,6 +1346,14 @@ is nothing to change.</p>
 <li>John 19:21 contains Menda's rare Third level quotation. Verify it passes once Third level is configured — if 19:21 is flagged, check that the Third level cells really hold <code>«</code> and <code>»</code>, not the default <code>“</code> and <code>”</code>.</li>
 <li>Enable the Quotation types check, tick the <strong>Quotation types</strong> box that then appears in Run basic checks, and run it on John. It should return clean at recommended settings with no customization — if it doesn't, re-check your Quote marks tab entries first, since a character-level mistake there is more likely than a genuine need to customize types.</li>
 </ul>
+<p><strong>✏️ Produce this (a mentor will review it).</strong> Submit:</p>
+<ul>
+<li>a screenshot of the <strong>Quote marks</strong> tab for <code>MENDA</code>, with the Continuer required at field visible;</li>
+<li>a screenshot of the <strong>Quotation types</strong> tab for <code>MENDA</code>, showing the Enable the Quotation types check box and all seven types;</li>
+<li>a screenshot of the results list from your final check run on all books;</li>
+<li>one sentence per remaining result, saying whether it is a real error, a configuration problem, or neither, and why. If the list reads "No errors found.", write one sentence instead on why you can trust it now, when you couldn't at the defaults.</li>
+</ul>
+<p>Your mentor can't see your settings any other way, because your project stays on your computer.</p>
 <hr />
 <h2 id="scenario-c-two-opening-marks-at-first-level-stretch">Scenario C — Two opening marks at First level (stretch)<a class="headerlink" href="#scenario-c-two-opening-marks-at-first-level-stretch" title="Permanent link">&para;</a></h2>
 <p><strong>Project:</strong> Waku New Testament (<code>Waku</code>)</p>
@@ -1507,6 +1523,13 @@ clear the list. Paratext won't accept an empty list while any continuer is still
 <ul>
 <li>Compare this "No errors found." with the 202 results you started from. The flood at the defaults was about the settings, not the text: without the em dash, the check couldn't recognize Waku's em-dash speeches, so it had no way to report the speech left open at Mark 2:11. The final "No errors found." means something because the configured check proved it can see Waku's marks: it found that missing paragraph break.</li>
 </ul>
+<p><strong>✏️ Produce this (a mentor will review it).</strong> Submit:</p>
+<ul>
+<li>a screenshot of the <strong>Quote marks</strong> tab for <code>Waku</code>, with the Continuer required at field visible;</li>
+<li>a screenshot of the results list from your final check run on all books;</li>
+<li>one sentence on the result the configured check reported at <code>MRK 2:11</code>, saying whether it is a real error, a configuration problem, or neither, and why.</li>
+</ul>
+<p>Your mentor can't see your settings any other way, because your project stays on your computer.</p>
 <h2 id="scenario-bank-summary">Scenario bank summary<a class="headerlink" href="#scenario-bank-summary" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The same four-step workflow (inventory → rules → check → triage) applies to every language, however unusual its quotation conventions.</li>

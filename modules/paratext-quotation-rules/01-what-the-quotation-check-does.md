@@ -25,7 +25,7 @@ By the end of this lesson you will be able to:
 
 - Explain why the Quotation check cannot produce trustworthy results until its settings
   describe the team's own conventions.
-- Name the two inputs Paratext needs — the Quote marks tab, which drives the Quotations check,
+- Name the two Quotation Rules tabs that must match the team's conventions — the Quote marks tab, which drives the Quotations check,
   and the Quotation types tab, which drives the separate Quotation types check — before their
   results are meaningful.
 - Run the check on a project still at Paratext's default settings and explain why its results
@@ -208,8 +208,8 @@ ever compared its Quotation Rules with the team's conventions, or is it still at
 defaults? Write down one sentence you would use to set the team's expectations before running
 the check for the first time.
 
-**Next step.** In [Lesson 2](02-setting-up-quote-marks.md) you correct the first of the two
-inputs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
+**Next step.** In [Lesson 2](02-setting-up-quote-marks.md) you set up the first of the two
+tabs: you open the Quote marks tab, compare each default cell with Tamba's conventions, and
 change the ones that differ — so the check finally looks for what the team actually writes.
 
 ---

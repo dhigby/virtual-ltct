@@ -8,8 +8,8 @@
 **Purpose:** Every language marks speech differently — curly quotes, guillemets, a character
 that doubles as an apostrophe. On a real project your job is to translate those conventions
 into Paratext's Quote marks grid correctly, replacing Paratext's defaults, so the Quotation
-check finally looks for what the team actually writes. This lesson gives the check the first of
-its two inputs.
+check finally looks for what the team actually writes. This lesson sets up the first of the two
+Quotation Rules tabs.
 
 ## Learning objectives
 
@@ -584,8 +584,9 @@ that doubles as an apostrophe: the check will flag it, no setting clears it, and
 collision to raise with the translation team.
 
 **Next step.** The Quote marks tab tells Paratext *which characters* are quote marks. In
-[Lesson 3](03-configuring-quotation-types.md) you give it the second input — the **Quotation
-types** tab, which tells the check *when* marks are expected for each kind of speech.
+[Lesson 3](03-configuring-quotation-types.md) you set up the second tab, **Quotation
+types**, which says *when* marks are expected for each kind of speech. It drives a separate
+Quotation types check.
 
 ---
 

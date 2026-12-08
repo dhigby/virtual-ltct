@@ -7,9 +7,9 @@
 
 **Purpose:** The Quote marks tab from Lesson 2 tells Paratext *which* characters are quote
 marks; it does not say *when* marks should appear. On a real project a language may mark
-narrator citations one way and self-quotes another. This lesson gives the check its second
-input — the rules that decide, per kind of speech, whether marks are expected — so that what it
-reports follows the language's conventions rather than Paratext's defaults, and what is left is
+narrator citations one way and self-quotes another. This lesson sets up the second tab,
+Quotation types — the rules that decide, per kind of speech, whether marks are expected. They
+drive a separate Quotation types check, so that what it reports follows the language's conventions rather than Paratext's defaults, and what is left is
 a list worth taking to the translation team.
 
 ## Learning objectives
@@ -356,8 +356,8 @@ notes the setting you'd choose for each of the seven types (you can copy the tab
 Exercise 3.1), and flag any type where the language diverges from Paratext's recommended
 default.
 
-**Next step.** You have now given the check both of its inputs — characters (Lesson 2) and
-expectations (this lesson). In [Lesson 4](04-interpreting-and-clearing-the-check.md) you put a
+**Next step.** You have now set up both tabs — characters (Lesson 2), which the Quotations
+check uses, and expectations (this lesson), which the Quotation types check uses. In [Lesson 4](04-interpreting-and-clearing-the-check.md) you put a
 configured project to work: reading real results, telling real errors from configuration
 problems, and working the Quotations check down to zero actionable errors. Lesson 4 runs the
 Quotations check on its own, so the Quotation types results you listed here are not part of

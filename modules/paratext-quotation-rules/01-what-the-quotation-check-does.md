@@ -17,8 +17,6 @@ that first conversation.
 > hasn't added you to it yet. Contact your mentor before going on; don't skip ahead or use
 > another project.
 
-**Watch the video:** _To be recorded at stage 8._
-
 ## Learning objectives
 
 By the end of this lesson you will be able to:

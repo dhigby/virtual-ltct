@@ -10,6 +10,8 @@ content_type: content
 # Configuring Quotation Rules in Paratext
 ### An Interactive Course for Intermediate Users
 
+**Watch the video:** [Configuring Quotation Rules in Paratext 9.5 – Course Overview](https://vimeo.com/1254396354/915f731fa1) (5 minutes, with captions)
+
 ---
 
 ## About This Course

@@ -899,9 +899,12 @@ Rulings:
 1. **Section headings (lesson 04, step 5).** The consultant checks heading *structure* — the
    heading is present, carries a heading marker, and has not swallowed verse text (the
    missing-`\p` cascade) — and cross-checks heading *placement* against the LWC (Language of
-   Wider Communication) Bible. A back translation is a useful cross-check only if it was made
-   manually outside Paratext; one made in Paratext carries the translation's own headings, so it
-   cannot confirm them. Whether a heading's wording fits its passage is the team's call. Basic
+   Wider Communication) Bible. A back translation is a useful cross-check only if its headings
+   were not copied from the translation. A back translation book in Paratext created "based on"
+   the translation starts with the translation's own headings, so it cannot confirm them; one
+   created empty or with only chapter and verse numbers can (corrected after the stage-7 pilot;
+   the earlier wording said every back translation made in Paratext carries the translation's
+   headings). Whether a heading's wording fits its passage is the team's call. Basic
    Checks does not report headings that don't match their text, so Scenario 3's symptom is
    described structurally, not as a mismatch the tool reports.
 2. **Weights and measures (lesson 03, objective 5, Scenario 2, Q12).** The consultant does not

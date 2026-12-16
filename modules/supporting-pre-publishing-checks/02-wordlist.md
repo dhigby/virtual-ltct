@@ -21,9 +21,9 @@ You will be able to:
 
 Every word in the wordlist has one of three spelling statuses: **Correct**, **Incorrect** or **Undecided**.
 
-![The Paratext Wordlist, showing the spelling status of each word, with at least one word marked Correct, one marked Incorrect and one still Undecided.](assets/ss-02-wordlist-spelling-status.png)
+![The Paratext Wordlist. The Spelling column's header has three buttons: a question mark (Undecided), a green tick (Correct) and a red cross (Incorrect). Below them, some words show a green tick and most still show a blue question mark.](assets/ss-02-wordlist-spelling-status.png)
 
-*Each word carries one of three spelling statuses.*
+*Each word carries one of three spelling statuses. The buttons at the top of the Spelling column set them.*
 
 This problem is real. In one field case, a wordlist of **thousands of words was blanket-approved**. Every word was marked Correct, but nobody really reviewed them. Words can also stay **Undecided** and never be followed up. That gives the same false picture of a finished list.
 

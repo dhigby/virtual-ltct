@@ -2,7 +2,7 @@
 
 ## Assessment Quiz (20 questions)
 
-This quiz covers Lessons 1–8 of Supporting Scripture Pre-publishing Checks. You need
+This quiz covers Lessons 1–9 of Supporting Scripture Pre-publishing Checks. You need
 **80% (16/20)** to pass.
 
 Questions are weighted toward the course's core objectives (confirming the parallel-
@@ -13,7 +13,7 @@ objectives (false-clean
 recognition, incomplete/stale Biblical Terms coverage, Project Biblical Terms bloat, and the
 layout/hyphenation decision) still represented. This quiz can assess recognition and
 diagnostic reasoning — it can't assess live coaching. The mentor-reviewed scenario bank
-(`09-scenario-bank.md`) is what earns this course's `3 - Independent` claim.
+(`10-scenario-bank.md`) is what earns this course's `3 - Independent` claim.
 
 ### Section 1: Workflow, Role, and the False-Clean Trap (Questions 1-3)
 

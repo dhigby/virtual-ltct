@@ -1,4 +1,4 @@
-# Lesson 5: Structural Checks
+# Lesson 6: Structural Checks
 
 **Estimated time:** 45 minutes
 
@@ -140,4 +140,4 @@ When a denied error is shown, it appears with **strikethrough** text. But whethe
 
 **Next step:** Before your next formatting-check session, write down the structural-first order (chapter/verse numbers → marker pairs → ghost markers → long/short verses → headings → book titles → references → footnotes). Put it somewhere you will have it in front of you.
 
-**Coming up:** [Lesson 6](06-punctuation-before-typesetting.md) covers the Punctuation Inventory and Unmatched Pairs of Punctuation. These are the last checks to do before the project goes to a typesetter.
+**Coming up:** [Lesson 7](07-punctuation-before-typesetting.md) covers the Punctuation Inventory and Unmatched Pairs of Punctuation. These are the last checks to do before the project goes to a typesetter.

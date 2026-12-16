@@ -71,7 +71,7 @@ If you start with the errors at the bottom of a long list, you may fix symptoms 
    - A heading in a different place is a question for the team, not an error. Their language may divide the passage differently from the LWC.
    - Whether the wording fits the passage is the team's decision. Pass that question to them.
 
-   > **NOTE:** A back translation helps only if someone made it by hand, outside Paratext. A back translation made in Paratext carries the translation's own headings, so comparing against it proves nothing.
+   > **NOTE:** A back translation can help, but first ask the team how its books were created. In Paratext, a back translation book can start empty, start with only chapter and verse numbers, or be created based on another project. If it was created based on the translation, it starts with the translation's own headings, so comparing against it proves nothing. If it started empty or with only chapter and verse numbers, the back translator added the headings, so it can show you a heading the translation is missing.
 
 6. **Book titles.** This is a consistency check. Book titles should follow a similar style across the whole Bible. In English, the problem would look like this:
    - one book is "The Gospel of Mark", another is just "Matthew", and a third is "The Gospel written by Luke";

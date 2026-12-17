@@ -41,33 +41,34 @@ def build(tmp_path):
     return make
 
 
-def test_lessons_are_numbered_in_section_and_page(build):
+def test_lessons_are_numbered_on_the_page(build):
     got = build({"01-first.md": lesson("Why Backups Fail"),
                  "02-second.md": lesson("Restoring a Project")})
     for source, want in [("01-first.md", "Lesson 1: Why Backups Fail"),
                          ("02-second.md", "Lesson 2: Restoring a Project")]:
         section, mod = got[source]
-        assert section["name"] == want
         assert mod["name"] == want
+        # Issue #147: lessons share one section, so the number is on the page, not a heading.
+        assert section["name"] == mp.CONTENT_SECTION_NAME
 
 
 def test_non_lessons_are_not_numbered(build):
     got = build({"01-first.md": lesson("Why Backups Fail"),
                  "02-scenario-bank.md": lesson("Scenario bank")})
-    assert got["02-scenario-bank.md"][0]["name"] == "Scenario bank"
+    assert got["02-scenario-bank.md"][1]["name"] == "Scenario bank"
 
 
 @pytest.mark.parametrize("h1", ["Lesson 1 — What the Check Does", "Lesson 1: Topic",
                                 "Module 1: FLEx Fundamentals", "MODULE 1: OS FUNDAMENTALS",
                                 "1. Adding Illustrations"])
 def test_an_already_numbered_title_is_left_alone(build, h1):
-    assert build({"01-first.md": lesson(h1)})["01-first.md"][0]["name"] == h1
+    assert build({"01-first.md": lesson(h1)})["01-first.md"][1]["name"] == h1
 
 
 def test_a_course_that_numbers_some_lessons_keeps_its_own_scheme(build):
     got = build({"01-first.md": lesson("Module 1: Basics"),
                  "02-second.md": lesson("Reflection and Commitment")})
-    assert got["02-second.md"][0]["name"] == "Reflection and Commitment"
+    assert got["02-second.md"][1]["name"] == "Reflection and Commitment"
 
 
 def test_a_number_inside_the_title_is_not_a_lesson_number():

@@ -74,6 +74,11 @@ The block renders nothing for a user with `moodle/site:config` (R12).
 One course as the publisher already makes it (`format: topics`, one section per lesson),
 plus one field.
 
+> **Amended by issue #147 (Doug, 2026-12-17).** One section, "Lessons", holds every module in
+> order; each page's name carries its lesson number and its description is the lesson's
+> `**Estimated time:**` line, shown under its link. The section summary is empty. The table
+> below is kept as written for the record ([research R10](research.md)).
+
 | Field | Value | Source |
 |---|---|---|
 | section `name` | the lesson's H1 | `moodle_payload.py` (existing) |

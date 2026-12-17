@@ -8,7 +8,7 @@ Stated in `scripts/moodle_payload.py`, once, as a function of a module's kind.
 
 | Payload item | Field | Value | Condition |
 |---|---|---|---|
-| page module | `completion` | `"view"` | always, a withheld-quiz placeholder included |
+| page module | `completion` | `"manual"` | always, a withheld-quiz placeholder included (`"view"` before issue #147, 2026-12-17) |
 | quiz module | `completion` | `"pass"` | `threshold_pct` is a positive integer |
 | quiz module | `completion` | `"submit"` | no threshold |
 | manifest | `completion` | `"all"` | always |
@@ -17,7 +17,8 @@ Stated in `scripts/moodle_payload.py`, once, as a function of a module's kind.
 
 | Value | Moodle fields |
 |---|---|
-| `view` | `completion = 2`, `completionview = 1` |
+| `manual` | `completion = 1` (issue #147: lesson pages since 2026-12-17) |
+| `view` | `completion = 2`, `completionview = 1` (lesson pages before issue #147) |
 | `submit` | `completion = 2`, `completionusegrade = 1`, `completionpassgrade = 0` |
 | `pass` | `completion = 2`, `completionusegrade = 1`, `completionpassgrade = 1` (requires `gradepass > 0`, set by `create_quiz`) |
 
@@ -45,7 +46,7 @@ The publisher renders the first as `[Name] [Name]`, in frontmatter order, for th
 
 The second row is the guard against `reset_all_state()`: unlocking a module that is still a criterion deletes every `course_completions` row in the course (R2). "A criterion" means a `course_completion_criteria` row with `criteriatype = 4` and `moduleinstance` = the cmid.
 
-"Equals the rule", read from the cm row (DB values are strings): `view` is `completion = 2`, `completionview = 1`, `completiongradeitemnumber` null; `submit` is `completion = 2`, `completiongradeitemnumber` not null, `completionpassgrade = 0`; `pass` is the same with `completionpassgrade = 1`.
+"Equals the rule", read from the cm row (DB values are strings): `manual` is `completion = 1` with `completiongradeitemnumber` null (issue #147); `view` is `completion = 2`, `completionview = 1`, `completiongradeitemnumber` null; `submit` is `completion = 2`, `completiongradeitemnumber` not null, `completionpassgrade = 0`; `pass` is the same with `completionpassgrade = 1`.
 
 Core writes cm completion fields only when completion is on for the site and the course (`completion_info::is_enabled()`). If it is off, the plugin never reports `set`, because nothing would have been written.
 

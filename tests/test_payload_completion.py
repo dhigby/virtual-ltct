@@ -86,25 +86,26 @@ def gate(payload, edit=None):
 # --- the rule (T011) ---------------------------------------------------------------------
 
 def test_completion_for_is_the_one_rule():
-    assert mp.completion_for("page", None) == "view"
-    assert mp.completion_for("page", 80) == "view"
+    # Issue #147: a page is "Mark as done" (manual), no longer complete on view.
+    assert mp.completion_for("page", None) == "manual"
+    assert mp.completion_for("page", 80) == "manual"
     assert mp.completion_for("quiz", 80) == "pass"
     assert mp.completion_for("quiz", 1) == "pass"
     assert mp.completion_for("quiz", None) == "submit"
     assert mp.completion_for("quiz", 0) == "submit"
 
 
-def test_a_lesson_page_is_view(course):
+def test_a_lesson_page_is_manual(course):
     manifest, _ = course()
-    assert modules_of(manifest)["01-lesson.md"]["completion"] == "view"
+    assert modules_of(manifest)["01-lesson.md"]["completion"] == "manual"
 
 
-def test_a_withheld_quiz_placeholder_is_view(course):
+def test_a_withheld_quiz_placeholder_is_manual(course):
     manifest, _ = course({"02-quiz.md": BROKEN_QUIZ})
     assert manifest["withheld"] == ["02-quiz.md"]
     mod = modules_of(manifest)["02-quiz.md"]
     assert mod["kind"] == "page"
-    assert mod["completion"] == "view"
+    assert mod["completion"] == "manual"
 
 
 def test_a_quiz_with_a_threshold_is_pass(course):
@@ -155,6 +156,17 @@ def test_gate_refuses_an_unknown_completion_value(course):
         m["sections"][0]["modules"][0]["completion"] = "done"
     problems = gate(payload, done)
     assert any("'done'" in p for p in problems), problems
+
+
+@pytest.mark.parametrize("rule", ["manual", "view"])
+def test_gate_accepts_manual_and_the_older_view(course, rule):
+    # view stays valid: a course published before issue #147 holds it, and the gate checks
+    # the payload's words, not which one the builder chose.
+    _, payload = course()
+
+    def set_rule(m):
+        m["sections"][0]["modules"][0]["completion"] = rule
+    assert gate(payload, set_rule) == []
 
 
 def test_gate_refuses_a_quiz_without_completion(course):

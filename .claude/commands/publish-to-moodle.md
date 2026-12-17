@@ -95,6 +95,17 @@ means a file was renamed by accident.
 The course is created **hidden**. At stage 7, the author makes it visible on the course's
 Pilot learners page once their trial student is enrolled. At stage 8, a site admin does.
 
+**Lesson pages are "Mark as done" (issue #147).** A course published before 2026-12-17 still
+has its lesson pages set to complete when opened, and the publish reports each one as
+`completion ... differs` and exits 1. Switching them **resets every learner's completion of
+the course**, so never do it on your own initiative. Ask the user whether the course's
+learners have been told. Only once they confirm, publish again with `--reset-completion`, and
+report the `completion  RESET on N module(s)` line. The same first publish also merges the
+course's old one-section-per-lesson layout into one section (`sections  N old section(s)
+merged`); nothing is lost, and nothing needs doing about it. If it reports old sections
+**left** on the course page, their description holds someone's own text: tell the user, who
+moves the text or deletes the section in Moodle.
+
 ## 6. Output
 
 ```
@@ -144,3 +155,5 @@ the course visible, then run this command again as the delivery and check for th
 - **Never send a pilot learner a `/review/` URL.**
 - **Don't touch learner data.** Enrolment, grades and attempts are Moodle's; this repo
   holds none of it.
+- **Never pass `--reset-completion` without the user's go-ahead** that the course's learners
+  have been told: it wipes their recorded progress in that course.

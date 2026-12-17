@@ -19,10 +19,11 @@ shape and Moodle's.
 |---|---|---|
 | `local_ltuse_get_course_manifest` | read | Returns the repo→Moodle map for one course: its sections, and every module carrying an `ltct:` idnumber. |
 | `local_ltuse_update_sections` | write | Creates a course's sections up to a number and names them, through core's `course_create_sections_if_missing()` and `course_update_section()`. Spec 007 adds an optional `summary` per section (the lesson's Estimated time line, `FORMAT_HTML`). A name or summary is written only when it differs from what is stored; an absent summary is left alone, an empty one clears it. Returns `renamed` and `summaries`, the writes actually made. |
-| `local_ltuse_create_page` | write | Creates or updates one `mod_page`, addressed by course-module idnumber. |
+| `local_ltuse_create_page` | write | Creates or updates one `mod_page`, addressed by course-module idnumber. Its `intro` (the lesson's Estimated time line) is shown under its link on the course page when non-empty (issue #147). `resetcompletion` writes a completion rule that differs from the stored one, resetting learners' completion; the publisher sends it only with `--reset-completion`. |
 | `local_ltuse_import_questions` | write | Imports Moodle XML into a category in the course question bank, creating the `mod_qbank` instance and category if needed. |
 | `local_ltuse_create_quiz` | write | Creates or updates a `mod_quiz` and rebuilds its slots as references into that category. |
 | `local_ltuse_hide_modules` | write | Retires modules the course no longer has, by course-module idnumber: hides them and moves them into the hidden Retired section. Never deletes. |
+| `local_ltuse_merge_sections` | write | Issue #147. Folds every ordinary section after a given one into it: moves any module still there to the end of that section, keeping a hidden module hidden, then deletes a section only once no module is left in it and its summary is empty or the Estimated time line spec 007 wrote (any other text keeps the section, counted as `kept`). Then puts that section in the order of `idnumbers`, the publish's modules in file order, with anything else after them. Leaves section 0, the Retired section and delegated sections alone. Returns `{courseid, merged, moved, kept, reordered}`. The publisher calls it after retiring, so a course published with a section per lesson ends with one. |
 | `local_ltuse_ensure_discussion` | write | Spec 012, row #10. Creates the course's one `general` forum, `ltct:<slug>:discussion`, in section 0 if it is absent; its name and intro are set only then. On every call it sets only the forum's group mode: no groups, with no grouping, for every course (spec 002 R14, 2026-10-02). It never writes a discussion or post. Returns `{cmid, created, groupmode, courseforced}`; `courseforced` means the course's own forced group mode overrides the forum's. |
 | `local_ltuse_set_course_completion` | write | Makes a course's activity completion criteria exactly its visible, tracked `ltct:` modules, one criterion at a time. Never clears a learner's course completion (spec 004). |
 | `local_ltuse_set_course_competencies` | write | Replaces the competencies a published course aims at, by name, in the plugin's own map table. Fails closed on a name the site does not have (spec 004). |
@@ -131,11 +132,21 @@ datasource by the PHPUnit test `tests/competency_coverage_test.php`, on syntheti
 
 ### Completion rules on pages and quizzes
 
-`create_page` and `create_quiz` take an optional `completion`: `view`, `submit` or `pass`.
-`completion_rule` is the one place those words become moduleinfo fields
-(`completion = 2` with `completionview`, or with `completionusegrade` and
-`completionpassgrade`). An unknown word is refused, never mapped to a default. Both
-functions return `completion`: `set`, `unchanged`, `differs`, or empty when no rule was sent.
+`create_page` and `create_quiz` take an optional `completion`: `manual`, `view`, `submit` or
+`pass`. `completion_rule` is the one place those words become moduleinfo fields
+(`completion = 1` for `manual`; `completion = 2` with `completionview`, or with
+`completionusegrade` and `completionpassgrade`). An unknown word is refused, never mapped to a
+default. Both functions return `completion`: `set`, `reset`, `unchanged`, `differs`, or empty
+when no rule was sent.
+
+**Lesson pages are `manual` since issue #147 (2026-12-17):** the learner marks a lesson done.
+Core shows its "Mark as done" button in the activity header and on the course page, and
+`hook_callbacks::before_footer()` puts the same button (core's `core_course/completion_manual`
+template and `core_course\output\activity_completion` renderable) beside Next at the bottom
+of the lesson. A short inline script keeps the two buttons on one page in step, since core's
+toggle re-renders only the button clicked. A page that still holds `view` is `differs`; only
+`create_page`'s `resetcompletion` (the publisher's `--reset-completion`) turns that into
+`reset` and writes the rule, which resets every learner's completion of the course.
 
 `util::completion_outcome()` decides, before anything is written:
 

@@ -47,6 +47,17 @@ $functions = [
         'capabilities' => 'local/ltuse:publish, moodle/course:activityvisibility, '
                         . 'moodle/course:manageactivities, moodle/course:update',
     ],
+    'local_ltuse_merge_sections' => [
+        'classname'    => 'local_ltuse\external\merge_sections',
+        'description'  => 'Merge every ordinary section after the course\'s last one into it '
+                        . '(issue #147: all lessons in one section). Moves any module still '
+                        . 'there, keeping hidden modules hidden, deletes the sections left '
+                        . 'empty, and puts the section in the publish\'s file order.',
+        'type'         => 'write',
+        'ajax'         => false,
+        'capabilities' => 'local/ltuse:publish, moodle/course:update, '
+                        . 'moodle/course:manageactivities',
+    ],
     'local_ltuse_create_quiz' => [
         'classname'    => 'local_ltuse\external\create_quiz',
         'description'  => 'Create or update a mod_quiz and populate its slots from a '
@@ -289,6 +300,7 @@ $services = [
             'local_ltuse_import_questions',
             'local_ltuse_create_quiz',
             'local_ltuse_hide_modules',
+            'local_ltuse_merge_sections',
             'local_ltuse_set_course_completion',
             'local_ltuse_set_course_competencies',
             'local_ltuse_ensure_discussion',

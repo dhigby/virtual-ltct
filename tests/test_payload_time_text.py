@@ -1,5 +1,6 @@
-"""Each section's estimated-time line in the payload, and the gate that holds it to that line
-alone (spec 007, US2, contracts/update-sections.md). Run: python -m pytest tests/
+"""Each lesson's estimated-time line in the payload, and the gate that holds it to that line
+alone (spec 007, US2, contracts/update-sections.md; issue #147 moved the line from the
+lesson's section to the lesson module, shown under its link). Run: python -m pytest tests/
 
 Builds a throwaway course in a temp dir; the real modules/ tree is never touched. The only
 real file read is competencies.yaml, because that is what the gate checks names against.
@@ -72,7 +73,8 @@ def course(tmp_path, monkeypatch):
 
 
 def by_source(manifest):
-    return {m["source"]: s for s in manifest["sections"] for m in s["modules"]}
+    """Each module by its source file: since issue #147 the module carries the time line."""
+    return {m["source"]: m for s in manifest["sections"] for m in s["modules"]}
 
 
 def gate(payload, edit=None):
@@ -139,18 +141,25 @@ def test_a_time_line_after_the_header_is_not_the_time():
     assert mp.time_text_of("---\ntitle: x\n---\n# L\n\n%s\n\n## Connect\n" % TIME_LINE) == TIME_HTML
 
 
-def test_every_section_carries_time_text_beside_unchanged_minutes(course):
-    # (e)
+def test_one_section_and_every_module_carries_its_time_text_and_minutes(course):
+    # (e) Issue #147: one section, in file order; the time is on each module.
     manifest, _ = course({"02-lesson.md": LESSON_RUN_ON, "05-scenario-bank.md": SCENARIO_BANK,
                           "07-quiz.md": QUIZ})
     sections = manifest["sections"]
-    assert len(sections) == 4
-    for s in sections:
-        assert isinstance(s["time_text"], str)
-    assert [s["minutes"] for s in sections] == [30, 45, 15, None]
-    for s in sections:
-        assert s["minutes"] == mp.minutes_of(
-            (cmp.MODULES / SLUG / s["modules"][0]["source"]).read_text(encoding="utf-8"))
+    assert len(sections) == 1
+    assert sections[0]["number"] == mp.CONTENT_SECTION == 1
+    assert sections[0]["name"] == mp.CONTENT_SECTION_NAME
+    assert sections[0]["time_text"] == ""
+    mods = sections[0]["modules"]
+    assert [m["source"] for m in mods] == [
+        "01-lesson.md", "02-lesson.md", "05-scenario-bank.md", "07-quiz.md"]
+    for m in mods:
+        assert isinstance(m["time_text"], str)
+    assert [m["minutes"] for m in mods] == [30, 45, 15, None]
+    for m in mods:
+        assert m["minutes"] == mp.minutes_of(
+            (cmp.MODULES / SLUG / m["source"]).read_text(encoding="utf-8"))
+    assert all(q["section"] == 1 for q in manifest["quizzes"])
 
 
 def test_the_manifest_names_no_moodle_summary_field(course):
@@ -160,6 +169,9 @@ def test_the_manifest_names_no_moodle_summary_field(course):
         assert "time_text" in s
         assert "summary" not in s
         assert "summaryformat" not in s
+        for m in s["modules"]:
+            assert "time_text" in m
+            assert "intro" not in m and "showdescription" not in m
     text = (payload / "manifest.json").read_text(encoding="utf-8")
     assert '"summaryformat"' not in text
     assert '"summary":' not in text
@@ -193,14 +205,39 @@ def test_gate_refuses_anything_but_the_time_line(course, bad):
     assert "%s: section 1 time_text is not the Estimated time line" % SLUG in problems, problems
 
 
+@pytest.mark.parametrize("bad", [
+    TIME_HTML + "<p>more</p>",
+    "<script>alert(1)</script>",
+    "<p>Hello.</p>",
+    None,
+])
+def test_gate_refuses_a_page_description_but_the_time_line(course, bad):
+    # Issue #147: a page's time_text goes out as its description, on the course page.
+    _, payload = course()
+
+    def edit(m):
+        m["sections"][0]["modules"][0]["time_text"] = bad
+    problems = gate(payload, edit)
+    assert "%s: ltct:%s:01 time_text is not the Estimated time line" % (SLUG, SLUG) \
+        in problems, problems
+
+
+def test_gate_refuses_a_page_without_time_text(course):
+    _, payload = course()
+
+    def drop(m):
+        del m["sections"][0]["modules"][0]["time_text"]
+    assert any("ltct:%s:01 time_text" % SLUG in p for p in gate(payload, drop))
+
+
 def test_gate_refuses_a_section_without_time_text(course):
     # (f) Fail closed: a builder that forgets the key is caught, not given a default.
     _, payload = course({"07-quiz.md": QUIZ})
 
     def drop(m):
-        del m["sections"][1]["time_text"]
+        del m["sections"][0]["time_text"]
     problems = gate(payload, drop)
-    assert "%s: section 2 time_text is not the Estimated time line" % SLUG in problems, problems
+    assert "%s: section 1 time_text is not the Estimated time line" % SLUG in problems, problems
 
 
 def test_gate_refuses_a_time_text_that_is_not_a_string(course):

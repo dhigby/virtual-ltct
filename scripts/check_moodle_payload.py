@@ -40,7 +40,8 @@ Five disclosure checks, all fail-closed:
 And six structural checks, on every view, because a publish without them is wrong in
 Moodle even when it leaks nothing (spec 004 onwards):
 
-  6. Completion        -- every module carries a completion rule (view, submit or pass)
+  6. Completion        -- every module carries a completion rule (manual, view, submit or
+                          pass)
                           and the course's is "all". A missing one would leave a module
                           out of the course's completion, so it is refused, never given a
                           default.
@@ -61,11 +62,13 @@ Moodle even when it leaks nothing (spec 004 onwards):
                           outcome-levels.yaml's course_target_levels labels, verbatim. The
                           publisher sends its leading digit as the course's pathway level,
                           so a label it cannot read a digit from must never reach Moodle.
- 11. Section summaries -- spec 007: every section carries time_text, and it is "" or the
-                          lesson's **Estimated time:** line rendered on its own: one
-                          paragraph, no newline, no markup but the header's. The publisher
-                          sends it as the section summary, outside the page, so nothing else
-                          from the lesson may ride along with it.
+ 11. Time lines      -- spec 007, amended by issue #147: every section and every page
+                          module carries time_text, and it is "" or the lesson's
+                          **Estimated time:** line rendered on its own: one paragraph, no
+                          newline, no markup but the header's. The publisher sends a
+                          section's as its summary and a page's as its description, shown
+                          under its link on the course page -- outside the page either way,
+                          so nothing else from the lesson may ride along with it.
 
 Usage:
   python scripts/check_moodle_payload.py --payload <dir> --slug <slug>
@@ -102,7 +105,7 @@ MIN_SIGNIFICANT = 25
 WITHHELD_MARK = "quiz withheld"
 
 COMPETENCIES = REPO / "competencies.yaml"
-MODULE_COMPLETION = ("view", "submit", "pass")     # moodle_payload.completion_for()
+MODULE_COMPLETION = ("manual", "view", "submit", "pass")   # moodle_payload.completion_for()
 COURSE_COMPLETION = "all"
 SITE = REPO / "moodle" / "site"
 IDNUMBER_MAX = 100                                 # course_modules.idnumber
@@ -255,26 +258,34 @@ def check_placement(slug, manifest):
     return []
 
 
+def is_time_text(text):
+    """"" or the Estimated time line alone, as moodle_payload.time_text_of() renders it."""
+    # fullmatch, since $ also matches before a trailing newline; \s* could span one.
+    return isinstance(text, str) and (text == "" or (
+        "\n" not in text and "\r" not in text and bool(TIME_TEXT.fullmatch(text))))
+
+
 def check_section_summaries(slug, manifest):
-    """Check 11. Every section carries time_text: "" or the Estimated time line alone.
+    """Check 11. Every section and every page carries time_text: "" or the time line alone.
 
     A missing key is refused, never defaulted: a builder that forgot it would publish with
-    every summary left as it was.
+    every summary left as it was. A page's goes out as its description, under its link on the
+    course page (issue #147), so it is held to the same rule as a section's.
     """
     problems = []
     for section in manifest.get("sections") or []:
-        text = section.get("time_text")
-        # fullmatch, since $ also matches before a trailing newline; \s* could span one.
-        ok = isinstance(text, str) and (text == "" or (
-            "\n" not in text and "\r" not in text and TIME_TEXT.fullmatch(text)))
-        if not ok:
+        if not is_time_text(section.get("time_text")):
             problems.append("%s: section %d time_text is not the Estimated time line"
                             % (slug, section.get("number", 0)))
+        for module in section.get("modules") or []:
+            if module.get("kind") == "page" and not is_time_text(module.get("time_text")):
+                problems.append("%s: %s time_text is not the Estimated time line"
+                                % (slug, module.get("idnumber", "?")))
     return problems
 
 
 def check_completion(slug, manifest):
-    """Check 6. Every module, and every quiz definition, names one of the three rules."""
+    """Check 6. Every module, and every quiz definition, names one of the four rules."""
     problems = []
     if manifest.get("completion") != COURSE_COMPLETION:
         problems.append("%s: course completion is %r; it must be %r"
@@ -465,7 +476,7 @@ def main():
         return 1
     print("\n%d course payload(s) clean: no excluded sources, no answer-key text in any "
           "page, every question keyed, every module's completion set, every competency "
-          "in the framework, every section summary its estimated time." % len(targets))
+          "in the framework, every section summary and lesson description its estimated time." % len(targets))
     return 0
 
 

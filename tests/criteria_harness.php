@@ -26,6 +26,8 @@ function same_fields(array $got, array $want): bool {
     ksort($got); ksort($want);
     return $got === $want;
 }
+check(same_fields(completion_rule::fields('manual'),
+    ['completion' => 1]), 'manual: completion 1 (issue #147, Mark as done)');
 check(same_fields(completion_rule::fields('view'),
     ['completion' => 2, 'completionview' => 1]), 'view: completion 2, completionview 1');
 check(same_fields(completion_rule::fields('submit'),
@@ -37,7 +39,7 @@ check(same_fields(completion_rule::fields('pass'),
 
 // An unknown value is an error, never a default. '' is unknown too: "no rule" is the
 // caller's decision, not a value this class maps.
-foreach (['done', '', 'VIEW', 'all', 'manual'] as $bad) {
+foreach (['done', '', 'VIEW', 'all', 'MANUAL'] as $bad) {
     try {
         completion_rule::fields($bad);
         check(false, "unknown rule '$bad' throws");
@@ -57,7 +59,11 @@ check(completion_rule::matches(cmrow('2', '0', '0', '0'), 'submit'), 'matches: g
 check(!completion_rule::matches(cmrow('2', '0', '0', '1'), 'submit'), 'matches: pass row is not submit');
 check(completion_rule::matches(cmrow('2', '0', '0', '1'), 'pass'), 'matches: grade with pass is pass');
 check(!completion_rule::matches(cmrow('2', '0', null, '1'), 'pass'), 'matches: no grade item is not pass');
-check(!completion_rule::matches(cmrow('1', '1', null, '0'), 'view'), 'matches: manual tracking matches nothing');
+check(!completion_rule::matches(cmrow('1', '1', null, '0'), 'view'), 'matches: manual tracking is not view');
+check(completion_rule::matches(cmrow('1', '0', null, '0'), 'manual'), 'matches: manual row is manual');
+check(!completion_rule::matches(cmrow('2', '1', null, '0'), 'manual'), 'matches: a view row is not manual');
+check(!completion_rule::matches(cmrow('1', '0', '0', '0'), 'manual'), 'matches: manual plus a grade rule is not manual');
+check(!completion_rule::matches(cmrow('0', '0', null, '0'), 'manual'), 'matches: no tracking is not manual');
 check(!completion_rule::matches(cmrow('0', '0', null, '0'), 'submit'), 'matches: no tracking matches nothing');
 try {
     completion_rule::matches(cmrow('2', '1', null, '0'), 'done');

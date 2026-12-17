@@ -145,10 +145,12 @@ DISCUSSION_INTRO_MD = (
 def completion_for(kind, threshold_pct):
     """What a learner must do for a module to count as complete: the one rule (spec 004, R1).
 
-    Every page, the withheld-quiz placeholder included, is complete once it is viewed. A
-    quiz with a pass mark is complete once it is passed; one without is complete once it
-    is submitted, because a quiz that has nothing to pass cannot demand a pass. The course
-    is complete when ALL of its modules are (the manifest's "completion": "all").
+    Every page, the withheld-quiz placeholder included, is complete when the learner marks
+    it done ("manual"; issue #147, 2026-12-17 -- before it, a page was complete once
+    viewed, which says nothing about whether it was read). A quiz with a pass mark is
+    complete once it is passed; one without is complete once it is submitted, because a
+    quiz that has nothing to pass cannot demand a pass. The course is complete when ALL of
+    its modules are (the manifest's "completion": "all").
 
     Plain words, not Moodle fields (Principle II): only local_ltuse's completion_rule
     class gives them a meaning in Moodle.
@@ -157,7 +159,13 @@ def completion_for(kind, threshold_pct):
         positive = isinstance(threshold_pct, int) and not isinstance(threshold_pct, bool) \
             and threshold_pct > 0
         return "pass" if positive else "submit"
-    return "view"
+    return "manual"
+
+
+# Issue #147: the one section every published module goes in, and its name. Section 0 is
+# Moodle's General area (the course discussion and announcements).
+CONTENT_SECTION = 1
+CONTENT_SECTION_NAME = "Lessons"
 
 
 DELIVERY_STAGE = 8
@@ -274,12 +282,15 @@ def minutes_of(md_text):
 
 
 def time_text_of(raw):
-    """A section's `**Estimated time:**` line alone, rendered: its summary (spec 007, R10).
+    """A lesson's `**Estimated time:**` line alone, rendered (spec 007, R10).
+
+    Since issue #147 it is the lesson module's description, shown under its link on the
+    course page; before it, it was the lesson section's summary.
 
     The whole source line, so a scenario bank's "15 minutes to read through and orient
     (...)" keeps its words, and only that line, so a header with no blank line after it
-    does not pull Target Audience in with it. Rendered but never wrap()ped: a section
-    summary sits outside the page. Read from the header only (header_of()), never from the
+    does not pull Target Audience in with it. Rendered but never wrap()ped: a description
+    sits outside the page. Read from the header only (header_of()), never from the
     body, so an answer key's text cannot reach a learner-visible summary. "" when the header
     has no such line, as a quiz has not.
     """
@@ -391,7 +402,12 @@ class Payload:
         lessons = [p for p in included if is_lesson(p.name)]
         others = [p for p in included if not is_lesson(p.name)]
 
-        sections, pages, quizzes, used_assets = [], {}, [], {}
+        # Issue #147 (2026-12-17, amending spec 007 R10): every module goes in ONE section,
+        # in file order, and each carries its own Estimated time line, which the publisher
+        # sends as the module's description and Moodle shows under its link. Before it, each
+        # lesson had a section of its own named after it, so the course page showed every
+        # title twice and the heading took a learner to a page that only repeated the link.
+        pages, quizzes, used_assets, modules = {}, [], {}, []
         numbers_itself = any(
             self_numbered(title_of(p.read_text(encoding="utf-8", errors="replace"), p.stem))
             for p in lessons)
@@ -399,32 +415,32 @@ class Payload:
             mod, html = self._page(p, asset_by_rel, module_ids, excluded_names, used_assets)
             raw = p.read_text(encoding="utf-8", errors="replace")
             mod["name"] = lesson_title(raw, p.stem, n, numbers_itself)
-            sections.append({
-                "number": n,
-                "name": mod["name"],
-                "minutes": minutes_of(raw),
-                "time_text": time_text_of(raw),
-                "modules": [mod],
-            })
+            mod["minutes"] = minutes_of(raw)
+            mod["time_text"] = time_text_of(raw)
+            modules.append(mod)
             pages[mod["html_file"]] = html
 
-        n = len(lessons)
         for p in others:
-            n += 1
             raw = p.read_text(encoding="utf-8", errors="replace")
             if p.name.endswith("-quiz.md"):
-                quiz_mods, quiz_pages, quiz_defs = self._quiz(p, raw, n)
-                sections.append({"number": n, "name": title_of(raw, p.stem),
-                                 "minutes": minutes_of(raw), "time_text": time_text_of(raw),
-                                 "modules": quiz_mods})
+                quiz_mods, quiz_pages, quiz_defs = self._quiz(p, raw, CONTENT_SECTION)
+                for mod in quiz_mods:
+                    mod["minutes"] = minutes_of(raw)
+                    mod["time_text"] = time_text_of(raw)
+                modules.extend(quiz_mods)
                 pages.update(quiz_pages)
                 quizzes.extend(quiz_defs)
                 continue
             mod, html = self._page(p, asset_by_rel, module_ids, excluded_names, used_assets)
-            sections.append({"number": n, "name": title_of(raw, p.stem),
-                             "minutes": minutes_of(raw), "time_text": time_text_of(raw),
-                             "modules": [mod]})
+            mod["minutes"] = minutes_of(raw)
+            mod["time_text"] = time_text_of(raw)
+            modules.append(mod)
             pages[mod["html_file"]] = html
+
+        # The section's own summary is "" so a course published before issue #147 loses the
+        # first lesson's time from its section 1 summary; the time is now on the module.
+        sections = [{"number": CONTENT_SECTION, "name": CONTENT_SECTION_NAME,
+                     "time_text": "", "modules": modules}]
 
         readme = self.folder / "README.md"
         meta, summary_md = ({}, "")

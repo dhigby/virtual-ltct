@@ -123,6 +123,14 @@ div.ltuse-next {
     text-align: end;
 }
 
+/* Issue #147: core's "Mark as done" button sits before Next, with a gap, and wraps above it
+   on a narrow screen. */
+div.ltuse-next .ltuse-markdone {
+    display: inline-block;
+    margin-inline-end: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
 /* A long lesson name wraps inside the button at the narrowest phone width. */
 div.ltuse-next .btn {
     white-space: normal;

@@ -6,8 +6,10 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * What a payload completion value means to Moodle (spec 004, R1).
  *
- * The payload says, platform-neutrally, what finishes a module: `view` (open it), `submit`
- * (receive a grade) or `pass` (receive a passing grade). This class is the one place those
+ * The payload says, platform-neutrally, what finishes a module: `manual` (the learner marks
+ * it done), `view` (open it), `submit` (receive a grade) or `pass` (receive a passing grade).
+ * Lesson pages are `manual` since issue #147 (2026-12-17); `view` stays known so a course
+ * published before it is recognised, and is still a valid rule. This class is the one place those
  * words become Moodle's moduleinfo fields, so moodle_payload.py never learns a Moodle field
  * name and no other plugin class re-derives the mapping.
  *
@@ -27,17 +29,21 @@ defined('MOODLE_INTERNAL') || die();
 class completion_rule {
 
     /** The payload values this class knows, in the order data-model.md lists them. */
-    const RULES = ['view', 'submit', 'pass'];
+    const RULES = ['manual', 'view', 'submit', 'pass'];
 
     /**
      * The moduleinfo completion fields for one payload value.
      *
-     * @param string $rule view, submit or pass
+     * @param string $rule manual, view, submit or pass
      * @return array field => int
      * @throws \invalid_parameter_exception for any other value
      */
     public static function fields(string $rule): array {
         switch ($rule) {
+            case 'manual':
+                return [
+                    'completion' => 1,          // COMPLETION_TRACKING_MANUAL
+                ];
             case 'view':
                 return [
                     'completion' => 2,          // COMPLETION_TRACKING_AUTOMATIC
@@ -67,11 +73,14 @@ class completion_rule {
      * is null when no grade rule is set (data-model.md "Completion state per module").
      *
      * @param \stdClass $cm a course_modules record
-     * @param string $rule view, submit or pass
+     * @param string $rule manual, view, submit or pass
      * @return bool
      */
     public static function matches(\stdClass $cm, string $rule): bool {
         self::fields($rule);
+        if ($rule === 'manual') {
+            return (int)$cm->completion === 1 && !isset($cm->completiongradeitemnumber);
+        }
         if ((int)$cm->completion !== 2) {
             return false;
         }

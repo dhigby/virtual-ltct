@@ -18,14 +18,18 @@ moodle/local_ltuse/README.md. Running this twice must leave the course exactly a
 it once did, and the end-to-end check for that is simply to run it twice.
 
 WHAT IT DOES NOT DO. It never reads learner data, never syncs Moodle back to the repo,
-and never deletes anything: a module the course no longer has (its file renamed,
-renumbered or removed) is HIDDEN, not removed, so a learner's completed attempt stays
-readable and a mistaken publish is recoverable. Bringing the file back shows it again.
+and never deletes a module: one the course no longer has (its file renamed, renumbered or
+removed) is HIDDEN, not removed, so a learner's completed attempt stays readable and a
+mistaken publish is recoverable. Bringing the file back shows it again. The one thing it
+deletes is an EMPTY section left over from the old one-section-per-lesson layout (below).
 
 COMPLETION AND COMPETENCIES (spec 004). Every module carries the payload's one completion
 rule, and the course's criteria are reconciled last, after hiding, by a plugin function
 that diffs them and never clears them, so a recorded completion survives a republish. A
-module whose completion was changed by hand is left alone and named. The course's
+module whose completion was changed by hand is left alone and named. Lesson pages are
+"Mark as done" (manual) since issue #147; a page that still holds the old complete-on-view
+rule is named the same way, and --reset-completion rewrites it, which resets every learner's
+completion of the course -- so tell the learners first. The course's
 competencies and target level go to two course fields, and the competencies also to the
 plugin's per-competency table; both are read back. Anything that needs a person is
 listed after the summary and the exit code is 1, though the publish itself completed.
@@ -49,8 +53,11 @@ whether this publish is a delivery and the course's target level; the plugin wor
 pathways the course is on and announces what it joined or left. A delivered course with no
 target level, or competency pathways that read back differently from the map, exits 1.
 
-SECTION SUMMARIES (spec 007). Each section's summary is its lesson's estimated-time line, the
-payload's `time_text`, so a learner sees how long a lesson takes before opening it. The plugin
+ONE SECTION AND TIME LINES (spec 007, amended by issue #147). Every module goes in one section,
+"Lessons", and each lesson page's description is its estimated-time line, the payload's
+`time_text`, shown under its link, so a learner sees how long a lesson takes before opening
+it and each title appears once. A course published with a section per lesson has those
+merged into the one by local_ltuse_merge_sections, after the modules have moved. The plugin
 writes a summary or a name only when it differs, so an unchanged republish writes no section.
 A server whose local_ltuse predates spec 007 refuses the summary after the course, placement,
 competency and pathway calls have written, so the plugin is deployed first; see
@@ -397,6 +404,44 @@ def ensure_pathway(client, manifest, courseid, problems):
                         % ("; ".join(kept) or "(none)", "; ".join(back) or "(none)"))
 
 
+# A server whose local_ltuse predates issue #147 refuses the `manual` rule.
+OLD_PLUGIN_MANUAL = (
+    "This Moodle's local_ltuse plugin is older than the publisher: it does not know the "
+    "'manual' completion rule (Mark as done, issue #147). Install local_ltuse 2026121700 or "
+    "later from moodle/local_ltuse, then publish again.")
+
+
+def require_current_plugin(client):
+    """Stop before the first write when the server's local_ltuse predates issue #147.
+
+    A refusal part-way through would leave the course half-converted: section 1 already
+    renamed "Lessons" while lessons 2..N keep their own sections. `merge_sections` arrived
+    in the same plugin version as the `manual` rule, so the token's function list says which
+    plugin is installed, before anything is written. A site-info answer with no function
+    list (a dry run, a test double) is not evidence either way, and lets the publish go on.
+    """
+    if client.dry_run:
+        return
+    info = client.call("core_webservice_get_site_info") or {}
+    functions = info.get("functions")
+    if functions is not None and \
+            "local_ltuse_merge_sections" not in {f.get("name") for f in functions}:
+        raise SystemExit(OLD_PLUGIN_MANUAL)
+
+
+def page_extras(mod, reset_completion):
+    """create_page parameters a page needs beyond the basics (issue #147).
+
+    `intro` is the lesson's Estimated time line, which the plugin shows under the page's link
+    on the course page. `resetcompletion` goes only when asked for, so an ordinary publish
+    never resets anyone, and a plugin that predates it is not sent a parameter it refuses.
+    """
+    extras = {"intro": mod.get("time_text", "")}
+    if reset_completion:
+        extras["resetcompletion"] = True
+    return extras
+
+
 def note_completion(results, idnumber, source, result):
     """Remember the plugin's completion answer for one module call."""
     value = (result or {}).get("completion", "")
@@ -431,7 +476,7 @@ def ensure_recognition(client, manifest, problems):
         problems.append("recognition %s: %s" % (w.get("code"), w.get("message")))
 
 
-def publish(client, payload_dir):
+def publish(client, payload_dir, reset_completion=False):
     manifest = json.loads((payload_dir / "manifest.json").read_text(encoding="utf-8"))
     if not manifest["publishable"]:
         raise SystemExit("refusing to publish %s: %s"
@@ -440,6 +485,7 @@ def publish(client, payload_dir):
     # Anything that needs a person to decide, though the publish itself completed: each
     # is printed after the summary, and main() then exits 1.
     problems = []
+    require_current_plugin(client)
     courseid, created = ensure_course(client, manifest, problems=problems)
     print("  course    %s (%s)" % (manifest["idnumber"],
                                    "created, hidden" if created else "updated"))
@@ -458,6 +504,10 @@ def publish(client, payload_dir):
             if "time_text" in s:
                 text = unescape(TAG_RE.sub("", s["time_text"])).strip()
                 print("    summary %d  %s" % (s["number"], text or "(none: cleared)"))
+            for mod in s["modules"]:
+                if mod.get("kind") == "page" and "time_text" in mod:
+                    text = unescape(TAG_RE.sub("", mod["time_text"])).strip()
+                    print("    under   %-46s %s" % (mod["source"], text or "(nothing)"))
 
     # --- what is already on the server ---------------------------------------------------
     # Existing course-module ids and each page's files, from one read call. This is what
@@ -529,12 +579,21 @@ def publish(client, payload_dir):
 
             params = dict(courseidnumber=manifest["idnumber"], idnumber=mod["idnumber"],
                           name=mod["name"], content=html, section=section["number"],
-                          contentitemid=itemid, completion=mod["completion"])
+                          contentitemid=itemid, completion=mod["completion"],
+                          **page_extras(mod, reset_completion))
             # Omitting both when no file changes is also what keeps an older plugin,
             # which knows neither parameter, working.
             if mod["idnumber"] in server and on_server is not None and (to_send or removed):
                 params.update(syncfiles=True, keepfiles=to_keep)
-            result = client.call("local_ltuse_create_page", **params)
+            try:
+                result = client.call("local_ltuse_create_page", **params)
+            except MoodleError as e:
+                # Without debugging, Moodle sends no debuginfo, so the errorcode is the
+                # test, as in ensure_sections(). require_current_plugin() normally stops
+                # an older plugin before this.
+                if e.errorcode == "invalidparameter" and mod["completion"] == "manual":
+                    raise SystemExit(OLD_PLUGIN_MANUAL) from e
+                raise
 
             if client.dry_run:
                 outcome = "dry-run"
@@ -583,7 +642,8 @@ def publish(client, payload_dir):
         result = client.call("local_ltuse_create_page",
                              courseidnumber=manifest["idnumber"], idnumber=idnumber,
                              name=mod["name"], content=resolved, section=sectionnum,
-                             completion=mod["completion"])
+                             completion=mod["completion"],
+                             **page_extras(mod, reset_completion))
         if not client.dry_run:
             note_completion(completion, idnumber, mod["source"], result)
         rewritten += 1
@@ -630,6 +690,35 @@ def publish(client, payload_dir):
         for r in result["modules"]:
             print("  retire    %-46s %s" % (r["idnumber"], server[r["idnumber"]]["modname"]))
 
+    # --- then: one section (issue #147) ---------------------------------------------------
+    # Every module now sits in the payload's sections. A course published before issue #147
+    # still has a section per lesson, empty once its modules moved; the plugin merges every
+    # ordinary section after the last one into it and deletes it. It moves anything still
+    # there (the certificate, a module made by hand) rather than delete it, and never
+    # touches section 0 or the Retired section. On a course already in one section it does
+    # nothing.
+    # It is also sent every module in file order, and puts the section in that order: pages
+    # are sent before quizzes and Moodle appends what it creates or moves, so without this
+    # a page after the quiz, or a module back from retirement, would be out of place on the
+    # course page and in the Next button's order. Anything it was not sent follows ours.
+    merged = client.call("local_ltuse_merge_sections", courseidnumber=manifest["idnumber"],
+                         numsections=max(s["number"] for s in manifest["sections"]),
+                         idnumbers=[m["idnumber"] for s in manifest["sections"]
+                                    for m in s["modules"]])
+    if client.dry_run:
+        print("  sections  dry-run: any section after the last would be merged into it")
+    elif merged:
+        if merged.get("merged") or merged.get("moved"):
+            print("  sections  %d old section(s) merged, %d module(s) moved into the last"
+                  % (merged["merged"], merged["moved"]))
+        if merged.get("reordered"):
+            print("  order     %d module(s) moved into file order" % merged["reordered"])
+        if merged.get("kept"):
+            problems.append(
+                "%d old section(s) were left on the course page: they are empty, but their "
+                "description is someone's text, not a lesson's Estimated time line. Move "
+                "the text or delete the section in Moodle." % merged["kept"])
+
     # --- then: the course's completion criteria, one per visible module ---------------------
     # After hiding, so a module the course no longer has is never left as a criterion. The
     # plugin diffs the criteria against the visible modules and never clears them, so a
@@ -655,11 +744,16 @@ def publish(client, payload_dir):
     if not_applied:
         print("  completion  NOTE: not applied to %d module(s) -- is completion on for the "
               "site and the course?" % len(not_applied))
+    reset = sorted(k for k, (_, v) in completion.items() if v == "reset")
+    if reset:
+        print("  completion  RESET on %d module(s): learners' completion of them, and of "
+              "the course, starts again" % len(reset))
     for idn, (source, _) in sorted(completion.items()):
         if completion[idn][1] == "differs":
             problems.append("completion of %s (%s) differs from the rule, and was left "
-                            "as it is: a person must decide whether to change it in "
-                            "Moodle" % (idn, source))
+                            "as it is. If the course's learners have been told, publish "
+                            "again with --reset-completion; otherwise a person must decide "
+                            "in Moodle" % (idn, source))
 
     if client.dry_run:
         print("  pages: dry-run; images: %d would be sent (%d KB)"
@@ -691,6 +785,11 @@ def main():
                     help="publish even though a quiz was withheld (learners get no "
                          "assessment from it)")
     ap.add_argument("--keep-payload", help="write the payload here instead of a temp dir")
+    ap.add_argument("--reset-completion", action="store_true",
+                    help="write each lesson page's completion rule even where Moodle holds "
+                         "a different one, which RESETS every learner's completion of the "
+                         "course (issue #147: lesson pages moved from complete-on-view to "
+                         "Mark as done). Tell the course's learners first.")
     args = ap.parse_args()
 
     folder = resolve_folder(args.slug)
@@ -724,7 +823,8 @@ def main():
 
     client = MoodleClient(dry_run=args.dry_run)
     try:
-        published, cmids, problems = publish(client, payload_dir)
+        published, cmids, problems = publish(client, payload_dir,
+                                             reset_completion=args.reset_completion)
     except MoodleError as e:
         print("\nMoodle rejected the publish:\n  %s" % e, file=sys.stderr)
         return 1

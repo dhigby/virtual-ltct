@@ -21,7 +21,7 @@ You will be able to:
 
 Every word in the wordlist has one of three spelling statuses: **Correct**, **Incorrect** or **Undecided**.
 
-![The Paratext Wordlist. The Spelling column's header has three buttons: a question mark (Undecided), a green tick (Correct) and a red cross (Incorrect). Below them, some words show a green tick and most still show a blue question mark.](assets/ss-02-wordlist-spelling-status.png)
+![The Paratext Wordlist. The Spelling column's header has three buttons: a question mark for Undecided, a green tick for Correct and a red cross for Incorrect. Below them, some words show a green tick and most still show a blue question mark.](assets/ss-02-wordlist-spelling-status.png)
 
 *Each word carries one of three spelling statuses. The buttons at the top of the Spelling column set them.*
 

@@ -8,7 +8,7 @@
 - Scenario 7 combines the **secondary** objectives (3, 4, 8).
 - The **false-clean** thread (objective 1) runs inside Scenarios 1 and 3.
 
-Every scenario comes from a confirmed SME field case, a known mistake pattern, or Lessons 1 to 8.
+Every scenario comes from a confirmed SME field case, a known mistake pattern, or Lessons 1 to 9.
 
 ## How to use these scenarios
 
@@ -23,7 +23,7 @@ Every scenario comes from a confirmed SME field case, a known mistake pattern, o
 
 ### For mentors
 
-- Use `10-mentor-guide.md`. It says what to watch for in each answer. It also gives the "what good looks like" markers from the SME interview.
+- Use `11-mentor-guide.md`. It says what to watch for in each answer. It also gives the "what good looks like" markers from the SME interview.
 - Score reasoning and coaching, not whether the learner names one "correct" fix. Several scenarios have more than one good answer.
 
 ---
@@ -34,7 +34,7 @@ Every scenario comes from a confirmed SME field case, a known mistake pattern, o
 
 **Context:** You open the Parallel Passages tool and look at the verses side by side. Several verses show a red question mark in the Status column, not a checkmark. This means someone edited those verses in a revision some time ago, and nobody has reviewed them since. You don't speak the team's language, so you can't judge the meaning. But you can see the tool's shading on the Greek and on the team's translation.
 
-> **NOTE:** A reminder of how the shading works (Lesson 3):
+> **NOTE:** A reminder of how the shading works (Lesson 4):
 > - Green shading marks the same three or more words in both passages.
 > - In the Greek, yellow marks words a scholar has marked as equivalent. Yellow counts as shaded.
 > - The shading may look paler in the translation and resources than in the Greek.

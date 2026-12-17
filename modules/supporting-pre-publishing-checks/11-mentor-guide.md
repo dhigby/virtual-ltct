@@ -1,7 +1,7 @@
 # Mentor guide
 
 **Purpose:** Guide for mentors assessing learner responses to the
-[scenario bank](09-scenario-bank.md). This is the component that earns this course's
+[scenario bank](10-scenario-bank.md). This is the component that earns this course's
 `3 - Independent` claim (see `00-design.md`, "Outcome-level open question") — score
 reasoning and coaching quality, not a single correct fix. Several scenarios have more than
 one defensible path.
@@ -166,7 +166,7 @@ numbers missing from the normal flow, the paired "Verse number in heading" and "
 cannot occur here: \v" errors for every swallowed verse, and a
 garbled-looking reference. A strong answer confirms this by looking at the markup right
 after the heading for the missing `\p`, not by reading the heading or the verses —
-whether a heading's wording fits its passage is the team's call (Lesson 5, step 5), and
+whether a heading's wording fits its passage is the team's call (Lesson 6, step 5), and
 nothing in this scenario asks the learner to judge it. Marker **(b)**: diagnose cause,
 not each symptom separately.
 

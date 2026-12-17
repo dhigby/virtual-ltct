@@ -1,4 +1,4 @@
-# Lesson 6: Punctuation Before Typesetting
+# Lesson 7: Punctuation Before Typesetting
 
 **Estimated time:** 35 minutes
 
@@ -92,4 +92,4 @@ Each flagged result shows a combination Paratext does not recognize, with its re
 
 **Next step:** Add this standing question for every project close to typesetting: "Punctuation Inventory and Unmatched Pairs of Punctuation — both really reviewed?"
 
-**Coming up:** Lessons 7 and 8 turn to glossary linking and the final layout and draft-PDF read-through. As with the Punctuation Inventory here, you will do hands-on technical setup alongside your coaching role.
+**Coming up:** Lessons 8 and 9 turn to glossary linking and the final layout and draft-PDF read-through. As with the Punctuation Inventory here, you will do hands-on technical setup alongside your coaching role.

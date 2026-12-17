@@ -1,4 +1,4 @@
-# Lesson 8: Layout and the Draft-PDF Read-Through
+# Lesson 9: Layout and the Draft-PDF Read-Through
 
 **Estimated time:** 35 minutes
 

@@ -1,4 +1,4 @@
-# Lesson 3: Parallel Passages
+# Lesson 4: Parallel Passages
 
 **Estimated time:** 25 minutes
 
@@ -113,4 +113,4 @@ That judgment belongs to the team. Where it becomes a content question about Scr
 
 **Next step:** Before your next check-review session, write one sentence you can use to hand a content decision back to the team. It should not sound like you are avoiding the work. For example: "That's a decision for your team. My job is to make sure the check ran and you've seen everything it found."
 
-**Coming up:** [Lesson 4](04-numbers-and-measures.md) covers numbers and measures. You confirm which numbers and measures list the team's Paratext version has, and you leave the renderings to the team.
+**Coming up:** [Lesson 5](05-numbers-and-measures.md) covers numbers and measures. You confirm which numbers and measures list the team's Paratext version has, and you leave the renderings to the team.

@@ -411,6 +411,24 @@ OLD_PLUGIN_MANUAL = (
     "later from moodle/local_ltuse, then publish again.")
 
 
+def require_current_plugin(client):
+    """Stop before the first write when the server's local_ltuse predates issue #147.
+
+    A refusal part-way through would leave the course half-converted: section 1 already
+    renamed "Lessons" while lessons 2..N keep their own sections. `merge_sections` arrived
+    in the same plugin version as the `manual` rule, so the token's function list says which
+    plugin is installed, before anything is written. A site-info answer with no function
+    list (a dry run, a test double) is not evidence either way, and lets the publish go on.
+    """
+    if client.dry_run:
+        return
+    info = client.call("core_webservice_get_site_info") or {}
+    functions = info.get("functions")
+    if functions is not None and \
+            "local_ltuse_merge_sections" not in {f.get("name") for f in functions}:
+        raise SystemExit(OLD_PLUGIN_MANUAL)
+
+
 def page_extras(mod, reset_completion):
     """create_page parameters a page needs beyond the basics (issue #147).
 
@@ -467,6 +485,7 @@ def publish(client, payload_dir, reset_completion=False):
     # Anything that needs a person to decide, though the publish itself completed: each
     # is printed after the summary, and main() then exits 1.
     problems = []
+    require_current_plugin(client)
     courseid, created = ensure_course(client, manifest, problems=problems)
     print("  course    %s (%s)" % (manifest["idnumber"],
                                    "created, hidden" if created else "updated"))
@@ -569,7 +588,10 @@ def publish(client, payload_dir, reset_completion=False):
             try:
                 result = client.call("local_ltuse_create_page", **params)
             except MoodleError as e:
-                if "manual" in str(e) and "is not one of" in str(e):
+                # Without debugging, Moodle sends no debuginfo, so the errorcode is the
+                # test, as in ensure_sections(). require_current_plugin() normally stops
+                # an older plugin before this.
+                if e.errorcode == "invalidparameter" and mod["completion"] == "manual":
                     raise SystemExit(OLD_PLUGIN_MANUAL) from e
                 raise
 
@@ -675,13 +697,27 @@ def publish(client, payload_dir, reset_completion=False):
     # there (the certificate, a module made by hand) rather than delete it, and never
     # touches section 0 or the Retired section. On a course already in one section it does
     # nothing.
+    # It is also sent every module in file order, and puts the section in that order: pages
+    # are sent before quizzes and Moodle appends what it creates or moves, so without this
+    # a page after the quiz, or a module back from retirement, would be out of place on the
+    # course page and in the Next button's order. Anything it was not sent follows ours.
     merged = client.call("local_ltuse_merge_sections", courseidnumber=manifest["idnumber"],
-                         numsections=max(s["number"] for s in manifest["sections"]))
+                         numsections=max(s["number"] for s in manifest["sections"]),
+                         idnumbers=[m["idnumber"] for s in manifest["sections"]
+                                    for m in s["modules"]])
     if client.dry_run:
         print("  sections  dry-run: any section after the last would be merged into it")
-    elif merged and (merged.get("merged") or merged.get("moved")):
-        print("  sections  %d old section(s) merged, %d module(s) moved into the last"
-              % (merged["merged"], merged["moved"]))
+    elif merged:
+        if merged.get("merged") or merged.get("moved"):
+            print("  sections  %d old section(s) merged, %d module(s) moved into the last"
+                  % (merged["merged"], merged["moved"]))
+        if merged.get("reordered"):
+            print("  order     %d module(s) moved into file order" % merged["reordered"])
+        if merged.get("kept"):
+            problems.append(
+                "%d old section(s) were left on the course page: they are empty, but their "
+                "description is someone's text, not a lesson's Estimated time line. Move "
+                "the text or delete the section in Moodle." % merged["kept"])
 
     # --- then: the course's completion criteria, one per visible module ---------------------
     # After hiding, so a module the course no longer has is never left as a criterion. The

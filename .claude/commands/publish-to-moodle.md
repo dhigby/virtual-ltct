@@ -102,7 +102,9 @@ the course**, so never do it on your own initiative. Ask the user whether the co
 learners have been told. Only once they confirm, publish again with `--reset-completion`, and
 report the `completion  RESET on N module(s)` line. The same first publish also merges the
 course's old one-section-per-lesson layout into one section (`sections  N old section(s)
-merged`); nothing is lost, and nothing needs doing about it.
+merged`); nothing is lost, and nothing needs doing about it. If it reports old sections
+**left** on the course page, their description holds someone's own text: tell the user, who
+moves the text or deletes the section in Moodle.
 
 ## 6. Output
 

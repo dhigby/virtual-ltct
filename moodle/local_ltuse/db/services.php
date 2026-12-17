@@ -51,7 +51,8 @@ $functions = [
         'classname'    => 'local_ltuse\external\merge_sections',
         'description'  => 'Merge every ordinary section after the course\'s last one into it '
                         . '(issue #147: all lessons in one section). Moves any module still '
-                        . 'there, then deletes only empty sections.',
+                        . 'there, keeping hidden modules hidden, deletes the sections left '
+                        . 'empty, and puts the section in the publish\'s file order.',
         'type'         => 'write',
         'ajax'         => false,
         'capabilities' => 'local/ltuse:publish, moodle/course:update, '

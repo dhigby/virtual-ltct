@@ -1308,7 +1308,8 @@ class LessonPages(PublishBase):
         client = FakeClient(self.server_as_published())
         self.publish(client)
         self.assertEqual(client.calls_to("local_ltuse_merge_sections"),
-                         [{"courseidnumber": COURSE, "numsections": 1}])
+                         [{"courseidnumber": COURSE, "numsections": 1,
+                           "idnumbers": [mid("01-one.md"), mid("02-two.md")]}])
         writes = client.writes()
         self.assertLess(writes.index("local_ltuse_create_page"),
                         writes.index("local_ltuse_merge_sections"))
@@ -1323,14 +1324,64 @@ class LessonPages(PublishBase):
         def refuse(function, **params):
             if function == "local_ltuse_create_page":
                 client.calls.append((function, params))
+                # As production sends it: errorcode and message, no debuginfo.
                 raise pm.MoodleError(function, {
                     "errorcode": "invalidparameter",
-                    "message": "completion 'manual' is not one of view, submit, pass"})
+                    "message": "Invalid parameter value detected"})
             return real(function, **params)
         client.call = refuse
         with self.assertRaises(SystemExit) as caught:
             self.publish(client)
         self.assertIn("2026121700", str(caught.exception.code))
+
+    def test_an_older_plugin_is_stopped_before_anything_is_written(self):
+        # The production case: no debugging, so no debuginfo, and a refusal mid-publish would
+        # leave the course half-converted. The function list stops it first.
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        real = client.call
+
+        def site_info(function, **params):
+            if function == "core_webservice_get_site_info":
+                client.calls.append((function, params))
+                return {"functions": [{"name": "local_ltuse_create_page"},
+                                      {"name": "local_ltuse_hide_modules"}]}
+            return real(function, **params)
+        client.call = site_info
+        with self.assertRaises(SystemExit) as caught:
+            self.publish(client)
+        self.assertIn("2026121700", str(caught.exception.code))
+        self.assertEqual(client.writes(), [])
+        self.assertFalse(client.calls_to("core_course_update_courses"))
+
+    def test_a_current_plugin_passes_the_check(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        real = client.call
+
+        def site_info(function, **params):
+            if function == "core_webservice_get_site_info":
+                return {"functions": [{"name": "local_ltuse_merge_sections"}]}
+            return real(function, **params)
+        client.call = site_info
+        self.publish(client)
+        self.assertTrue(client.calls_to("local_ltuse_merge_sections"))
+
+    def test_sections_kept_for_their_text_are_reported(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        real = client.call
+
+        def merge(function, **params):
+            if function == "local_ltuse_merge_sections":
+                client.calls.append((function, params))
+                return {"courseid": 7, "merged": 2, "moved": 0, "kept": 1, "reordered": 3}
+            return real(function, **params)
+        client.call = merge
+        rc, out = self.run_main(client)
+        self.assertEqual(rc, 1)
+        self.assertIn("3 module(s) moved into file order", out)
+        self.assertIn("1 old section(s) were left", out)
 
     def test_client_requires_merge_sections(self):
         import moodle_client

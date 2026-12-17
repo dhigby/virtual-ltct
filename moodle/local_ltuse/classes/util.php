@@ -399,24 +399,40 @@ class util {
      * (a component's, such as a subsection) are never touched.
      *
      * A module still in such a section -- the certificate, or one a teacher added by hand --
-     * is moved to the end of section $numsections first, never deleted. The section is then
-     * deleted with $forcedeleteifnotempty false, so core refuses rather than deletes if
-     * anything is still in it. Sections are addressed by id, because a delete renumbers the
-     * sections after it (core_courseformat\local\sectionactions::delete(), MOODLE_502_STABLE).
+     * is moved to the end of section $numsections first, never deleted. A module that was
+     * hidden stays hidden: core's move_end_section() restores `visibleold` when a module
+     * leaves a hidden section for a visible one (cmactions::update_visibility_in_section(),
+     * MOODLE_502_STABLE), which would show a teacher's hidden draft to every learner.
+     *
+     * A section is deleted only once no module is left in it, and only when its summary is
+     * empty or is the Estimated time line spec 007 wrote there. Core's delete with
+     * $forcedeleteifnotempty false refuses any section with a summary
+     * (format\base::delete_section(), MOODLE_502_STABLE), and every old lesson section has
+     * that line, so for those the delete is forced, after this method has checked the section
+     * holds no module. A section whose summary is anything else is someone's text: it is
+     * kept and counted, never deleted. Sections are addressed by id, because a delete
+     * renumbers the sections after it (sectionactions::delete(), MOODLE_502_STABLE).
      *
      * @param stdClass $course
      * @param int $numsections the last section the publish uses
-     * @return array ['merged' => int sections deleted, 'moved' => int modules moved]
+     * @param string[] $idnumbers the publish's modules, in file order: section $numsections is
+     *     put in this order, followed by any module not listed, in the order it had
+     * @return array ['merged' => sections deleted, 'moved' => modules moved in,
+     *     'kept' => sections left because their summary is someone's text,
+     *     'reordered' => modules moved to put the section in order]
      */
-    public static function merge_extra_sections(stdClass $course, int $numsections): array {
+    public static function merge_extra_sections(stdClass $course, int $numsections,
+            array $idnumbers = []): array {
         $merged = 0;
         $moved = 0;
+        $kept = 0;
         $numsections = max(1, $numsections);
         $retired = self::retired_section($course);
         $target = get_fast_modinfo($course)->get_section_info($numsections);
         if (!$target) {
-            return ['merged' => 0, 'moved' => 0];
+            return ['merged' => 0, 'moved' => 0, 'kept' => 0, 'reordered' => 0];
         }
+        $cmactions = formatactions::cm($course);
         $candidates = [];
         foreach (get_fast_modinfo($course)->get_section_info_all() as $section) {
             if ((int)$section->section > $numsections && empty($section->component)
@@ -431,18 +447,97 @@ class util {
             $modinfo = get_fast_modinfo($course);
             $section = $modinfo->get_section_info_by_id($sectionid);
             foreach ($section ? ($modinfo->get_sections()[(int)$section->section] ?? []) : [] as $cmid) {
-                formatactions::cm($course)->move_end_section((int)$cmid, (int)$target->id);
+                $wasvisible = (int)$modinfo->get_cm((int)$cmid)->visible;
+                $cmactions->move_end_section((int)$cmid, (int)$target->id);
+                if (!$wasvisible) {
+                    $cmactions->set_visibility((int)$cmid, 0);
+                }
                 $moved++;
             }
         }
         // Then delete, highest first.
         foreach (array_reverse($candidates) as $sectionid) {
-            $section = get_fast_modinfo($course)->get_section_info_by_id($sectionid);
-            if ($section && formatactions::section($course)->delete($section, false)) {
+            $modinfo = get_fast_modinfo($course);
+            $section = $modinfo->get_section_info_by_id($sectionid);
+            if (!$section || !empty($modinfo->get_sections()[(int)$section->section])) {
+                continue;
+            }
+            $summary = trim((string)$section->summary);
+            if ($summary !== '' && !self::is_time_line($summary)) {
+                $kept++;
+                continue;
+            }
+            if (formatactions::section($course)->delete($section, $summary !== '')) {
                 $merged++;
             }
         }
-        return ['merged' => $merged, 'moved' => $moved];
+        $reordered = $idnumbers ? self::order_section($course, $numsections, $idnumbers) : 0;
+        return ['merged' => $merged, 'moved' => $moved, 'kept' => $kept, 'reordered' => $reordered];
+    }
+
+    /**
+     * Whether a section summary is only the Estimated time line spec 007 wrote there.
+     *
+     * @param string $summary the stored HTML
+     * @return bool
+     */
+    public static function is_time_line(string $summary): bool {
+        // A paragraph or line break ends a line, so a second paragraph is never read as part
+        // of the first.
+        $lines = preg_replace('~</(p|div|li|h[1-6])>|<br\s*/?>~i', "\n", $summary);
+        $text = trim(html_entity_decode(strip_tags($lines), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        return (bool)preg_match('/^Estimated time:[^\r\n]*$/u', $text);
+    }
+
+    /**
+     * Put one section's modules in the given order (issue #147).
+     *
+     * With every module in one section, the course page's order, and the Next button's, is
+     * the section's sequence. The publisher sends pages before quizzes and core appends
+     * every new or moved module at the end, so without this a page after the quiz in file
+     * order, or a module back from the Retired section, would sit in the wrong place.
+     *
+     * Listed modules come first, in the order given; any other module in the section (the
+     * certificate, one a teacher added) follows, in the order it already had. Only the
+     * modules from the first one out of place onwards are moved, each to the end of the
+     * section, which leaves the section in the wanted order; a section already in order is
+     * not written at all. A move within one section never changes a module's visibility.
+     *
+     * @param stdClass $course
+     * @param int $sectionnum
+     * @param string[] $idnumbers
+     * @return int modules moved
+     */
+    public static function order_section(stdClass $course, int $sectionnum, array $idnumbers): int {
+        $modinfo = get_fast_modinfo($course);
+        $section = $modinfo->get_section_info($sectionnum);
+        if (!$section) {
+            return 0;
+        }
+        $current = array_map('intval', $modinfo->get_sections()[$sectionnum] ?? []);
+        $byidnumber = [];
+        foreach ($current as $cmid) {
+            $idnumber = (string)$modinfo->get_cm($cmid)->idnumber;
+            if ($idnumber !== '') {
+                $byidnumber[$idnumber] = $cmid;
+            }
+        }
+        $listed = [];
+        foreach ($idnumbers as $idnumber) {
+            if (isset($byidnumber[$idnumber]) && !in_array($byidnumber[$idnumber], $listed, true)) {
+                $listed[] = $byidnumber[$idnumber];
+            }
+        }
+        $wanted = array_merge($listed, array_values(array_diff($current, $listed)));
+        $first = 0;
+        while ($first < count($wanted) && $wanted[$first] === $current[$first]) {
+            $first++;
+        }
+        $cmactions = formatactions::cm($course);
+        for ($i = $first; $i < count($wanted); $i++) {
+            $cmactions->move_end_section($wanted[$i], (int)$section->id);
+        }
+        return count($wanted) - $first;
     }
 
     /**

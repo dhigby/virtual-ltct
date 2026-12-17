@@ -562,8 +562,9 @@ is one place to start. The Dashboard holds three blocks, and nothing else (`dash
 - **The course list**, with each course's progress, offering All, In progress and Past only.
 - **Upcoming events** (spec 011).
 
-Inside a course, each lesson shows its time and its Done / To do state, and every lesson page
-ends with a **Next** button. The site wears SIL Blue, `#005CB9`.
+Inside a course, the lessons sit in one section, each shown once with its time under it and a
+**Mark as done** button, and every lesson page ends with **Mark as done** beside a **Next**
+button (issue #147). The site wears SIL Blue, `#005CB9`.
 
 **Why learners cannot edit the Dashboard.** `roles.yaml` prevents `moodle/my:manageblocks`
 for the authenticated-user role. A learner who moved or added a block would keep their own

@@ -9,7 +9,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ltuse';
-$plugin->version   = 2026101500;   // Pilot learners (2026-10-15): the
+$plugin->version   = 2026121700;   // Lesson pages (issue #147, 2026-12-17): the `manual`
+                                   // completion rule, create_page's resetcompletion and
+                                   // showdescription, the merge_sections web service, and
+                                   // "Mark as done" beside Next. No schema, so no savepoint.
+                                   // Before it, 2026101500:
+                                   // Pilot learners (2026-10-15): the
                                    // local/ltuse:pilotenrol capability, pilot.php and
                                    // pilot\rules and pilot\actions, the course navigation link, and
                                    // siteconfig's allowswitch pairs. No schema, so no
@@ -83,7 +88,7 @@ $plugin->requires  = 2026042000;   // Moodle 5.2 -- the release this was
 $plugin->supported = [502, 502];
 
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.15.0';   // Pilot learners. 0.14.0 (spec 007) is the release before it.
+$plugin->release   = '0.16.0';   // Lesson pages (issue #147). 0.15.0 (pilot learners) is the release before it.
 
 // No third-party dependencies, deliberately. Sections were originally going to be
 // local_wsmanagesections' job, but it could not be installed here, so local_ltuse grew an

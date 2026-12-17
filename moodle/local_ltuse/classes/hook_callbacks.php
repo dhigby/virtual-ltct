@@ -127,10 +127,21 @@ class hook_callbacks {
      * prints it after the page footer, outside #page; theme/boost/templates/drawers.mustache:181.)
      * Web only: the app has its own module navigation.
      *
+     * MARK AS DONE (issue #147). A lesson page is completed by the learner, not by opening it.
+     * Core puts its "Mark as done" button in the activity header, at the top; a learner who
+     * has just finished reading is at the bottom. So the same button goes beside Next here:
+     * core's own template, core_course/completion_manual, filled by core's own renderable,
+     * core_course\output\activity_completion, so it looks, reads and behaves like core's and
+     * calls core's web service (core_course/manual_completion_toggle). Only where core would
+     * show it on this page: a module with manual completion
+     * (cm_completion_details::show_manual_completion()). Core's toggle re-renders only the
+     * button clicked, so a short listener re-renders the page's other button for the same
+     * module, and the top and bottom never disagree. The app shows core's own toggle.
+     *
      * @param \core\hook\output\before_footer_html_generation $hook
      */
     public static function before_footer(\core\hook\output\before_footer_html_generation $hook): void {
-        global $PAGE;
+        global $PAGE, $USER;
         if (!isloggedin() || isguestuser() || during_initial_install()) {
             return;
         }
@@ -166,6 +177,67 @@ class hook_callbacks {
             $link = \html_writer::link(course_get_url($PAGE->course), get_string('backtocourse', 'local_ltuse'),
                 ['class' => 'btn btn-secondary']);
         }
-        $hook->add_html(\html_writer::div($link, 'ltuse-next'));
+        $hook->add_html(\html_writer::div(self::mark_done_button($hook->renderer, (int)$cm->id,
+            (int)$USER->id) . $link, 'ltuse-next'));
+    }
+
+    /**
+     * Core's manual completion button for this module, or '' where core would not show one.
+     *
+     * @param \renderer_base $output
+     * @param int $cmid
+     * @param int $userid
+     * @return string HTML
+     */
+    private static function mark_done_button(\renderer_base $output, int $cmid, int $userid): string {
+        global $CFG, $PAGE;
+        require_once($CFG->libdir . '/completionlib.php');
+        $cminfo = get_fast_modinfo($PAGE->course)->get_cm($cmid);
+        if ((int)$cminfo->completion !== COMPLETION_TRACKING_MANUAL) {
+            return '';
+        }
+        $details = \core_completion\cm_completion_details::get_instance($cminfo, $userid);
+        if (!$details->has_completion() || !$details->show_manual_completion()) {
+            return '';
+        }
+        $button = new \core_course\output\activity_completion($cminfo, $details, false);
+        $html = $output->render_from_template('core_course/completion_manual',
+            $button->export_for_template($output));
+        // Keep the header's button and this one in step: core's toggle re-renders only the
+        // button that was clicked. The event and the template are core's
+        // (core_course/events manualCompletionToggled, MOODLE_502_STABLE).
+        $PAGE->requires->js_amd_inline("
+            require(['core/templates'], function(Templates) {
+                document.addEventListener('core_course:manualcompletiontoggled', function(e) {
+                    var d = e.detail || {};
+                    if (String(d.cmid) !== '{$cmid}') {
+                        return;
+                    }
+                    document.querySelectorAll(
+                        'button[data-action=\"toggle-manual-completion\"][data-cmid=\"{$cmid}\"]'
+                    ).forEach(function(other) {
+                        if (other === e.target) {
+                            return;
+                        }
+                        Templates.renderForPromise('core_course/completion_manual', {
+                            cmid: d.cmid, activityname: d.activityname, istrackeduser: true,
+                            overallcomplete: d.completed, overallincomplete: !d.completed,
+                            normalbutton: !other.classList.contains('btn-sm')
+                        }).then(function(r) {
+                            var id = other.getAttribute('aria-describedby');
+                            var desc = id ? document.getElementById(id) : null;
+                            Templates.replaceNode(other, r.html, r.js);
+                            if (desc) {
+                                desc.remove();
+                            }
+                            return null;
+                        }).catch(function() {
+                            return null;
+                        });
+                    });
+                });
+            });
+        ");
+        return \html_writer::span($html, 'ltuse-markdone');
     }
 }

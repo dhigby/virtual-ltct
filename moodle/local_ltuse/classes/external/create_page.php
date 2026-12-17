@@ -55,8 +55,9 @@ use stdClass;
  *
  * A caller that sends neither new parameter (an older publisher) gets the old behaviour.
  *
- * COMPLETION (spec 004, R2). `completion` is the payload's rule for this page, normally
- * `view`. util::upsert_module() decides what to do with it and reports `set`, `unchanged`
+ * COMPLETION (spec 004, R2). `completion` is the payload's rule for this page, `manual`
+ * since issue #147 (`view` before it). With `resetcompletion` a page whose stored rule
+ * differs is rewritten, which resets the course's completion; see util::completion_outcome(). util::upsert_module() decides what to do with it and reports `set`, `unchanged`
  * or `differs`; empty leaves completion alone and reports ''. The no-write short-circuit
  * above still applies, except when the rule would be `set`: an untracked page with
  * unchanged content must still be saved once, or a course published before this spec
@@ -82,8 +83,11 @@ class create_page extends external_api {
                 'Files already in this page to keep unchanged (read only with syncfiles)',
                 VALUE_DEFAULT, []),
             'completion' => new external_value(PARAM_ALPHA,
-                'Completion rule: view, submit or pass; empty leaves completion untouched',
+                'Completion rule: manual, view, submit or pass; empty leaves completion untouched',
                 VALUE_DEFAULT, ''),
+            'resetcompletion' => new external_value(PARAM_BOOL,
+                'Write a completion rule that differs from the stored one, resetting learners\' completion',
+                VALUE_DEFAULT, false),
         ]);
     }
 
@@ -91,7 +95,7 @@ class create_page extends external_api {
                                    string $content, int $section = 0, int $contentitemid = 0,
                                    int $visible = 1, string $intro = '',
                                    bool $syncfiles = false, array $keepfiles = [],
-                                   string $completion = ''): array {
+                                   string $completion = '', bool $resetcompletion = false): array {
         $params = self::validate_parameters(self::execute_parameters(), [
             'courseidnumber' => $courseidnumber,
             'idnumber' => $idnumber,
@@ -104,6 +108,7 @@ class create_page extends external_api {
             'syncfiles' => $syncfiles,
             'keepfiles' => $keepfiles,
             'completion' => $completion,
+            'resetcompletion' => $resetcompletion,
         ]);
 
         $course = util::course_by_idnumber($params['courseidnumber']);
@@ -118,14 +123,16 @@ class create_page extends external_api {
 
         $existing = util::cm_by_idnumber((int)$course->id, $params['idnumber']);
         $completionoutcome = ($existing && $existing->modname === 'page')
-            ? util::completion_outcome($course, $existing, $params['completion'])
+            ? util::completion_outcome($course, $existing, $params['completion'],
+                $params['resetcompletion'])
             : '';
 
         // Nothing to write. Not even update_moduleinfo(): it would bump the revision and
         // with it every image URL on the page. A caller that sent files (contentitemid)
         // without syncfiles is an older publisher replacing the area, never "unchanged".
         if ($existing && $existing->modname === 'page' && !$params['syncfiles']
-                && !$params['contentitemid'] && $completionoutcome !== 'set'
+                && !$params['contentitemid']
+                && $completionoutcome !== 'set' && $completionoutcome !== 'reset'
                 && self::is_unchanged($existing, $params)) {
             return [
                 'cmid' => (int)$existing->id,
@@ -155,7 +162,9 @@ class create_page extends external_api {
                 'format' => FORMAT_HTML,
                 'itemid' => 0,
             ],
-            'showdescription' => 0,
+            // Issue #147: the intro is the lesson's estimated time, shown under the lesson's
+            // link on the course page. A page with no intro shows nothing there.
+            'showdescription' => $params['intro'] !== '' ? 1 : 0,
             'page' => [
                 'text' => $params['content'],
                 'format' => FORMAT_HTML,
@@ -170,7 +179,7 @@ class create_page extends external_api {
             'printlastmodified' => 1,
         ];
         $result = util::upsert_module($course, 'page', $params['idnumber'],
-            $params['section'], $fields, $params['completion']);
+            $params['section'], $fields, $params['completion'], $params['resetcompletion']);
         if ($result['created']) {
             // page_add_instance() takes the content and moves the draft's files only when
             // it is handed the edit form ("if ($mform)", mod/page/lib.php:112 and :123), and
@@ -214,6 +223,7 @@ class create_page extends external_api {
             && (string)$page->intro === $params['intro']
             && (string)$page->content === $params['content']
             && (int)$cm->visible === (int)$params['visible']
+            && (int)$cm->showdescription === ($params['intro'] !== '' ? 1 : 0)
             && $sectionnum === (int)$params['section'];
     }
 
@@ -286,7 +296,7 @@ class create_page extends external_api {
             'outcome' => new external_value(PARAM_ALPHA, 'created, updated or unchanged'),
             'idnumber' => new external_value(PARAM_RAW, 'Course-module idnumber'),
             'completion' => new external_value(PARAM_ALPHA,
-                'set, unchanged or differs; empty if no completion rule was sent'),
+                'set, reset, unchanged or differs; empty if no completion rule was sent'),
         ]);
     }
 }

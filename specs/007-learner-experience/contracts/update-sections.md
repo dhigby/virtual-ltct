@@ -3,6 +3,13 @@
 **Amends**: the `local_ltuse_update_sections` web service
 (`moodle/local_ltuse/classes/external/update_sections.php`) and the publisher's manifest.
 
+> **Amended by issue #147 (Doug, 2026-12-17).** The manifest now has one section, number 1,
+> named "Lessons", whose `time_text` is `""`. Each module carries its own `time_text`, with the
+> same rules as below, and the publisher sends a page's as `local_ltuse_create_page`'s `intro`,
+> shown under the page's link on the course page (`showdescription = 1` when non-empty). This
+> web service is unchanged; it now names and clears one section. The old per-lesson sections
+> are removed by `local_ltuse_merge_sections` ([research R10](../research.md)).
+
 ## Manifest (`moodle_payload.py`, platform-neutral)
 
 Each entry of `manifest["sections"]` gains:

@@ -136,6 +136,7 @@ The maintainer (or another member of the site team with the system manager role)
 ## Assumptions
 
 - Default completion rule: a lesson is complete when viewed; the quiz is complete when submitted, and when passed if the course's design sets a pass mark; the course is complete when all lessons and the quiz are complete. Scenario banks and job aids count as lessons only if numbered as lessons.
+  - *Amended (issue #147, Doug, 2026-12-17):* a lesson is complete when the learner marks it done ("Mark as done", Moodle's manual completion), not when it is viewed. The button is where Moodle shows it and also at the bottom of the lesson beside Next. Quizzes and the course rule are unchanged. Existing pilots are switched, which resets their completion records; their learners are told first, and manual completion is tested offline in the Android app before rollout ([research R1 and R2](research.md)).
 - By default a manager sees completion, progress, quiz result and last activity for their learners, but not individual quiz responses. What a manager may see beyond this is settled with 002 (INTENT open question on onboarding).
 - Retention of progress records and exports follows the site-wide data-protection position (INTENT open question); this spec neither sets nor waits on it, but does not delete records.
 - Scheduled report emails depend on the site's outgoing mail (001); push notification limits do not affect this feature.

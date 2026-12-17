@@ -88,7 +88,7 @@ A learner who has completed a course sees, from the same landing page, where the
 
 - **FR-001**: The landing page a learner sees after login MUST show their enrolled courses and one obvious "continue" route, and MUST NOT show blocks, panels or links a learner does not need. The default Dashboard holds only `ltuse` (content 0), `myoverview` (content 1) and `calendar_upcoming` (side-pre). Verified by SC-002 and quickstart V1.
 - **FR-002**: A learner with no enrolment MUST see a plain message saying nothing is assigned yet and who to contact.
-- **FR-003**: A published course MUST present its lessons as an ordered sequence showing each lesson's title, estimated time and the learner's completion state.
+- **FR-003**: A published course MUST present its lessons as an ordered sequence showing each lesson's title, estimated time and the learner's completion state. *Amended (issue #147, Doug, 2026-12-17):* all lessons sit in one section, each shown once, with its estimated time under its link, and a lesson is complete when the learner marks it done ([research R10](research.md)).
 - **FR-004**: Each lesson MUST offer a visible route to the next lesson or quiz without the learner using Moodle's own navigation menus.
 - **FR-005**: Completion state MUST be tracked per lesson and per course so that "where you left off" and "completed" are shown accurately (tracking itself is delivered by 004; this spec requires it to be visible to the learner).
 - **FR-006**: The Moodle Android app MUST present the same courses, lesson order and completion state as the web, and published pages MUST render correctly in it, as measured by SC-004 and quickstart V6–V7.

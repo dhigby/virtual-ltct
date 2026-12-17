@@ -159,23 +159,26 @@ class util {
      * @param string $idnumber the ltct: identity
      * @param int $sectionnum
      * @param array $fields module-specific moduleinfo fields
-     * @param string $completion the payload rule (view, submit or pass), or '' to leave
-     *                           completion alone, which is what an older publisher sends
+     * @param string $completion the payload rule (manual, view, submit or pass), or '' to
+     *                           leave completion alone, which is what an older publisher sends
+     * @param bool $resetcompletion write a rule that differs from the stored one, resetting
+     *                              learners' completion (issue #147); see completion_outcome()
      * @return array ['cmid' => int, 'instance' => int, 'created' => bool,
-     *                'completion' => 'set'|'unchanged'|'differs'|'']
+     *                'completion' => 'set'|'reset'|'unchanged'|'differs'|'']
      */
     public static function upsert_module(stdClass $course, string $modname, string $idnumber,
                                          int $sectionnum, array $fields,
-                                         string $completion = ''): array {
+                                         string $completion = '',
+                                         bool $resetcompletion = false): array {
         $moduleid = self::module_id($modname);
         $target = self::require_section($course, $sectionnum);
 
         $existing = self::cm_by_idnumber((int)$course->id, $idnumber);
         // Decided before anything is written, so a refusal (completion off, unknown rule)
-        // leaves the module as it was. Only 'set' writes completion fields; on an existing
-        // module that takes completionunlocked, which update_moduleinfo() requires.
-        $outcome = self::completion_outcome($course, $existing, $completion);
-        if ($outcome === 'set') {
+        // leaves the module as it was. Only 'set' and 'reset' write completion fields; on an
+        // existing module that takes completionunlocked, which update_moduleinfo() requires.
+        $outcome = self::completion_outcome($course, $existing, $completion, $resetcompletion);
+        if ($outcome === 'set' || $outcome === 'reset') {
             $fields = array_merge($fields, self::completion_fields($completion));
             if ($existing) {
                 $fields['completionunlocked'] = 1;
@@ -248,7 +251,8 @@ class util {
      *   - already carries the rule: 'unchanged';
      *   - not tracked, and not a course completion criterion: 'set' -- the update unlocks
      *     completion and writes the rule;
-     *   - anything else: 'differs', and nothing about completion is written.
+     *   - anything else: 'differs', and nothing about completion is written -- unless the
+     *     caller asked for a reset, when it is 'reset' and the rule is written.
      *
      * WHY THE CRITERION TEST. Writing completion on an existing module goes through
      * update_moduleinfo()'s `completionunlocked`, which calls reset_all_state(). That
@@ -265,13 +269,20 @@ class util {
      * happened.
      *
      * @param stdClass $course a course record read after the publisher's course update
+     * RESET (issue #147). Lesson pages moved from `view` to `manual`. A page that already
+     * carries `view` is a course criterion, so writing the new rule resets completion for the
+     * whole course, completed learners included. That is only ever done on purpose: the
+     * publisher sends $allowreset only with --reset-completion, after the course's learners
+     * have been told. Without it the answer stays 'differs'.
+     *
      * @param stdClass|null $cm the existing course_modules record, or null for a new module
-     * @param string $rule view, submit, pass or ''
-     * @return string 'set', 'unchanged', 'differs' or ''
+     * @param string $rule manual, view, submit, pass or ''
+     * @param bool $allowreset turn 'differs' into 'reset', which writes the rule
+     * @return string 'set', 'reset', 'unchanged', 'differs' or ''
      * @throws moodle_exception error:completionoff
      */
     public static function completion_outcome(stdClass $course, ?stdClass $cm,
-                                              string $rule): string {
+                                              string $rule, bool $allowreset = false): string {
         global $DB;
         if ($rule === '') {
             return '';
@@ -295,7 +306,7 @@ class util {
                 ])) {
             return 'set';
         }
-        return 'differs';
+        return $allowreset ? 'reset' : 'differs';
     }
 
     /**
@@ -307,7 +318,7 @@ class util {
      * set_moduleinfo_defaults() derives the grade item number from completionusegrade
      * alone: 0 for submit and pass, null for view (course/modlib.php).
      *
-     * @param string $rule view, submit or pass
+     * @param string $rule manual, view, submit or pass
      * @return array
      */
     private static function completion_fields(string $rule): array {
@@ -376,6 +387,62 @@ class util {
                 get_fast_modinfo($course)->get_section_info_by_id($retired->id, MUST_EXIST),
                 $last);
         }
+    }
+
+    /**
+     * Fold every ordinary section after the course's last one into it (issue #147).
+     *
+     * Until issue #147 the publisher made one section per lesson. Now every module goes in
+     * section 1, so a course published before it is left with empty sections still named
+     * after its lessons. This merges each section numbered above $numsections into section
+     * $numsections and deletes it. Section 0, the Retired section and delegated sections
+     * (a component's, such as a subsection) are never touched.
+     *
+     * A module still in such a section -- the certificate, or one a teacher added by hand --
+     * is moved to the end of section $numsections first, never deleted. The section is then
+     * deleted with $forcedeleteifnotempty false, so core refuses rather than deletes if
+     * anything is still in it. Sections are addressed by id, because a delete renumbers the
+     * sections after it (core_courseformat\local\sectionactions::delete(), MOODLE_502_STABLE).
+     *
+     * @param stdClass $course
+     * @param int $numsections the last section the publish uses
+     * @return array ['merged' => int sections deleted, 'moved' => int modules moved]
+     */
+    public static function merge_extra_sections(stdClass $course, int $numsections): array {
+        $merged = 0;
+        $moved = 0;
+        $numsections = max(1, $numsections);
+        $retired = self::retired_section($course);
+        $target = get_fast_modinfo($course)->get_section_info($numsections);
+        if (!$target) {
+            return ['merged' => 0, 'moved' => 0];
+        }
+        $candidates = [];
+        foreach (get_fast_modinfo($course)->get_section_info_all() as $section) {
+            if ((int)$section->section > $numsections && empty($section->component)
+                    && (!$retired || (int)$section->id !== (int)$retired->id)) {
+                $candidates[] = (int)$section->id;
+            }
+        }
+        // First move every module, lowest section first, so they keep their course-page order
+        // at the end of the target section. Section ids do not change when sections are
+        // renumbered, so they stay valid across the deletes that follow.
+        foreach ($candidates as $sectionid) {
+            $modinfo = get_fast_modinfo($course);
+            $section = $modinfo->get_section_info_by_id($sectionid);
+            foreach ($section ? ($modinfo->get_sections()[(int)$section->section] ?? []) : [] as $cmid) {
+                formatactions::cm($course)->move_end_section((int)$cmid, (int)$target->id);
+                $moved++;
+            }
+        }
+        // Then delete, highest first.
+        foreach (array_reverse($candidates) as $sectionid) {
+            $section = get_fast_modinfo($course)->get_section_info_by_id($sectionid);
+            if ($section && formatactions::section($course)->delete($section, false)) {
+                $merged++;
+            }
+        }
+        return ['merged' => $merged, 'moved' => $moved];
     }
 
     /**

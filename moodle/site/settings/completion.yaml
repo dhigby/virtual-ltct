@@ -15,5 +15,5 @@ settings:
     why: New courses start with completion on (FR-001).
   - name: moodlecourse/showcompletionconditions
     value: 1
-    why: The course page shows each lesson's Done / To do (US2, R6).
+    why: The course page shows each lesson's Mark as done button and each quiz's Done / To do (US2, R6; issue #147). Core shows the manual button on the course page only with this on.
   # block_myoverview grouping settings are declared in learner-experience.yaml (spec 007 R2).

@@ -359,9 +359,10 @@ class Publish(PublishBase):
         self.assertEqual(calls[0]["courseidnumber"], COURSE)
         self.assertIn("retired: 2 module(s)", out)
         # Retiring follows every content write: nothing is retired before its replacement
-        # exists. Only the course completion criteria (spec 004) and then the badge (spec
-        # 013) come after it.
-        self.assertEqual(client.writes()[-3:], ["local_ltuse_hide_modules",
+        # exists. Only merging the old sections (issue #147), the course completion criteria
+        # (spec 004) and then the badge (spec 013) come after it.
+        self.assertEqual(client.writes()[-4:], ["local_ltuse_hide_modules",
+                                                "local_ltuse_merge_sections",
                                                 "local_ltuse_set_course_completion",
                                                 "local_ltuse_set_course_recognition"])
 
@@ -1243,3 +1244,94 @@ class Placement(Main):
     def test_client_requires_the_function(self):
         import moodle_client
         self.assertIn(self.PLACE, moodle_client.REQUIRED_FUNCTIONS)
+
+
+class LessonPages(PublishBase):
+    """Issue #147: lesson pages are Mark as done, in one section, with their time under the link."""
+
+    # Borrowed, not inherited, so Main's own tests do not run twice.
+    run_main = Main.run_main
+
+    def one_section(self):
+        """The payload as moodle_payload now builds it: every module in section 1."""
+        path = self.dir / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        mods = [m for s in manifest["sections"] for m in s["modules"]]
+        for n, m in enumerate(mods, start=1):
+            m["completion"] = "manual"
+            m["time_text"] = "<p><strong>Estimated time:</strong> %d minutes</p>" % (10 * n)
+        manifest["sections"] = [{"number": 1, "name": "Lessons", "time_text": "",
+                                 "modules": mods}]
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        return manifest
+
+    def test_each_page_is_sent_its_time_line_as_its_description(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        self.publish(client)
+        intros = {p["idnumber"]: p["intro"] for p in client.page_calls()}
+        self.assertEqual(intros[mid("01-one.md")],
+                         "<p><strong>Estimated time:</strong> 10 minutes</p>")
+        self.assertEqual(intros[mid("02-two.md")],
+                         "<p><strong>Estimated time:</strong> 20 minutes</p>")
+        for p in client.page_calls():
+            self.assertEqual(p["section"], 1)
+            self.assertEqual(p["completion"], "manual")
+
+    def test_an_ordinary_publish_never_asks_for_a_reset(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        self.publish(client)
+        for p in client.page_calls():
+            self.assertNotIn("resetcompletion", p)
+
+    def test_reset_completion_is_sent_only_when_asked_for(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        client.completion[mid("01-one.md")] = "reset"
+        rc, out = self.run_main(client, "--reset-completion")
+        self.assertEqual(rc, 0, out)
+        for p in client.page_calls():
+            self.assertIs(p["resetcompletion"], True)
+        self.assertIn("RESET on 1 module(s)", out)
+
+    def test_a_page_still_on_view_points_at_the_reset_switch(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        client.completion[mid("02-two.md")] = "differs"
+        rc, out = self.run_main(client)
+        self.assertEqual(rc, 1)
+        self.assertIn("--reset-completion", out.split("published. Course URL")[-1])
+
+    def test_the_old_sections_are_merged_after_retiring(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        self.publish(client)
+        self.assertEqual(client.calls_to("local_ltuse_merge_sections"),
+                         [{"courseidnumber": COURSE, "numsections": 1}])
+        writes = client.writes()
+        self.assertLess(writes.index("local_ltuse_create_page"),
+                        writes.index("local_ltuse_merge_sections"))
+        self.assertLess(writes.index("local_ltuse_merge_sections"),
+                        writes.index("local_ltuse_set_course_completion"))
+
+    def test_an_older_plugin_that_refuses_manual_says_to_upgrade(self):
+        self.one_section()
+        client = FakeClient(self.server_as_published())
+        real = client.call
+
+        def refuse(function, **params):
+            if function == "local_ltuse_create_page":
+                client.calls.append((function, params))
+                raise pm.MoodleError(function, {
+                    "errorcode": "invalidparameter",
+                    "message": "completion 'manual' is not one of view, submit, pass"})
+            return real(function, **params)
+        client.call = refuse
+        with self.assertRaises(SystemExit) as caught:
+            self.publish(client)
+        self.assertIn("2026121700", str(caught.exception.code))
+
+    def test_client_requires_merge_sections(self):
+        import moodle_client
+        self.assertIn("local_ltuse_merge_sections", moodle_client.REQUIRED_FUNCTIONS)

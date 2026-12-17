@@ -1,6 +1,6 @@
 ---
 name: internal-reviewer
-description: Stage 6 internal review of a finished course — pedagogy, structure, tone, consistency and learner-readiness. Fixes what it finds as one commit per action and writes a numbered report of every action taken, so the Author can undo any of them. Runs automatically when the SME fact-check passes; can also be run by hand.
+description: Stage 6 internal review of a finished course — pedagogy, structure, tone, consistency and learner-readiness. Fixes what it finds as one commit per action and writes a numbered report of every action taken, so the Author can undo any of them. Run it with /internal-review once the SME fact-check has passed.
 tools: Read, Edit, Write, Glob, Grep, Bash
 model: inherit
 ---
@@ -79,12 +79,13 @@ person with field experience can make is also a flag, not an action.
 
 When you are done, run `python scripts/check_course_package.py --course <slug>` and
 `python scripts/quiz_parse.py --check-all`. If one fails because of your change, fix it in
-a further numbered action. You do not push; the workflow does that.
+a further numbered action. You do not push; `/internal-review` does that.
 
 ## The report
 
-Write the report to the path the prompt gives you (or print it, when run by hand). It is
-posted on the course's pull request, where the Author reads it. Plain words, no jargon.
+Return the report as your final message, complete and with nothing around it.
+`/internal-review` posts it word for word on the course's pull request, where the Author
+reads it. Plain words, no jargon.
 
 ```markdown
 ## Internal review (agent): <course title>

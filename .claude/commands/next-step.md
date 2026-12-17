@@ -1,7 +1,7 @@
 ---
 description: Show where a course is in the production pipeline and what to run next
 argument-hint: [course-slug]
-allowed-tools: Read, Glob, Grep, Bash(python scripts/course_stage.py:*), Bash(git rev-parse:*), Bash(git status:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh project item-list:*), Bash(gh project field-list:*), Bash(ls:*)
+allowed-tools: Read, Glob, Grep, Bash(python scripts/course_stage.py:*), Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh project item-list:*), Bash(gh project field-list:*), Bash(ls:*)
 ---
 
 You are the LTC course production guide. Report exactly where a course stands in the
@@ -52,6 +52,10 @@ gh project item-list 1 --owner dhigby --format json                 # Module Sta
 
 If the issue search finds nothing, fall back to `scripts/_issues.json` for the slug → issue
 URL mapping. Look for the stage-5 `SME fact-check: pass` comment and the box 4–7 ticks.
+
+**Once that comment is there and box 6 is unticked, the review is due:** the Next line is
+`/internal-review <slug>`, unless the branch already has `Internal review #N:` commits, in
+which case it is to read the report on the pull request.
 
 ## 4. Output
 

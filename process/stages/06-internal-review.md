@@ -1,6 +1,6 @@
 # Stage 6 — Internal review
 
-**Board status:** `Internal Review` · **Who:** the `internal-reviewer` agent, then the Author · **Tool:** automatic, on the course's pull request
+**Board status:** `Internal Review` · **Who:** the `internal-reviewer` agent, then the Author · **Tool:** `/internal-review <slug>`
 
 The final read for pedagogy, tone, consistency and learner-readiness before the course is
 piloted. An **agent** does this review, not a person (decided 2026-12-01; see
@@ -17,19 +17,25 @@ change it made. You read the report and put back anything you disagree with.
 - The course has an open pull request from its `course/<slug>` branch.
 - Move the board status to `Internal Review`.
 
-## How it starts
+## How to run it
 
-**By itself.** When the SME posts `SME fact-check: pass — …` on the tracker issue (stage
-5), the review starts within a minute or two. It takes several minutes. When it finishes:
+When you're ready for this step, open the course in Claude Code (`/work-on <slug>`) and run:
+
+```
+/internal-review <slug>
+```
+
+Usually the Author runs it, but anyone on the course's branch can. It runs on that person's
+computer and their own Claude subscription, so it needs no API key. It first checks that
+the SME has posted `SME fact-check: pass — …` on the tracker issue (stage 5). The review
+takes several minutes; don't edit the course meanwhile. When it finishes:
 
 - its changes are on the course branch, one per numbered action;
 - its **report** is a comment on the course's pull request;
 - the tracker issue gets a note pointing at the report;
 - the review site rebuilds, so you can read the corrected course.
 
-If it doesn't start (for example, an older tracker issue that doesn't record the course's
-folder slug), a maintainer starts it from the repo's **Actions** tab: **Internal review
-(agent) → Run workflow**, giving the slug. The same button re-runs a review.
+Run the same command again to repeat a review.
 
 ## What it does and doesn't touch
 

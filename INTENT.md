@@ -169,10 +169,13 @@ Note what is deliberately **not** on this list. The published competency site is
   - **The catalogue shows it too.** When the public competency site lists courses (spec 017), each entry shows the course's overview video.
 - **2026-12-01 — An agent does the stage-6 internal review.** A trial of agent reviews showed one could take a human reviewer's place, and agent review exists to reduce the team's work, not add to it. Doug decided:
   - **It replaces the human internal reviewer, and counts as one of the two independent reviews.** The constraint now reads "two independent reviews" rather than "two humans"; the Design Approver's is the other. Stage 5 stays human: the agent can judge whether a course teaches, not whether it is true.
-  - **It is a full review, not a pre-review, and it starts by itself** when the SME posts their stage-5 pass on the tracker issue (`.github/workflows/internal-review.yml`).
+  - **It is a full review, not a pre-review, and it starts by itself** when the SME posts their stage-5 pass on the tracker issue. _(How it starts was changed on 2026-12-17, below.)_
   - **Its result is action, not advice.** It fixes what it finds, one numbered commit per action, and its report lists every action. The Author undoes any they disagree with by commenting `undo N` on the pull request, with no git (`internal-review-undo.yml`), then merges. It never edits local-language data or tool facts the SME confirmed; those it flags.
   - **The Author says at stage 1 whether they are the SME.** Many are, and that is not prevented. When the Author isn't, the design names the SME, who must do stage 5, because then that is the only time someone who knows the subject reads the finished course.
   - **No second trial first.** The first course through the new stage 6 is the trial; its report is read closely.
+- **2026-12-17 — A person starts the stage-6 review, on their own Claude subscription.** The review was built to start by itself on GitHub, where nobody is signed in to Claude, so it needed a separately billed API key. None was ever set, and it failed on its first course (#142). Doug decided:
+  - **Reviews run in the session of whoever is online and ready for that step**, with `/internal-review <slug>`. They do not run in the background when nobody is there. The background workflow is removed.
+  - **The rest of the 2026-12-01 decision stands:** the same agent, the same rules, its result is action, and `undo N` still works from the pull request. Undoing is plain git, with no AI, so it stays automatic.
 
 ## Open questions
 

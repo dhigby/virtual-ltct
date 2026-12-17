@@ -60,7 +60,7 @@ set of files a finished course has.
   | `quiz-writer` | Writes the quiz (stage 3) |
   | `video-script-writer` | Writes the overview video script (stage 3) |
   | `alignment-reviewer` | Checks content vs. design (stage 4) |
-  | `internal-reviewer` | Reviews and fixes the finished course (stage 6); starts by itself when the SME check passes |
+  | `internal-reviewer` | Reviews and fixes the finished course (stage 6); run it with `/internal-review` once the SME check passes |
   | `coverage-strategist` | Recommends what to work on next |
   | `content-backfiller` | Imports legacy Cypher content (backfill) |
 

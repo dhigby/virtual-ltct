@@ -348,8 +348,8 @@ def stage_for(folder, use_gh=True):
     if pr and pr.get("state") == "OPEN":
         notes.append("Open PR #" + str(pr["number"]) + ": " + pr["url"])
         return result(6, "6", "Internal review", "process/stages/06-internal-review.md",
-                      "The agent internal review runs by itself once the SME posts "
-                      "'SME fact-check: pass' on the tracker issue. Then the Author reads "
+                      "Once the SME has posted 'SME fact-check: pass' on the tracker issue, "
+                      "run /internal-review " + slug + ". Then the Author reads "
                       "its report on PR #" + str(pr["number"]) + ", comments 'undo N' for "
                       "any change to put back, and merges.")
 

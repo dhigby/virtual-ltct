@@ -199,6 +199,14 @@ treat the URL as a password.
 > Don't run `mkdocs gh-deploy` yourself — it republishes the whole site and would wipe
 > every course preview until the next automatic build.
 
+## Getting a pull request merged
+
+A pull request needs **one approval**, from anyone with write access except you. Pick a
+teammate who knows the subject and request their review on GitHub, or ask Claude to. Once
+they approve, **you merge it**. You don't need to wait for the maintainer. Details, and who
+installs plugin updates:
+[who can approve, merge and install](process/PROCESS.md#who-can-approve-merge-and-install).
+
 ## Small fixes without Claude Code (appendix)
 
 For a typo or a one-line change you don't need Claude Code:

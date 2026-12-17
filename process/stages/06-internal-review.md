@@ -64,7 +64,8 @@ The full rules are in [`.claude/agents/internal-reviewer.md`](../../.claude/agen
    touched the same lines: undo that one first, or ask the maintainer.
 3. **Answer the *Needs a person* items.** Send tool-fact questions to the SME; deal with
    the rest yourself.
-4. **Merge the pull request** when you're satisfied. That merge is the exit signal for
+4. **Merge the pull request** when you're satisfied and a teammate has approved it on
+   GitHub (anyone with write access except you). That merge is the exit signal for
    this stage.
 
 ## Exit criteria

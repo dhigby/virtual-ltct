@@ -211,6 +211,19 @@ each core check-area lesson instead of either a heavy standalone module or being
 > `08-quiz.md` → `11-quiz.md`; `09-video-script.md` → `12-video-script.md` (still written
 > against the old five lessons; to be redrafted once a video production process is settled).
 
+> **Amendment, Jenni Beadle, 2026-12-16 — wordlist and Biblical Terms split (pilot feedback):**
+> the pilot learner asked why the wordlist and Biblical Terms were in one lesson; Jenni ruled
+> the tools too different to share one. `02-wordlist-and-biblical-terms.md` (30 min) →
+> `02-wordlist.md` (15 min) and `03-biblical-terms.md` (25 min). Lesson 2's Purpose (Jenni's
+> wording) names what the two lists share: both can look finished when they are not, and
+> Paratext cannot show the difference. Content and objectives are unchanged; lesson 2's
+> Challenge gains one exercise (answering a team who says zero Incorrect words means the
+> spelling is done), lesson 3 gains its own Connect and Change, and lesson 2 needs a new
+> screenshot of the wordlist's spelling statuses (`assets/ss-02-wordlist-spelling-status.png`).
+> Every later file moves up one: `03`–`08` → `04`–`09`, `09-scenario-bank.md` →
+> `10-scenario-bank.md`, `10-mentor-guide.md` → `11-mentor-guide.md`, `11-quiz.md` →
+> `12-quiz.md`, `12-video-script.md` → `13-video-script.md`.
+
 > **Clarification, Doug Higby and Jenni Beadle, 2026-09-08:** each of the five lessons below
 > (01–05) ends in a Challenge section that is a **self-check/recall exercise** — write an answer
 > from memory, then verify it against that lesson's own Content section — not an applied,

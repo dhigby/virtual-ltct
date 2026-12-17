@@ -99,9 +99,9 @@ Not everything you find is yours to resolve. Not everything is the team's decisi
 
 **Next step:** Write down that team and check area. You will use it again in the check-area lessons.
 
-**Coming up:** [Lesson 2](02-wordlist-and-biblical-terms.md) uses this "confirm, don't trust" habit on the wordlist and Biblical Terms. In this check area, blanket approval is a real, documented field problem. After that, the course continues:
+**Coming up:** [Lesson 2](02-wordlist.md) uses this "confirm, don't trust" habit on the wordlist, where blanket approval is a real, documented field problem. Lesson 3 uses it on the Biblical Terms renderings. After that, the course continues:
 
-- Lesson 3: Parallel Passages, then Lesson 4: Numbers and Measures
-- Lesson 5: Structural Checks, then Lesson 6: Punctuation Before Typesetting
-- Lesson 7: Glossary Linking, then Lesson 8: Layout and the Draft-PDF Read-Through
+- Lesson 4: Parallel Passages, then Lesson 5: Numbers and Measures
+- Lesson 6: Structural Checks, then Lesson 7: Punctuation Before Typesetting
+- Lesson 8: Glossary Linking, then Lesson 9: Layout and the Draft-PDF Read-Through
 - Finally, the scenario bank and the quiz

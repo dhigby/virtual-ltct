@@ -1,4 +1,4 @@
-# Lesson 7: Glossary Linking
+# Lesson 8: Glossary Linking
 
 **Estimated time:** 30 minutes
 
@@ -92,4 +92,4 @@ The Project Plan task "Check and link glossary entries" (Stage 6, Final Preparat
 
 **Next step:** Before your next glossary-linking session, try the `regex:` search from this lesson in a project you can open. Then you will know what the results look like before you sit down with a team.
 
-**Coming up:** [Lesson 8](08-layout-and-read-through.md) covers layout and hyphenation decisions for print, and the final PTXprint draft-PDF read-through.
+**Coming up:** [Lesson 9](09-layout-and-read-through.md) covers layout and hyphenation decisions for print, and the final PTXprint draft-PDF read-through.

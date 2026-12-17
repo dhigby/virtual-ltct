@@ -1,4 +1,4 @@
-# Lesson 4: Numbers and Measures
+# Lesson 5: Numbers and Measures
 
 **Estimated time:** 20 minutes
 
@@ -14,7 +14,7 @@ You will be able to:
 
 ## Connect
 
-**✏️ Reflection:** In Lesson 3 you left decisions about wording to the team. Numbers and measures work the same way. Think of a team you support. Do you know which Paratext version they use? Do you know where their decisions about money, weights and measures are written down? Keep those two questions in mind through this lesson.
+**✏️ Reflection:** In Lesson 4 you left decisions about wording to the team. Numbers and measures work the same way. Think of a team you support. Do you know which Paratext version they use? Do you know where their decisions about money, weights and measures are written down? Keep those two questions in mind through this lesson.
 
 ## Content
 
@@ -39,7 +39,7 @@ Numbers appears as a **separate entry** in Paratext's Open Biblical Terms List d
 
 ![The Open Biblical Terms List dialog, showing Major Biblical Terms, All Biblical Terms, Numbers, and other lists as separate entries.](assets/ss-02-bt-choose-list.png)
 
-*You saw this dialog in Lesson 2. Check what is actually listed in this team's project.*
+*You saw this dialog in Lesson 3. Check what is actually listed in this team's project.*
 
 Do not assume a project's lists match what you have seen elsewhere.
 
@@ -91,4 +91,4 @@ Most teams decide early how to handle numbers, weights, money and measures for t
 
 **Next step:** Before your next support session with that team, ask the question you wrote in Challenge 3. Note which Paratext version they use and which numbers and measures list it has.
 
-**Coming up:** [Lesson 5](05-structural-checks.md) turns to formatting checks and references. You work structural-first through chapter and verse numbers, marker pairs, headings and references. Lesson 6 then covers the Punctuation Inventory ahead of typesetting.
+**Coming up:** [Lesson 6](06-structural-checks.md) turns to formatting checks and references. You work structural-first through chapter and verse numbers, marker pairs, headings and references. Lesson 7 then covers the Punctuation Inventory ahead of typesetting.

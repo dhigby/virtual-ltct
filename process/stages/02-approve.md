@@ -41,7 +41,7 @@ Read `modules/<slug>/00-design.md` and check:
 | **Design status** | Approved by <your name> on <YYYY-MM-DD> |
 ```
 
-Then approve/merge the PR.
+Then approve the PR on GitHub. That is the one approval it needs, so the Author can merge it.
 
 **To reject:** leave review comments on the PR describing what must change and send it back
 to the Author. Board status stays `Design`; nothing advances.

@@ -51,7 +51,7 @@ A single repository that is the **source of truth** for two products: the **curr
 | **Department staff (language technology use)** | To author, revise and test courses in a range of roles, without learning git. Practising consultants, not developers. |
 | **Seed Company (external partner)** | To review existing courses, possibly to author their own content here, and to enrol, follow and manage their own learners in the training system. An outside organisation working in the same repo and on the same platform. |
 | **Design approver, SME, pilot coordinator, publisher** | An unambiguous "it's your turn, here's what to check." |
-| **Maintainer (currently Doug)** | Board admin, merge rights, and tooling that doesn't need babysitting. |
+| **Maintainer (currently Doug)** | Board admin, and tooling that doesn't need babysitting. Not a required step in anyone's pull request. |
 
 **Learners and the people who support them** — hundreds now, thousands in time:
 

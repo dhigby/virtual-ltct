@@ -33,6 +33,12 @@ are not comfortable with git. So before doing any course work:
 sentence what changed and where their files are now — "where did my files go?" after a
 branch switch is the single most common confusion here.
 
+**Never tell someone to wait for Doug to merge.** A pull request needs one approval, from
+anyone with write access except its author; then the author merges it. That covers tooling
+and plugin changes as well as courses. Suggest a teammate who knows the subject, and request
+their review. Who does what, including server installs, is in
+[`process/PROCESS.md`](process/PROCESS.md#who-can-approve-merge-and-install).
+
 [`scripts/course_stage.py`](scripts/course_stage.py) is the **only** implementation of stage
 detection. `/next-step`, `/work-on`, the session hooks and the status line all read it. Don't
 re-derive a course's stage by hand.

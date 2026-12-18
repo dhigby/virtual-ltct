@@ -88,7 +88,8 @@ review (stage 6).
 | **Internal Reviewer** | The `internal-reviewer` agent: reviews the finished package for pedagogy and learner-readiness, fixes what it finds, reports every action. The Author then merges the PR. | An agent, so never the Author. |
 | **Pilot Coordinator** | Recruits one learner, gathers pilot feedback, confirms fixes. | — |
 | **Publisher** | Records the video and publishes the course to Moodle; sets the course Online. | — |
-| **Maintainer** | Board admin (fields, statuses), merge rights, label management. Currently Doug. | — |
+| **Maintainer** | Board admin (fields, statuses), label management. Currently Doug. | — |
+| **Server installer** | Installs plugin updates on the Moodle server. Currently Doug. Proposed backup: Matt Lee _(not yet confirmed)_. | — |
 
 Fill in your team's actual people here:
 
@@ -96,6 +97,19 @@ Fill in your team's actual people here:
 | --- | --- |
 | _(name)_ | _(e.g. Author, SME)_ |
 | _(name)_ | _(e.g. Design Approver)_ |
+
+## Who can approve, merge and install
+
+- **Approve a pull request:** anyone with write access to the repo, except its author. One
+  approval is enough, for tooling and plugin changes as well as courses. Ask someone who
+  knows the subject; it does not have to be the maintainer.
+- **Merge it:** the author, once it is approved.
+- **Install a plugin update** (a change to `moodle/local_ltuse/` or `moodle/block_ltuse/`):
+  a server installer, following the
+  [install steps](../moodle/local_ltuse/README.md#install). Agree a time **before** merging,
+  because publishing can stop for everyone between the merge and the install.
+- **Test on a phone or in the browser:** anyone with a test account. When you make a test a
+  condition of a change, name who will do it.
 
 ## One issue per course
 

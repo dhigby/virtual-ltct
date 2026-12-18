@@ -1,6 +1,6 @@
 name: Undo internal-review actions
 
-# The Author's answer to the agent internal review (internal-review.yml): a comment on the
+# The Author's answer to the agent internal review (/internal-review): a comment on the
 # course's pull request such as
 #
 #     undo 3

@@ -22,7 +22,7 @@ An SME with real field experience in this course's domain. The design doc's
   whether it is *true*, so when the Author isn't the SME, this stage is the only time
   someone who knows the subject reads the finished course.
 
-Posting the pass comment below is also what **starts the stage-6 agent review**, so post
+The pass comment below is what **clears the course for the stage-6 agent review**, so post
 it only when the course really is accurate.
 
 ## How
@@ -64,4 +64,6 @@ Corrections made: <bullet list, or "none">
 ## Then
 
 - ✅ Tick **"5. SME fact-check passed"** on the tracker issue.
+- Tell the Author it passed: nothing starts by itself. They run `/internal-review <slug>`
+  when they're ready.
 - Go to [Stage 6 — Internal review](06-internal-review.md).

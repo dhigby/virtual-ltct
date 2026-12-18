@@ -43,7 +43,7 @@ Every content course moves through eight stages. Each has a one-page how-to unde
 | 3 | [Draft](stages/03-draft.md) | Author | `module-author`, `quiz-writer`, `video-script-writer` agents | Drafting |
 | 4 | [Alignment check](stages/04-alignment.md) | Author | `alignment-reviewer` agent | Drafting |
 | 5 | [SME fact-check](stages/05-sme-factcheck.md) | SME | Verify tools/facts/field detail | SME Check |
-| 6 | [Internal review](stages/06-internal-review.md) | `internal-reviewer` agent, then Author | Starts automatically; Author reads the report, undoes what they disagree with, merges | Internal Review |
+| 6 | [Internal review](stages/06-internal-review.md) | `internal-reviewer` agent, then Author | `/internal-review <slug>`; Author reads the report, undoes what they disagree with, merges | Internal Review |
 | 7 | [Pilot](stages/07-pilot.md) | Pilot Coordinator | Run with one learner | Pilot |
 | 8 | [Record & publish](stages/08-publish.md) | Publisher | Record the video(s), `/publish-to-moodle` | Publishing → Online |
 

@@ -421,9 +421,8 @@ constructing it — the host changes when the server moves.
   refuses any git tree, masking and the confirmation code. Not run directly.
 - `review_undo.py` — reverts numbered stage-6 agent-review actions when the Author
   comments `undo N` on a course PR; run by `.github/workflows/internal-review-undo.yml`.
-  The review itself is `.github/workflows/internal-review.yml`, which starts when the SME
-  posts `SME fact-check: pass` on the tracker issue and needs the `ANTHROPIC_API_KEY`
-  repository secret.
+  The review itself is `/internal-review <slug>`, run by a person in their own Claude Code
+  session. No workflow here calls Claude, so the repo needs no API key; keep it that way.
 - `spec_status.py` — spec-kit progress (spec, plan, tasks done) for every spec across every
   local branch and worktree; `--best` keeps each spec's most advanced state. Read-only.
 - `gen_site.py` — `mkdocs-gen-files` build hook; generates the site pages + nav from
